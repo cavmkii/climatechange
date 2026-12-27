@@ -133,6 +133,25 @@ The Valley in detail:
 
 ---
 
+### 4. Best gear for your level
+
+In the spirit of the WoW Forever add-on [Forever Leveling BiS](https://www.curseforge.com/wow/addons/forever-leveling-bis). Asked for by the user. The rows marked "proposed" are how it could work here and aren't agreed yet.
+
+| Item | Status | |
+|---|---|---|
+| The best item for every slot, for your class, subclass and level | ⬜ | |
+| Where each one comes from | ⬜ | The boss, its real odds, and whether it's in this valley |
+| A score on every item: how close it is to the best you could have in that slot now | ⬜ | Goes in the comparison tooltip, which is already in |
+| How many upgrades each boss could give you, on the planning map | ⬜ | |
+| Pin a piece straight from the list | ⬜ | Proposed. Uses the wish list, which is already in |
+| Scores for playing alone and in a party, since combos and healing change what is good | ⬜ | Proposed |
+| Scores measured by simulated fights, not set by hand, and measured again when the balance changes | ⬜ | Proposed |
+| Change how much each stat counts | ⬜ | Proposed |
+
+Build it with step 4, when levels 1–20 give the list something to change with. See conflict 10: the list is only worth having if the best answer isn't always the same.
+
+---
+
 ## Ideas, not decided
 
 - **Classes:** Mesmer (steals resource, punishes casting and attacking) is next in line, then Necromancer and a Dark Knight tank.
@@ -154,5 +173,6 @@ The Valley in detail:
 7. **Two links each.** With 2 links per player, two people playing without the computer reach 5 at most, counting the opening press. A 6-link guard would be impossible for them. Raise the limit, or scale guards to the party?
 8. **Repeating a chain.** The same chain gets weaker each time, but a guard counts links. Does a repeated chain still break one?
 9. **The boat in the cave.** Lost areas there can still be entered, so a boat has nothing to do.
+10. **Best gear and equal items.** Every item has the same 10 points, so a rare item isn't stronger on paper. For damage classes Power beats everything (twelve Power items add about 13 damage a second, twelve Haste items about 5), so today the list would say "Power" in nearly every slot. Should stats be made to compete first, or should the list mostly rank effects?
 
 DECISIONS 8 (level cap 10) will be replaced when step 4 is built.
