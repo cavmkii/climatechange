@@ -1,0 +1,158 @@
+# Roadmap
+
+What is planned, what is decided and what is only an idea. Status was checked against the code on 2026-12-27.
+How things work today is in the game doc; why, in [DECISIONS.md](DECISIONS.md).
+
+**Status:** ⬜ not started · 🟨 in progress · ✅ done
+
+---
+
+## Build order
+
+| | Step | Status |
+|---|---|---|
+| 1 | Tricks for the Barbarian and the Weather mage | ✅ |
+| 2 | Shuffled Valley, two more regular bosses, a second final boss | 🟨 |
+| 3 | Level-by-level table to 60 for all nine classes, agreed before any of it is built | ⬜ |
+| 4 | Levels 1–20 and their camp unlocks. Cap at 20 | ⬜ |
+| 5 | The next two regions, cap 40, then reactions | ⬜ |
+| 6 | The last two regions, cap 60 | ⬜ |
+
+Stop after each step so it can be played.
+
+---
+
+## Decided
+
+### 1. Character progression
+
+| Item | Status | In the code today |
+|---|---|---|
+| Level cap of 60, about 40 hours or 120 runs. First run ends around level 5 | ⬜ | Cap is 10 |
+| Something new at least every 2 levels, something big every 10. Mostly options, not bigger numbers | ⬜ | |
+| Cap goes up with the regions: 20, 40, 60 | ⬜ | |
+| Characters above a region's range are scaled down but keep every ability. Friends below are scaled up | ⬜ | |
+| Existing characters keep everything they have | ⬜ | |
+| Tricks: Barbarian and Weather mage, 12 each | ✅ | |
+| Tricks: the other seven classes | ⬜ | Waiting for feedback on the first two |
+| Final talents, at 60 | ⬜ | |
+
+**Camp unlocks.** Trainers and other characters arrive as you level and teach you things for scrap. Unlocks are shared by all of a player's characters. Levels are the suggested ones.
+
+| Level | Unlock | Status | In the code today |
+|---|---|---|---|
+| 1–5 | Setup, payoff and interrupt, all within the first run | ✅ | All three by level 3 |
+| 10 | Subclass | ⬜ | Exists, but opens at level 4 |
+| 15 | Crafting bench | ⬜ | New stats and new effects can already be bought with scrap from the character window |
+| 20 | Mount, outside combat only | ⬜ | |
+| 25 | Second trick slot | 🟨 | The rule is in; the level can't be reached yet |
+| 30 | Reactions, with a first small macro | ⬜ | |
+| 35 | Scout: choose between two forecasts | ⬜ | |
+| 40 | Faster mount, and the shared party board | ⬜ | |
+| 45 | Boat: reach one lost area per run | ⬜ | |
+| 50 | Third trick slot | 🟨 | As the second |
+| 60 | Final talents and the hardest weather | ⬜ | |
+
+Mounts and boats must not make it possible to kill all six bosses.
+
+### 2. Reactions
+
+The core late-game system, from about level 30. Nothing is built.
+
+**Editor**
+
+| Item | Status |
+|---|---|
+| A visual editor like ArcGIS ModelBuilder, where each output feeds the next step | ⬜ |
+| Blue ovals are inputs: a party member's spell, or something happening in the fight | ⬜ |
+| Yellow boxes are my abilities | ⬜ |
+| Green ovals are results, such as Soaked or Cracked on the target. A result can feed anyone's next ability | ⬜ |
+| Conditions sit on the arrows: "only if it's a boss", "only above 40 Rage" | ⬜ |
+| Shared party board: everyone's macros in one diagram | ⬜ |
+| Problems flagged before the fight: loops, links that can't fire, two players after the same setup | ⬜ |
+| Practice dummy where each step lights up as it fires, with slow motion | ⬜ |
+| Ready-made macros for every class | ⬜ |
+
+```mermaid
+flowchart LR
+  A(["Weather mage: Downpour"]):::input --> B(["Soaked"]):::result
+  B -- "only above 40 Rage" --> C["Barbarian: Big Finish"]:::mine
+  classDef input fill:#9cc7ee,stroke:#2c5f8d,color:#000
+  classDef mine fill:#f6d667,stroke:#8d6f1c,color:#000
+  classDef result fill:#a5d79a,stroke:#3b7a2e,color:#000
+```
+
+This chain already works by hand: Downpour leaves Soaked, and Big Finish uses it up.
+
+**Rules**
+
+| Item | Status |
+|---|---|
+| A person always starts the chain | ⬜ |
+| Never automated: interrupts, taunts, dives, leaps, flasks, defensive abilities. Instant abilities only | ⬜ |
+| Starts with 1 macro of 4 steps, grows to 3 macros of 8 | ⬜ |
+| Each macro fires once per chain, and each player adds at most 2 links | ⬜ |
+| Links ignore the global cooldown but use the ability's own cooldown, cost and range. About 0.25 seconds apart | ⬜ |
+| First reaction hits at 75%, each later one 10 points more. The same chain on the same enemy within 30 seconds is 25% weaker each time | ⬜ |
+| When two reactions want the same setup, the order on the party board decides, the same way on every PC | ⬜ |
+| One key holds my reactions back, another swaps between two saved boards | ⬜ |
+| Macros are data and never run code | ⬜ |
+| Each link looks bigger and sounds higher. Long chains end in a finisher. Afterwards, the longest chain and what stopped the others | ⬜ |
+
+**Bosses that need chains**
+
+| Item | Status |
+|---|---|
+| From about level 30, some bosses have a guard that only breaks after a chain of a set length | ⬜ |
+| 3 links at first, 6 or more on the hardest weather | ⬜ |
+| Some guards need a certain setup, or links from different players | ⬜ |
+| Ready-made macros can break the early guards, also when playing with the computer | ⬜ |
+
+### 3. Regions
+
+Rule for every region: it must lose ground in a way no other region does.
+
+Bosses and arenas are made by hand and shuffled each run: which six of about eight bosses appear, where they are and how high the ground is. Each region has two possible final bosses, and you see which one from the start.
+
+| Region | Levels | How it loses ground | Status |
+|---|---|---|---|
+| The Valley | 1–20 | Flood, rockslide, wildfire | 🟨 |
+| Highland moors | 15–30 | Peat fire travels underground and surfaces somewhere else. Smoke shows where it may come up next. Mist cuts how far you can see | ⬜ |
+| Drowned town | 25–40 | A reservoir in drought. Each kill lowers the water and uncovers streets and bosses, but healing springs dry up | ⬜ |
+| The cave | 35–50 | Each wave puts out the lights in some areas. You can still go in, but enemies are stronger and one person has to carry the lamp. One large cavern, because the ground can only have one height at each spot | ⬜ |
+
+The Valley in detail:
+
+| Item | Status |
+|---|---|
+| Flood, rockslide, wildfire | ✅ |
+| Six regular bosses and the Assayer | ✅ |
+| Shuffled layouts, each checked as playable | 🟨 |
+| Two more regular bosses: Mother Comb, the Lockkeeper | 🟨 |
+| Second final boss: the Almanac | 🟨 |
+
+---
+
+## Ideas, not decided
+
+- **Classes:** Mesmer (steals resource, punishes casting and attacking) is next in line, then Necromancer and a Dark Knight tank.
+- **Subclasses:** Enchanter for the Ranger, Leper and Huskar for the Barbarian, position swap for the Weather mage, bear form for the Druid. Original versions only.
+- **Binder:** one pact that stays between runs. Proposed, not answered.
+- **Leech Jar:** soften it, because it slightly hurts most parties. Proposed, not answered.
+- **On hold:** Zealot, Haste, effects that make setups land faster, changes to Provoke and Worse Company.
+
+---
+
+## Conflicts to settle
+
+1. **Regions.** The earlier plan had the Valley, the Salt Coast (15–35), the Dust Plain (30–50) and the High Ice (45–60). The new list has the Valley, the moors, the drowned town and the cave. Are the first three dropped, or does one of them come back?
+2. **Levels 50–60.** "Two regions, then the last two" means five regions, and the list written here stops at the cave, at 50. What is the fifth?
+3. **The drowned town and the rule.** Its water goes down, so it gains ground and loses healing. Is losing healing enough, or should drying streets also become unreachable?
+4. **Peat fire and wildfire.** Both take ground by burning. Is surfacing somewhere unexpected different enough, or should the Valley lose its wildfire?
+5. **Subclass at 10.** It opens at 4 today, and DECISIONS 9 puts talents at 4, 6, 8, 9 and 10. Moving it to 10 takes something away early. Existing characters would keep theirs.
+6. **Trainers.** DECISIONS 22 says abilities are learned on level-up with no trainer, because runs were 12 minutes. Do trainers teach new abilities, or only camp unlocks?
+7. **Two links each.** With 2 links per player, two people playing without the computer reach 5 at most, counting the opening press. A 6-link guard would be impossible for them. Raise the limit, or scale guards to the party?
+8. **Repeating a chain.** The same chain gets weaker each time, but a guard counts links. Does a repeated chain still break one?
+9. **The boat in the cave.** Lost areas there can still be entered, so a boat has nothing to do.
+
+DECISIONS 8 (level cap 10) will be replaced when step 4 is built.
