@@ -145,6 +145,11 @@ export function join(c: Content, s: State, m: Member) {
   else { if (!old && ps.length >= c.match.crowd.max) return; const by = old ?? ps[0], p = enlist(c, s, m, [by.x + 1, by.z + 1], s.level); if (old) { s.ents = s.ents.filter(e => e !== old); for (const e of s.ents) delete e.threat[old.id]; } p.maxHp = 1; }
   muster(c, s); const p = players(s).find(p => p.who === m.who)!; if (!p.dead) p.hp = Math.max(p.hp, p.maxHp * 0.5); for (const e of engaged(s)) e.threat[p.id] ??= 0;
 }
+/** Someone comes back to a run they stopped, perhaps after levelling elsewhere. The party and the enemies move to the level they are now. */
+export function rejoin(c: Content, s: State) {
+  const was = s.level; muster(c, s); if (s.level === was) return;
+  s.ents = s.ents.filter(e => e.kind === "player"); s.fight = null; for (const v of s.areas) v.awake = false; for (const p of players(s)) { p.target = 0; p.held = null; if (!p.dead) p.hp = p.maxHp; } nearby(c, s);
+}
 /** `picks` left out means hired help, built automatically. */
 export function create(c: Content, party: Member[], seed: number, o: { tune?: Tune; level?: number; stage?: number; xp?: number; forecast?: string } = {}): State {
   const L = o.level ?? 1;

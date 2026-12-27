@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import raw from "../content/game.json";
 import type { Ability, Content, Mods } from "../content/schema.ts";
-import { type Ent, type Ev, equip, ease, lean, type Fight, type Intent, type State, type Member, type Tune, TPS, blocked, wake, create, base, defaultTune, walk, dist, engaged, get, inCombat, kit, mod, depth, height, luck, players, resize as refit, swingOf, tideIn, tideLevel, tideOf, takenBy, pin, relic, buried, forecastOf, strict, ready, rescueTime, wait , holds, restless} from "../sim/sim.ts";
+import { type Ent, type Ev, equip, ease, lean, type Fight, rejoin, type Intent, type State, type Member, type Tune, TPS, blocked, wake, create, base, defaultTune, walk, dist, engaged, get, inCombat, kit, mod, depth, height, luck, players, resize as refit, swingOf, tideIn, tideLevel, tideOf, takenBy, pin, relic, buried, forecastOf, strict, ready, rescueTime, wait , holds, restless} from "../sim/sim.ts";
 import { type Mind, drive } from "../bots/brain.ts";
 import { Live, hostOf } from "../net/lockstep.ts";
 import { type Drop, type Item, type Slot, SLOTS, autoPicks, dressed, rollItem, placeFor, slots, takes, addXp, choose, effectOf, fork, forksOpen, lootTable, need, openChest, purseOdds, reforge, rework, seeded } from "../sim/progress.ts";
@@ -87,7 +87,7 @@ const kept = (): Kept | null => { try { const k = JSON.parse(localStorage.getIte
 let trial = false, tryCast = ""; function keepRun() { if (trial || !s || !game || !playing || (live && players(s).filter(p => !p.bot).length > 1)) return; if (s.phase !== "run") return drop(); try { localStorage.setItem(RUN(), JSON.stringify({ v: VER, s: { ...s, events: [] }, minds: live ? {} : minds, solo, cls: me.type } satisfies Kept)); } catch {} }
 function carryOn() {
   const k = kept(); if (!k) return hub(); solo = k.solo; live = null; s = k.s; minds = k.minds; stage = s.stage; me = players(s).find(p => !p.bot && p.type === k.cls) ?? s.ents[0]; me.bot = false; me.who = uid; me.name = own().name; me.gear = SLOTS.flatMap(x => own().worn[x] ?? []); me.boons = me.plan = own().picks; me.wish = own().wish ?? ""; me.dry = { ...own().dry }; equip(me, own().tricks ?? []); me.cast = null; me.going = -1;
-  if (total(own()) > total({ ...own(), level: me.level, xp: me.bar })) { me.level = own().level; me.bar = own().xp; } refit(c, s, me); wire?.doing("match"); open();
+  if (total(own()) > total({ ...own(), level: me.level, xp: me.bar })) { me.level = own().level; me.bar = own().xp; } refit(c, s, me); rejoin(c, s); wire?.doing("match"); open();
 }
 addEventListener("pagehide", keepRun);
 /** Letters and digits that can't be mistaken for each other when read out loud. */
@@ -333,8 +333,8 @@ let lug: { id: string; from: number; item?: Item; x: number; y: number; on: bool
 function grip(b: HTMLElement, k: { id: string; from: number; item?: Item; pic: string }, tap: () => void) { b.onpointerdown = e => { if (e.button) return; e.preventDefault(); lug = { ...k, x: e.clientX, y: e.clientY, on: false, tap }; }; b.onclick = e => { if (e.detail === 0) tap(); }; }
 addEventListener("pointermove", e => { const k = lug; if (!k) return; if (!k.on && Math.hypot(e.clientX - k.x, e.clientY - k.y) > 7) { k.on = true; tipOff(); k.el = document.createElement("div"); k.el.id = "carry"; k.el.innerHTML = k.pic; $("#hud").append(k.el); } if (k.el) k.el.style.transform = `translate(${e.clientX - 22}px,${e.clientY - 22}px)`; });
 addEventListener("pointercancel", () => { lug?.el?.remove(); lug = null; });
-addEventListener("pointerup", e => { const k = lug; lug = null; if (!k) return; k.el?.remove(); if (!k.on) return k.tap(); const to = document.elementFromPoint(e.clientX, e.clientY);
-  if (k.item) { if (to?.closest("#w-char")) wear(k.item, to.closest<HTMLElement>("[data-worn]")?.dataset.worn as Slot); return; } const slot = to?.closest<HTMLElement>("#acts button"), b = bar(); if (slot) { const n = +slot.dataset.i!, old = b[n]; for (let i = 0; i < 12; i++) if (b[i] === k.id) b[i] = ""; b[n] = k.id; if (k.from >= 0 && k.from !== n) b[k.from] = old; } else if (k.from >= 0) b[k.from] = ""; barChanged(); });
+addEventListener("pointerup", e => { const k = lug; lug = null; if (!k) return; k.el?.remove(); const to = document.elementFromPoint(e.clientX, e.clientY), far = Math.hypot(e.clientX - k.x, e.clientY - k.y); if (!k.on || (k.from >= 0 && far < 24)) return k.tap();
+  if (k.item) { if (to?.closest("#w-char")) wear(k.item, to.closest<HTMLElement>("[data-worn]")?.dataset.worn as Slot); return; } const slot = to?.closest<HTMLElement>("#acts button"), b = bar(); if (slot) { const n = +slot.dataset.i!, old = b[n]; for (let i = 0; i < 12; i++) if (b[i] === k.id) b[i] = ""; b[n] = k.id; if (k.from >= 0 && k.from !== n) b[k.from] = old; } else if (k.from >= 0) { const r = $("#acts").getBoundingClientRect(), n = kit(c, me).find(a => a.id === k.id)?.name; if (e.clientY > r.top - 40 && e.clientX > r.left - 40 && e.clientX < r.right + 40) return; b[k.from] = ""; if (n) log(`${n} is off your bar. Put it back from Abilities (P).`); } barChanged(); });
 
 /** The action bar's twelve slots. The basic attack is never one of them. */
 function bar(): string[] { const h = own(); return h.bar ??= [...kit(c, h.cls, h.picks).filter(a => !a.swing && a.level <= h.level).map(a => a.id), ...Array(12).fill("")].slice(0, 11).concat("flask"); }
@@ -631,9 +631,9 @@ $("#play").onclick = () => begin(false); $("#solo").onclick = () => begin(true);
 let askAt = 0; setInterval(() => { if (askAt && clock > askAt && playing && !frozen && !me.dead && !inCombat(s, me)) { askAt = 0; if (me.offers.length) show("tricks"); } }, 300);
 /** Ground left by an ability stays visible for as long as it lasts. */
 setInterval(() => { if (playing && !frozen) for (const o of s.pools) if (dist(o, me) < 70) { const col = o.sets ? HUE[o.sets] : CCOL[get(s, o.src)?.type ?? ""] ?? "#ffffff", own1 = o.src === me.id; vfx.ring(o.x, o.z, col, o.r, own1 ? 0.9 : 0.5); if (own1) vfx.scorch(o.x, o.z, col, o.r * 0.95, 0.9, 0.3); } }, 600);
-const kitNow = () => me.boons.join() + "|" + me.pacts.join() + "|" + me.tricks.join();
+const kitNow = () => me.level + "|" + me.boons.join() + "|" + me.pacts.join() + "|" + me.tricks.join();
 function actionBar() {
-  kitKey = kitNow(); $("#m-pacts").hidden = !c.classes[me.type].pacts; $("#m-tricks").hidden = !tricky(me.type); { const h = own(), b = bar(), mine = kit(c, me), done = h.placed ??= [], n0 = done.length; let moved = false; // new abilities go on the bar once; after that it's yours to arrange
+  kitKey = kitNow(); $("#m-pacts").hidden = !c.classes[me.type].pacts; $("#m-tricks").hidden = !tricky(me.type); { const h = own(), b = bar(), mine = kit(c, me), done = h.placed ??= [], n0 = done.length; let moved = false; if (!b.some(id => id && id !== "flask")) done.length = 0; /* a bar with nothing on it is never what anyone wanted */ // new abilities go on the bar once; after that it's yours to arrange
     for (let i = 0; i < 12; i++) if (b[i] && b[i] !== "flask" && !mine.some(a => a.id === b[i])) { b[i] = ""; moved = true; } // left over from another subclass
     h.placed = done.filter(id => mine.some(a => a.id === id)); for (const a of mine) if (!a.swing && a.level <= me.level && !h.placed.includes(a.id)) { if (!b.includes(a.id)) { const i = b.indexOf(""); if (i >= 0) b[i] = a.id; } h.placed.push(a.id); moved = true; } if (moved || h.placed.length !== n0) save(game); }
   const abil = kit(c, me); $("#acts").innerHTML = bar().map((id, i) => { const a = abil.find(x => x.id === id); return `<button data-i="${i}" class="${id ? "" : "empty"}" aria-label="${a?.name ?? (id ? "Flask" : "Empty slot")}">${a ? glyph(ICON[a.id], tint(a)) : id ? pic("flask") : ""}<em></em><kbd>${SLOT[i]}</kbd><u></u></button>`; }).join(""); wasReady = [];
