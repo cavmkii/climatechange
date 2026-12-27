@@ -31,7 +31,7 @@
   "leash": 45,
   "aggro": 9,
   "regenSeconds": 20,
-  "rescueSeconds": 3,
+  "rescueSeconds": 7,
   "floodPerSecond": 0.07,
   "rescueExtra": 2.5,
   "wade": 0.35,
@@ -255,7 +255,7 @@
    ],
    "payDmg": 3.1,
    "text": "On a Rooted or Cracked target, nearly triples its damage.",
-   "level": 4
+   "level": 3
   },
   {
    "id": "tumble",
@@ -311,21 +311,6 @@
    "level": 2
   },
   {
-   "id": "moss",
-   "cls": "druid",
-   "name": "Moss",
-   "on": "ally",
-   "range": 32,
-   "cost": 6,
-   "buff": {
-    "name": "Moss",
-    "dur": 9,
-    "hot": 0.018
-   },
-   "text": "Instant. Heals your chosen ally over 9 seconds.",
-   "level": 3
-  },
-  {
    "id": "snare",
    "cls": "druid",
    "name": "Snareroot",
@@ -336,19 +321,7 @@
    "cost": 2,
    "sets": "Rooted",
    "text": "Leaves the target Rooted.",
-   "level": 5
-  },
-  {
-   "id": "bloom",
-   "cls": "druid",
-   "name": "Bloom",
-   "on": "self",
-   "cast": 2.5,
-   "cd": 12,
-   "cost": 14,
-   "healParty": 0.16,
-   "text": "Heals the whole party.",
-   "level": 6
+   "level": 2
   },
   {
    "id": "reap",
@@ -366,7 +339,34 @@
    ],
    "payHeal": 0.22,
    "text": "On a Marked, Soaked or Cracked target, also heals whoever set that up.",
-   "level": 7
+   "level": 3
+  },
+  {
+   "id": "moss",
+   "cls": "druid",
+   "name": "Moss",
+   "on": "ally",
+   "range": 32,
+   "cost": 6,
+   "buff": {
+    "name": "Moss",
+    "dur": 9,
+    "hot": 0.018
+   },
+   "text": "Instant. Heals your chosen ally over 9 seconds.",
+   "level": 4
+  },
+  {
+   "id": "bloom",
+   "cls": "druid",
+   "name": "Bloom",
+   "on": "self",
+   "cast": 2.5,
+   "cd": 12,
+   "cost": 14,
+   "healParty": 0.16,
+   "text": "Heals the whole party.",
+   "level": 5
   },
   {
    "id": "hack",
@@ -409,19 +409,6 @@
    "level": 3
   },
   {
-   "id": "pounce",
-   "cls": "barbarian",
-   "name": "Pounce",
-   "on": "enemy",
-   "range": 20,
-   "dmg": 0.35,
-   "cd": 12,
-   "gain": 10,
-   "leap": true,
-   "text": "Leap to the target.",
-   "level": 4
-  },
-  {
    "id": "finish",
    "cls": "barbarian",
    "name": "Big Finish",
@@ -437,7 +424,20 @@
    "payDmg": 3.1,
    "paySelf": 0.1,
    "text": "On a Rooted, Soaked or Marked target, more than triples its damage and heals you.",
-   "level": 5
+   "level": 3
+  },
+  {
+   "id": "pounce",
+   "cls": "barbarian",
+   "name": "Pounce",
+   "on": "enemy",
+   "range": 20,
+   "dmg": 0.35,
+   "cd": 12,
+   "gain": 10,
+   "leap": true,
+   "text": "Leap to the target.",
+   "level": 4
   },
   {
    "id": "windmill",
@@ -449,7 +449,7 @@
    "cost": 40,
    "radius": 6,
    "text": "Hits everything within 6m of the target. Costs a lot of Rage.",
-   "level": 6
+   "level": 5
   },
   {
    "id": "oath",
@@ -493,18 +493,6 @@
    "level": 3
   },
   {
-   "id": "faceme",
-   "cls": "paladin",
-   "name": "Face Me",
-   "on": "enemy",
-   "range": 22,
-   "cd": 8,
-   "offGcd": true,
-   "taunt": 3,
-   "text": "Forces the target to attack you for 3 seconds.",
-   "level": 4
-  },
-  {
    "id": "ground",
    "cls": "paladin",
    "name": "Holy Ground",
@@ -523,7 +511,19 @@
    "payDmg": 0.8,
    "payParty": 0.08,
    "text": "Hits everything around the target. On a Rooted, Soaked or Marked target, also heals the whole party.",
-   "level": 5
+   "level": 3
+  },
+  {
+   "id": "faceme",
+   "cls": "paladin",
+   "name": "Face Me",
+   "on": "enemy",
+   "range": 22,
+   "cd": 8,
+   "offGcd": true,
+   "taunt": 3,
+   "text": "Forces the target to attack you for 3 seconds.",
+   "level": 4
   },
   {
    "id": "shelter",
@@ -539,7 +539,7 @@
     "taken": 0.65
    },
    "text": "The whole party takes 35% less damage for 6 seconds.",
-   "level": 6
+   "level": 5
   },
   {
    "id": "shieldcut",
@@ -583,33 +583,6 @@
    "level": 3
   },
   {
-   "id": "brace",
-   "cls": "warrior",
-   "name": "Brace",
-   "on": "self",
-   "cd": 28,
-   "offGcd": true,
-   "buff": {
-    "name": "Brace",
-    "dur": 6,
-    "taken": 0.5
-   },
-   "text": "Take half damage for 6 seconds.",
-   "level": 4
-  },
-  {
-   "id": "challenge",
-   "cls": "warrior",
-   "name": "Challenge",
-   "on": "enemy",
-   "range": 22,
-   "cd": 8,
-   "offGcd": true,
-   "taunt": 3,
-   "text": "Forces the target to attack you for 3 seconds.",
-   "level": 5
-  },
-  {
    "id": "quake",
    "cls": "warrior",
    "name": "Quake",
@@ -628,7 +601,34 @@
    "payStun": 2.5,
    "payDmg": 0.8,
    "text": "Hits everything around the target. On a Rooted, Soaked or Marked target, also stuns them. Bosses only lose their cast.",
-   "level": 6
+   "level": 3
+  },
+  {
+   "id": "challenge",
+   "cls": "warrior",
+   "name": "Challenge",
+   "on": "enemy",
+   "range": 22,
+   "cd": 8,
+   "offGcd": true,
+   "taunt": 3,
+   "text": "Forces the target to attack you for 3 seconds.",
+   "level": 4
+  },
+  {
+   "id": "brace",
+   "cls": "warrior",
+   "name": "Brace",
+   "on": "self",
+   "cd": 28,
+   "offGcd": true,
+   "buff": {
+    "name": "Brace",
+    "dur": 6,
+    "taken": 0.5
+   },
+   "text": "Take half damage for 6 seconds.",
+   "level": 5
   },
   {
    "id": "cut",
@@ -643,19 +643,16 @@
    "mobile": true
   },
   {
-   "id": "vein",
+   "id": "mark",
    "cls": "rogue",
-   "name": "Open Vein",
+   "name": "Mark",
    "on": "enemy",
    "range": 4,
-   "dmg": 0.4,
-   "cost": 22,
-   "dot": {
-    "name": "Bleed",
-    "dur": 10,
-    "dps": 0.2
-   },
-   "text": "The target bleeds for 10 seconds.",
+   "dmg": 0.9,
+   "cd": 6,
+   "cost": 10,
+   "sets": "Marked",
+   "text": "Leaves the target Marked.",
    "level": 2
   },
   {
@@ -687,19 +684,22 @@
    "payDmg": 3.1,
    "payRefund": 40,
    "text": "On a Cracked or Soaked target, nearly triples its damage and refunds 40 Energy.",
-   "level": 4
+   "level": 3
   },
   {
-   "id": "mark",
+   "id": "vein",
    "cls": "rogue",
-   "name": "Mark",
+   "name": "Open Vein",
    "on": "enemy",
    "range": 4,
-   "dmg": 0.9,
-   "cd": 6,
-   "cost": 10,
-   "sets": "Marked",
-   "text": "Leaves the target Marked.",
+   "dmg": 0.4,
+   "cost": 22,
+   "dot": {
+    "name": "Bleed",
+    "dur": 10,
+    "dps": 0.2
+   },
+   "text": "The target bleeds for 10 seconds.",
    "level": 5
   },
   {
@@ -769,7 +769,7 @@
    ],
    "payDmg": 3.1,
    "text": "Instant. On a Cracked or Marked target, nearly triples its damage.",
-   "level": 4
+   "level": 3
   },
   {
    "id": "tailwind",
@@ -830,6 +830,20 @@
    "heal": 0.13
   },
   {
+   "id": "seered",
+   "cls": "duo",
+   "name": "See Red",
+   "text": "The fighter hits hard and leaves the target Marked. Winds them up.",
+   "on": "enemy",
+   "level": 2,
+   "by": "rage",
+   "tilt": 15,
+   "range": 4,
+   "cd": 6,
+   "dmg": 1.25,
+   "sets": "Marked"
+  },
+  {
    "id": "notnow",
    "cls": "duo",
    "name": "Not Now",
@@ -844,26 +858,12 @@
    "interrupt": 3
   },
   {
-   "id": "seered",
-   "cls": "duo",
-   "name": "See Red",
-   "text": "The fighter hits hard and leaves the target Marked. Winds them up.",
-   "on": "enemy",
-   "level": 4,
-   "by": "rage",
-   "tilt": 15,
-   "range": 4,
-   "cd": 6,
-   "dmg": 1.25,
-   "sets": "Marked"
-  },
-  {
    "id": "letrip",
    "cls": "duo",
    "name": "Let Rip",
    "text": "On a Soaked, Rooted or Cracked target, more than doubles the damage. Winds them up a lot.",
    "on": "enemy",
-   "level": 5,
+   "level": 3,
    "by": "rage",
    "tilt": 22,
    "range": 4,
@@ -882,7 +882,7 @@
    "name": "Make Up",
    "text": "The healer heals the whole party, and the meter goes straight back to the middle.",
    "on": "self",
-   "level": 6,
+   "level": 5,
    "by": "rest",
    "tilt": 0,
    "cd": 20,
@@ -999,7 +999,7 @@
    "name": "High Summer",
    "text": "Heals the whole party, and keeps healing them for 10 seconds.",
    "on": "self",
-   "level": 8,
+   "level": 7,
    "healParty": 0.1,
    "partyBuff": true,
    "buff": {
@@ -1031,7 +1031,7 @@
    "name": "Antlers Down",
    "text": "For 8 seconds, hit 50% harder and take 20% less damage.",
    "on": "self",
-   "level": 8,
+   "level": 7,
    "cd": 30,
    "offGcd": true,
    "buff": {
@@ -1066,7 +1066,7 @@
    "name": "Standing Grove",
    "text": "The whole party takes 30% less damage for 6 seconds.",
    "on": "self",
-   "level": 8,
+   "level": 7,
    "cd": 36,
    "cost": 12,
    "offGcd": true,
@@ -1705,7 +1705,7 @@
    "name": "Call the Debt",
    "text": "On a Cracked, Marked or Soaked target, more than doubles its damage.",
    "on": "enemy",
-   "level": 4,
+   "level": 3,
    "range": 4,
    "dmg": 1.7,
    "cd": 8,
@@ -1962,7 +1962,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 6,
-     "dmg": 0.665,
+     "dmg": 0.366,
      "range": 11,
      "interruptible": false
     },
@@ -1972,7 +1972,7 @@
      "cast": 2.4,
      "cd": 10,
      "first": 10,
-     "dmg": 0.522,
+     "dmg": 0.287,
      "radius": 4,
      "range": 60,
      "interruptible": false
@@ -2029,7 +2029,7 @@
      "cast": 2.4,
      "cd": 12,
      "first": 5,
-     "dmg": 0.617,
+     "dmg": 0.339,
      "radius": 4.5,
      "range": 60,
      "interruptible": false
@@ -2040,7 +2040,7 @@
      "cast": 2.4,
      "cd": 21,
      "first": 16,
-     "dmg": 0.855,
+     "dmg": 0.47,
      "range": 12,
      "interruptible": false
     }
@@ -2276,7 +2276,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 5,
-     "dmg": 0.792,
+     "dmg": 0.436,
      "range": 10,
      "interruptible": false
     },
@@ -2286,7 +2286,7 @@
      "cast": 2.4,
      "cd": 9,
      "first": 9,
-     "dmg": 0.66,
+     "dmg": 0.363,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2335,7 +2335,7 @@
      "cast": 2.4,
      "cd": 10,
      "first": 5,
-     "dmg": 0.918,
+     "dmg": 0.505,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2365,7 +2365,7 @@
      "cast": 2.2,
      "cd": 8,
      "first": 4,
-     "dmg": 0.682,
+     "dmg": 0.375,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2415,7 +2415,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 10,
-     "dmg": 1.069,
+     "dmg": 0.588,
      "range": 11,
      "interruptible": false
     }
@@ -2444,7 +2444,7 @@
      "cast": 2.2,
      "cd": 9,
      "first": 5,
-     "dmg": 0.539,
+     "dmg": 0.296,
      "range": 13,
      "interruptible": false
     },
@@ -2454,7 +2454,7 @@
      "cast": 2.3,
      "cd": 10,
      "first": 8,
-     "dmg": 0.435,
+     "dmg": 0.239,
      "range": 60,
      "interruptible": false,
      "radius": 4.5
@@ -3930,19 +3930,19 @@
   "purse": [
    {
     "name": "Copper",
-    "text": "A sound item and 4 scrap",
+    "text": "A sound item and 4 scrap, and a 50% chance of a storied piece",
     "items": 1,
     "q": 1,
     "scrap": 4,
-    "storied": 0
+    "storied": 0.5
    },
    {
     "name": "Silver",
-    "text": "A fine item",
+    "text": "A fine item, and a 20% chance of a storied piece",
     "items": 1,
     "q": 2,
     "scrap": 0,
-    "storied": 0
+    "storied": 0.2
    },
    {
     "name": "Gold",
@@ -3954,27 +3954,27 @@
    },
    {
     "name": "A sealed box",
-    "text": "A fine item, and a 30% chance of a storied piece",
-    "items": 1,
+    "text": "Two fine items, and a 25% chance of a storied piece",
+    "items": 2,
     "q": 2,
     "scrap": 0,
-    "storied": 0.3
+    "storied": 0.25
    },
    {
     "name": "A heavier box",
-    "text": "A fine item, and a 60% chance of a storied piece",
-    "items": 1,
+    "text": "Three fine items, and a 10% chance of a storied piece",
+    "items": 3,
     "q": 2,
     "scrap": 0,
-    "storied": 0.6
+    "storied": 0.1
    },
    {
     "name": "The strongbox",
-    "text": "A storied piece",
-    "items": 0,
+    "text": "Four fine items, and a 10% chance of a storied piece",
+    "items": 4,
     "q": 2,
     "scrap": 0,
-    "storied": 1
+    "storied": 0.1
    }
   ]
  },
@@ -4029,7 +4029,7 @@
   {
    "id": "cork",
    "name": "Cork",
-   "text": "Interrupting an enemy heals the whole party for 15% and gives it 50% more damage for 6 seconds",
+   "text": "Interrupting an enemy heals the whole party for 15% and gives whoever did it 50% more damage for 6 seconds",
    "rule": {
     "kind": "hush",
     "n": 0.15,
@@ -4107,10 +4107,10 @@
   {
    "id": "magpie",
    "name": "Magpie's Eye",
-   "text": "Whatever each person has pinned is 15 points more likely",
+   "text": "Whatever each person has pinned is 6 points more likely",
    "rule": {
     "kind": "magpie",
-    "n": 0.15
+    "n": 0.06
    }
   }
  ],
@@ -6207,7 +6207,7 @@
     "name": "Drizzle",
     "text": "Learn the valley.",
     "hp": 1,
-    "dmg": 1.14,
+    "dmg": 0.95,
     "xp": 1,
     "chest": 0
    },
@@ -6215,29 +6215,30 @@
     "name": "Downpour",
     "text": "Wear something.",
     "hp": 1.35,
-    "dmg": 1.5,
+    "dmg": 1.35,
     "xp": 1.3,
-    "chest": 3
+    "chest": 3,
+    "boss": 1.18
    },
    {
     "name": "Storm",
     "text": "A finished build and a plan.",
     "hp": 1.75,
-    "dmg": 1.5,
+    "dmg": 1.55,
     "xp": 1.6,
     "chest": 6,
     "strict": true,
-    "boss": 1.05
+    "boss": 1.04
    },
    {
     "name": "Deluge",
     "text": "We don't expect you back.",
     "hp": 2.15,
-    "dmg": 1.66,
+    "dmg": 1.8,
     "xp": 2,
     "chest": 9,
     "strict": true,
-    "boss": 1.18
+    "boss": 1.15
    }
   ],
   "ease": [
@@ -8423,7 +8424,6 @@
    "base": 0.08,
    "luck": 0.01,
    "stage": 0.02,
-   "max": 0.25,
    "dry": 0.05,
    "last": 3
   }

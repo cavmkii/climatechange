@@ -17,7 +17,7 @@ export interface Ent {
   hp: number; maxHp: number; res: number; dead: boolean; diedAt: number; target: number; ally: number; moving: boolean;
   gcd: number; cds: number[]; cast: Cast | null; queued: number; queuedAt: number; auto: boolean; swing: number; swingLen: number; sulk: { who: "rage" | "rest"; until: number } | null; bot: boolean; flasks: number; flaskAt: number; sit: number;
   auras: Aura[]; setups: Record<string, { src: number; start: number; end: number; /** A relic let one combo use it without using it up. */ used?: true }>; locks: Record<string, number>; stun: number; silence: number;
-  threat: Record<number, number>; forced: number; forcedEnd: number; engaged: number; home: V; pack: number; leg: number; adds: number; summoned: boolean; evade: boolean; level: number; bar: number; /** Level of the saved character behind a companion; 0 for hired help. */ own: number; plan: string[]; who: string; boons: string[]; gear: Item[]; held: { by: number; until: number } | null; rescue: number; falls: number; dive: { until: number; dir: V } | null; diveAt: number; /** Pacts held, by boss; how restless they are; and when that last changed. */ pacts: string[]; unrest: number; unrestAt: number; /** When this person last moved, last used an ability, and whom they last struck. Kept only while a pact is held. */ moved: number; spoke: number; prey: number; /** When this person started heading home, or -1. */ going: number; /** The storied piece this person has pinned, and how many times each piece's boss has died without dropping it while pinned. */ wish: string; dry: Record<string, number>;
+  threat: Record<number, number>; forced: number; forcedEnd: number; engaged: number; home: V; pack: number; leg: number; adds: number; summoned: boolean; evade: boolean; level: number; bar: number; /** Level of the saved character behind a companion; 0 for hired help. */ own: number; plan: string[]; who: string; boons: string[]; gear: Item[]; held: { by: number; until: number } | null; rescue: number; falls: number; dive: { until: number; dir: V } | null; diveAt: number; /** Pacts held, by boss; how restless they are; and when that last changed. */ pacts: string[]; unrest: number; unrestAt: number; /** When this person last moved, last used an ability, and whom they last struck. Kept only while a pact is held. */ moved: number; spoke: number; prey: number; /** When this person started heading home, or -1. */ going: number; /** The storied piece this person has pinned, and how many times each piece's boss has died without dropping it while pinned. */ wish: string; dry: Record<string, number>; /** Pinned pieces whose boss died without dropping them this run. */ near: string[];
 }
 export interface Fight { name: string; type: string; start: number; end: number; won: boolean; dmg: Record<number, number>; heal: Record<number, number>; taken: Record<number, number>; bonus: Record<number, number>; combos: Record<number, number>; kicks: Record<number, number>; deaths: { id: number; by: string; at: number }[] }
 export interface Ev { k: string; src: number; dst: number; n?: number; name?: string; combo?: string; school?: string; drop?: Drop }
@@ -25,7 +25,7 @@ export interface Tune { enemyHp: number; enemyDmg: number; combo: number; gcd: n
 export interface State {
   tick: number; rng: number; next: number; ents: Ent[]; events: Ev[]; fight: Fight | null; last: Fight | null; tune: Tune;
   /** What new enemies spawn at: the average of the people playing. */ level: number; stage: number; xp: number; drops: Drop[]; /** Relics won so far. */ relics: string[]; /** Which relic each boss guards this run. */ prizes: Record<string, string>; /** The order the party means to take the bosses in. Anyone can change it. */ route: string[]; phase: "run" | "won" | "lost"; water: number; /** What is coming this run, and which wave of it takes each boss. A boss that isn't here is safe. */ forecast: string; doom: Record<string, number>; /** Rewards that open only if the last boss dies, as places in `match.purse`. */ purse: number[]; /** Times the whole party has fallen this run. */ fell: number;
-  areas: Area[]; /** Bosses killed, in order. */ slain: string[]; /** Times the whole party fell, in all and since the last boss died. */ wipes: number; tries: number; /** How many tides have been set off, when each was, and seconds added to each one's warning. */ tide: number; tideAt: number[]; delay: number[];
+  areas: Area[]; /** Bosses killed, in order. */ slain: string[]; /** Times the whole party fell since the last boss died. */ tries: number; /** How many tides have been set off, when each was, and seconds added to each one's warning. */ tide: number; tideAt: number[]; delay: number[];
 }
 /** What has happened to one area. Its enemies exist only while someone is near. `gone` lists camps that are dead for good. */
 export interface Area { awake: boolean; gone: number[]; slain: boolean; drowned: boolean }
@@ -34,7 +34,7 @@ export const strict = (c: Content, s: State) => !!c.progress.stages[s.stage].str
 /** Bosses give a little ground each time the whole party falls. */
 export const worn = (c: Content, s: State) => strict(c, s) ? 1 : Math.max(c.match.worn.least, 1 - c.match.worn.each * s.tries);
 /** Better loot the more bosses you have killed this run, a little worse for each time everyone fell. */
-export const luck = (s: State) => Math.max(0, s.slain.length - s.wipes);
+export const luck = (s: State) => s.slain.length;
 
 const sources = (c: Content, p: Ent): { mods?: Mods; ability?: string; set?: Record<string, any> }[] => [...p.boons.map(id => c.nodes.find(n => n.id === id)!), ...p.pacts.map(k => ({ mods: c.pacts[k].mods })), ...new Set(p.gear.map(g => effectOf(c, g)).filter(x => !!x))]; // wearing the same effect twice counts once
 const kits = new Map<string, Ability[]>();
@@ -95,7 +95,7 @@ function stepPacts(c: Content, s: State, p: Ent, fighting: boolean) {
 export const wait = (s: State, e: Ent, a: Ability, i: number) => a.swing ? Math.max(0, e.swing - s.tick) / TPS : Math.max(0, e.cds[i] - s.tick, a.offGcd ? 0 : e.gcd - s.tick) / TPS;
 
 function ent(s: State, kind: Ent["kind"], type: string, name: string, p: V, hp: number, r: number): Ent {
-  const e: Ent = { id: s.next++, kind, type, name, x: p[0], z: p[1], fx: 0, fz: kind === "player" ? -1 : 1, r, hp, maxHp: hp, res: 0, dead: false, diedAt: 0, target: 0, ally: 0, moving: false, gcd: 0, cds: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], cast: null, queued: -1, queuedAt: 0, auto: false, swing: 0, swingLen: 1, sulk: null, bot: false, flasks: 0, flaskAt: 0, sit: -1, auras: [], setups: {}, locks: {}, stun: 0, silence: 0, threat: {}, forced: 0, forcedEnd: 0, engaged: -1, home: [p[0], p[1]], pack: -1, leg: 0, adds: 0, summoned: false, evade: false, level: 1, bar: 0, own: 0, plan: [], who: "", boons: [], gear: [], held: null, rescue: 0, falls: 0, dive: null, diveAt: 0, going: -1, pacts: [], unrest: 0, unrestAt: 0, moved: 0, spoke: 0, prey: 0, wish: "", dry: {} };
+  const e: Ent = { id: s.next++, kind, type, name, x: p[0], z: p[1], fx: 0, fz: kind === "player" ? -1 : 1, r, hp, maxHp: hp, res: 0, dead: false, diedAt: 0, target: 0, ally: 0, moving: false, gcd: 0, cds: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], cast: null, queued: -1, queuedAt: 0, auto: false, swing: 0, swingLen: 1, sulk: null, bot: false, flasks: 0, flaskAt: 0, sit: -1, auras: [], setups: {}, locks: {}, stun: 0, silence: 0, threat: {}, forced: 0, forcedEnd: 0, engaged: -1, home: [p[0], p[1]], pack: -1, leg: 0, adds: 0, summoned: false, evade: false, level: 1, bar: 0, own: 0, plan: [], who: "", boons: [], gear: [], held: null, rescue: 0, falls: 0, dive: null, diveAt: 0, going: -1, pacts: [], unrest: 0, unrestAt: 0, moved: 0, spoke: 0, prey: 0, wish: "", dry: {}, near: [] };
   s.ents.push(e); return e;
 }
 /** Low-level enemies are softer, because low-level characters have few abilities. */
@@ -140,7 +140,7 @@ export function join(c: Content, s: State, m: Member) {
 /** `picks` left out means hired help, built automatically. */
 export function create(c: Content, party: Member[], seed: number, o: { tune?: Tune; level?: number; stage?: number; xp?: number; forecast?: string } = {}): State {
   const L = o.level ?? 1;
-  const w = c.world, s: State = { tick: 0, rng: seed | 0, next: 1, ents: [], events: [], fight: null, last: null, tune: o.tune ?? defaultTune(), level: L, stage: o.stage ?? 0, xp: 0, drops: [], relics: [], prizes: {}, route: [], phase: "run", water: w.water, forecast: "", doom: {}, purse: [], fell: 0, areas: [], slain: [], wipes: 0, tries: 0, tide: 0, tideAt: [], delay: c.match.tides.map(() => 0) };
+  const w = c.world, s: State = { tick: 0, rng: seed | 0, next: 1, ents: [], events: [], fight: null, last: null, tune: o.tune ?? defaultTune(), level: L, stage: o.stage ?? 0, xp: 0, drops: [], relics: [], prizes: {}, route: [], phase: "run", water: w.water, forecast: "", doom: {}, purse: [], fell: 0, areas: [], slain: [], tries: 0, tide: 0, tideAt: [], delay: c.match.tides.map(() => 0) };
   party.forEach((m, i) => { const p = enlist(c, s, m, [w.spawn[0] + (i % 2 ? 2 : 0), w.spawn[1] + i * 1.2], L); if (!i) p.bar = m.xp ?? o.xp ?? 0; if (!i && !m.picks) p.boons = autoPicks(c, m.cls, p.level, () => rand(s)); });
   muster(c, s); for (const p of players(s)) p.hp = p.maxHp;
   s.areas = w.areas.map(a => ({ awake: false, gone: a.camps.flatMap((k, i) => k.rare && rand(s) >= c.match.rare ? [i] : []), slain: false, drowned: false }));
@@ -198,8 +198,8 @@ function match(c: Content, s: State) {
   if (s.tick % TPS === 0) { nearby(c, s); const shut = (i: number) => { const n = takenBy(c, s, i); return !wetter && n > 0 && n <= s.tide && s.tick - s.tideAt[n - 1] >= T(c.match.tides[n - 1].warn + s.delay[n - 1] + c.match.shut); };
     for (const e of s.ents) if (e.kind === "enemy" && !e.dead && !(last && c.world.areas[Math.floor(e.pack / 20)]?.needs) && e.engaged < 0 && !e.evade && (s.water - height(c, e.home[0], e.home[1]) > c.rules.deep || shut(Math.floor(e.pack / 20)))) die(c, s, e, "");
     c.world.areas.forEach((a, i) => { const v = s.areas[i], p = a.bossAt ?? a.at; if (!v.drowned && !a.needs && (s.water - height(c, p[0], p[1]) > c.rules.deep || shut(i))) { v.drowned = true; s.route = s.route.filter(k => k !== a.boss); if (a.boss && !v.slain) s.events.push({ k: "lost", src: 0, dst: 0, name: a.name }); } }); }
-  // Nobody left standing: everyone wakes by a fire. Nothing found is lost, but luck drops and the newest reward leaves the purse. On the harder stages the third time ends the run.
-  if (ps.every(p => p.dead) && ps.every(p => s.tick - p.diedAt > T(4))) { const f = hearth(c, s, ps[0]); s.wipes = Math.min(s.slain.length, s.wipes + 1); s.fell++; const gone = s.purse.pop();
+  // Nobody left standing: everyone wakes by a fire. Nothing found is lost, but the newest reward leaves the purse. On the harder stages the third time ends the run.
+  if (ps.every(p => p.dead) && ps.every(p => s.tick - p.diedAt > T(4))) { const f = hearth(c, s, ps[0]); s.fell++; const gone = s.purse.pop();
     if (strict(c, s) && s.fell >= c.match.falls) { s.phase = "lost"; s.purse = []; for (const d of s.drops) s.events.push({ k: "loot", src: d.to, dst: d.to, drop: d }); s.drops = []; s.events.push({ k: "ruin", src: 0, dst: 0 }); return; } const was = worn(c, s); s.tries++; for (const e of s.ents) if (c.enemies[e.type]?.rank === "boss" && !e.dead) { e.maxHp = Math.round(e.maxHp * worn(c, s) / was); e.hp = Math.min(e.hp, e.maxHp); } s.events.push({ k: "wipe", src: 0, dst: 0, name: f.name, n: gone }); for (const p of ps) { p.falls = 0; revive(c, s, p, f.at, 1); } }
   const rate = c.rules.floodPerSecond * (last ? 1 + Math.max(0, last - after) / 20 : 1); // rises, so nobody can out-heal it
   if (s.tick % TPS === 0) for (const p of ps) if (!p.dead && (depth(c, s, p) > c.rules.deep || buried(c, s, p) >= 0)) { const wet = p.maxHp * rate * (mod(c, s, p, "dry") ? 0.5 : 1); p.hp -= wet; s.events.push({ k: "ouch", src: 0, dst: p.id, n: wet, name: "flood" }); if (p.hp <= 0) die(c, s, p, depth(c, s, p) > c.rules.deep ? "the flood" : forecastOf(c, s).killer); }
@@ -241,19 +241,21 @@ function die(c: Content, s: State, e: Ent, by: string) {
     else { if (next && s.slain.length >= next.after) { s.tide++; s.tideAt.push(s.tick); s.events.push({ k: "tide", src: 0, dst: 0, n: s.tide }); } if (c.world.areas.some(x => x.needs === s.slain.length)) s.events.push({ k: "open", src: 0, dst: 0 }); } }
   e.threat = {}; e.engaged = -1;
 }
-/** Keep count of near misses for a pinned piece. */
+/** A pinned piece dropped, and the pin comes off, or it didn't. A near miss waits in `near` and only counts if the party goes on to win. */
 function hoped(c: Content, s: State, p: Ent, items: Item[], boss?: string) {
   const w = c.gear.storied.find(x => x.id === p.wish); if (!w || (boss && w.from !== boss)) return; const hit = items.some(i => i.effect === w.id); if (!hit && !boss) return;
-  if (hit) delete p.dry[w.id]; else p.dry[w.id] = (p.dry[w.id] ?? 0) + 1; s.events.push({ k: "wish", src: 0, dst: p.id, name: w.id, n: hit ? 0 : p.dry[w.id] });
+  if (hit) { delete p.dry[w.id]; p.near = p.near.filter(k => k !== w.id); p.wish = ""; } else p.near.push(w.id); s.events.push({ k: "wish", src: 0, dst: p.id, name: w.id, n: hit ? 0 : -1 });
 }
 /** The last boss is dead: everyone playing gets their own share of every reward still in the purse. */
 function openPurse(c: Content, s: State, e: Ent) {
-  for (const p of players(s)) if (!p.bot && s.purse.length) { const l = rollPurse(c, p.type, s.purse, s.slain, () => rand(s)), o: Drop = { id: s.next++, to: p.id, x: e.x + 2, z: e.z + 2, from: "The purse", ...l }; s.drops.push(o); s.events.push({ k: "drop", src: 0, dst: p.id, drop: o }); hoped(c, s, p, l.items); }
+  for (const p of players(s)) if (!p.bot) { if (s.purse.length) { const l = rollPurse(c, p.type, s.purse, s.slain, () => rand(s), p.wish), o: Drop = { id: s.next++, to: p.id, x: e.x + 2, z: e.z + 2, from: "The purse", ...l }; s.drops.push(o); s.events.push({ k: "drop", src: 0, dst: p.id, drop: o }); hoped(c, s, p, l.items); }
+    for (const k of p.near) { p.dry[k] = (p.dry[k] ?? 0) + 1; s.events.push({ k: "wish", src: 0, dst: p.id, name: k, n: p.dry[k] }); } p.near = []; }
 }
 /** Someone stopped an enemy's cast. */
 function kicked(c: Content, s: State, p: Ent, e: Ent) {
   s.events.push({ k: "kick", src: p.id, dst: e.id }); const r = relic(c, s, "hush"); if (!r) return;
-  for (const o of players(s)) if (!o.dead) { healPlayer(c, s, p, o, r.n, false); o.auras = o.auras.filter(a => a.name !== "Hush"); o.auras.push({ name: "Hush", src: p.id, end: s.tick + T(6), next: s.tick + TPS, dmg: 1 + r.n2! }); }
+  for (const o of players(s)) if (!o.dead) healPlayer(c, s, p, o, r.n, false);
+  p.auras = p.auras.filter(a => a.name !== "Hush"); p.auras.push({ name: "Hush", src: p.id, end: s.tick + T(6), next: s.tick + TPS, dmg: 1 + r.n2! });
 }
 /** How well each half of a balanced pair is working right now: both do well near the middle, one gains and the other loses toward an end. */
 export function lean(c: Content, s: State, p: Ent) {

@@ -66,8 +66,8 @@ export function rollDrop(c: Content, cls: string, rank: string, stage: number, r
 export interface Pin { id: string; more: number }
 /** What a boss can leave for one class: ordinary items by slot, and its storied pieces with their real chances. */
 export function lootTable(c: Content, cls: string, boss: string, stage: number, luck: number, pin: Pin = { id: "", more: 0 }) {
-  const g = c.gear.chase, list = c.gear.storied.filter(e => e.from === boss && mine(e, cls)), p = Math.min(g.max, g.base + g.luck * luck + g.stage * stage) * (c.world.areas.find(a => a.boss === boss)?.needs ? g.last : 1);
-  return { slots: c.enemies[boss].loot!, odds: chestOdds(c, stage, c.gear.drops.boss.luck + luck), count: c.gear.drops.boss.items, chase: list.map(e => ({ e, p: e.id === pin.id ? Math.min(1, p + pin.more) : p })) };
+  const g = c.gear.chase, list = c.gear.storied.filter(e => e.from === boss && mine(e, cls)), p = (g.base + g.luck * luck + g.stage * stage) * (c.world.areas.find(a => a.boss === boss)?.needs ? g.last : 1);
+  return { slots: c.enemies[boss].loot!, odds: chestOdds(c, stage, c.gear.drops.boss.luck + luck), count: c.gear.drops.boss.items, chase: list.map(e => ({ e, p: Math.min(1, e.id === pin.id ? p + pin.more : p) })) };
 }
 export function rollBoss(c: Content, cls: string, boss: string, stage: number, luck: number, rnd: () => number, pin?: Pin): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
   const t = lootTable(c, cls, boss, stage, luck, pin), items: Item[] = [], n = t.slots.length, off = Math.floor(rnd() * n);
@@ -75,12 +75,14 @@ export function rollBoss(c: Content, cls: string, boss: string, stage: number, l
   for (const { e, p } of t.chase) if (rnd() < p) items.push({ ...rollItem(c, cls, e.slot, 1, rnd), kind: undefined, q: 3, name: e.name, effect: e.id });
   return { items, scrap: 3, flask: 1 };
 }
-/** One person's share of the purse. Its storied pieces come from the bosses killed this run. */
-export function rollPurse(c: Content, cls: string, purse: number[], slain: string[], rnd: () => number): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
-  const items: Item[] = [], from = c.gear.storied.filter(e => slain.includes(e.from!) && mine(e, cls)); let scrap = 0;
-  for (const k of purse) { const r = c.match.purse[k]; scrap += r.scrap; for (let i = 0; i < r.items; i++) items.push(rollItem(c, cls, SLOTS[Math.floor(rnd() * SLOTS.length)], r.q, rnd)); if (rnd() < r.storied && from.length) { const e = pick(from, rnd); items.push({ ...rollItem(c, cls, e.slot, 1, rnd), kind: undefined, q: 3, name: e.name, effect: e.id }); } }
+/** One person's share of the purse. Its storied pieces come from the bosses killed this run, and what they have pinned comes first. */
+export function rollPurse(c: Content, cls: string, purse: number[], slain: string[], rnd: () => number, wish = ""): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
+  const items: Item[] = []; let from = c.gear.storied.filter(e => slain.includes(e.from!) && mine(e, cls)), scrap = 0;
+  for (const k of purse) { const r = c.match.purse[k]; scrap += r.scrap; for (let i = 0; i < r.items; i++) items.push(rollItem(c, cls, SLOTS[Math.floor(rnd() * SLOTS.length)], r.q, rnd)); if (rnd() < r.storied && from.length) { const e = from.find(x => x.id === wish) ?? pick(from, rnd); from = from.filter(x => x !== e); items.push({ ...rollItem(c, cls, e.slot, 1, rnd), kind: undefined, q: 3, name: e.name, effect: e.id }); } }
   return { items, scrap, flask: 0 };
 }
+/** Chance that the purse, as it stands, holds a pinned piece, if its boss is dead. */
+export const purseOdds = (c: Content, purse: number[]) => 1 - purse.reduce((n, k) => n * (1 - c.match.purse[k].storied), 1);
 /** Luck and the stage both raise the odds of better items. */
 export function chestOdds(c: Content, stage: number, relics: number): number[] { const n = relics + c.progress.stages[stage].chest, storied = Math.min(0.08, 0.004 * n), fine = Math.min(0.6, 0.05 * n), sound = Math.min(1 - storied - fine, 0.35 + 0.04 * n); return [1 - storied - fine - sound, sound, fine, storied]; }
 export function openChest(c: Content, cls: string, stage: number, relics: number, count: number, rnd: () => number): Item[] {
