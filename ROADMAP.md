@@ -14,7 +14,7 @@ How things work today is in the game doc; why, in [DECISIONS.md](DECISIONS.md).
 | 1 | Habits (called tricks at first) for the Barbarian and the Weather mage | ✅ |
 | 2 | Shuffled Valley, two more regular bosses, a second final boss | ✅ |
 | 3 | Level-by-level table to 60 for all nine classes, agreed before any of it is built | 🟨 [LEVELS.md](LEVELS.md): 1–20 approved, 21–60 a draft |
-| 4 | Make the stats compete. Then levels 1–20 with their camp unlocks and item slots, cap at 20, and the best-gear list | 🟨 Stats done and results sent. Levels not started |
+| 4 | Make the stats compete. Then levels 1–20 with their camp unlocks and item slots, cap at 20, and the best-gear list | 🟨 Stats done. Levels 1–20 built but unfinished: level 20 on Deluge is too easy, and the other docs still describe the old levels |
 | 5 | Highland moors and the drowned town, cap 40, then reactions | ⬜ |
 | 6 | The cave and Thawing ice, cap 60 | ⬜ |
 

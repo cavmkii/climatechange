@@ -54,7 +54,8 @@
    "each": 0.05,
    "fade": 15,
    "grace": 3
-  }
+  },
+  "mount": 1.5
  },
  "roles": {
   "tank": {
@@ -185,7 +186,13 @@
     "step": 0.2,
     "lean": 0.35,
     "sulk": 4,
-    "back": 30
+    "back": 30,
+    "quick": {
+     "level": 6,
+     "name": "Not That Long",
+     "text": "When one of them walks off, they’re back in half the time.",
+     "to": 0.5
+    }
    },
    "off": "The healer's hand"
   },
@@ -271,7 +278,7 @@
     "taken": 0.5
    },
    "text": "Roll the way you're moving and take half damage for 2 seconds.",
-   "level": 5
+   "level": 4
   },
   {
    "id": "arrowfall",
@@ -366,7 +373,8 @@
    "cost": 14,
    "healParty": 0.16,
    "text": "Heals the whole party.",
-   "level": 5
+   "level": 6,
+   "was": 5
   },
   {
    "id": "hack",
@@ -449,7 +457,8 @@
    "cost": 40,
    "radius": 6,
    "text": "Hits everything within 6m of the target. Costs a lot of Rage.",
-   "level": 5
+   "level": 6,
+   "was": 5
   },
   {
    "id": "oath",
@@ -539,7 +548,8 @@
     "taken": 0.65
    },
    "text": "The whole party takes 35% less damage for 6 seconds.",
-   "level": 5
+   "level": 6,
+   "was": 5
   },
   {
    "id": "shieldcut",
@@ -628,7 +638,8 @@
     "taken": 0.5
    },
    "text": "Take half damage for 6 seconds.",
-   "level": 5
+   "level": 6,
+   "was": 5
   },
   {
    "id": "cut",
@@ -700,7 +711,7 @@
     "dps": 0.2
    },
    "text": "The target bleeds for 10 seconds.",
-   "level": 5
+   "level": 4
   },
   {
    "id": "slip",
@@ -785,7 +796,7 @@
     "speed": 1.45
    },
    "text": "The whole party moves 45% faster for 5 seconds, even in water.",
-   "level": 5
+   "level": 4
   },
   {
    "id": "hail",
@@ -882,7 +893,7 @@
    "name": "Make Up",
    "text": "The healer heals the whole party, and the meter goes straight back to the middle.",
    "on": "self",
-   "level": 5,
+   "level": 4,
    "by": "rest",
    "tilt": 0,
    "cd": 20,
@@ -896,13 +907,14 @@
    "name": "Fan of Arrows",
    "text": "A quick spread of arrows. Hits everything within 7m of the target, and you can fire it on the run.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 28,
    "dmg": 1,
    "cd": 9,
    "cost": 14,
    "radius": 7,
-   "mobile": true
+   "mobile": true,
+   "was": 4
   },
   {
    "id": "downhill",
@@ -911,7 +923,7 @@
    "name": "Downhill Run",
    "text": "For 6 seconds, run 40% faster and hit 25% harder.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "cd": 26,
    "offGcd": true,
    "buff": {
@@ -919,7 +931,8 @@
     "dur": 6,
     "speed": 1.4,
     "dmg": 1.25
-   }
+   },
+   "was": 7
   },
   {
    "id": "longshot",
@@ -928,12 +941,13 @@
    "name": "Long Shot",
    "text": "One slow, careful arrow from very far away.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 36,
    "cast": 2.5,
    "dmg": 2.8,
    "cd": 12,
-   "cost": 18
+   "cost": 18,
+   "was": 4
   },
   {
    "id": "lastword",
@@ -942,12 +956,13 @@
    "name": "Last Word",
    "text": "Hits three times as hard if the target is below 35% health.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 30,
    "dmg": 1.5,
    "execute": 3,
    "cd": 16,
-   "cost": 18
+   "cost": 18,
+   "was": 7
   },
   {
    "id": "snaptrap",
@@ -956,13 +971,14 @@
    "name": "Snap Trap",
    "text": "Stuns the target for 3 seconds and leaves it Rooted. Bosses only lose their cast.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 24,
    "dmg": 0.8,
    "stun": 3,
    "sets": "Rooted",
    "cd": 14,
-   "cost": 12
+   "cost": 12,
+   "was": 4
   },
   {
    "id": "pitfall",
@@ -971,13 +987,14 @@
    "name": "Pitfall",
    "text": "The ground gives way. Drags everything within 9m to the target and hits it all.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 26,
    "dmg": 1.5,
    "radius": 9,
    "pull": "target",
    "cd": 22,
-   "cost": 20
+   "cost": 20,
+   "was": 7
   },
   {
    "id": "seedburst",
@@ -986,11 +1003,12 @@
    "name": "Seedburst",
    "text": "Instant. A large heal for your chosen ally.",
    "on": "ally",
-   "level": 4,
+   "level": 5,
    "range": 32,
    "heal": 0.24,
    "cd": 12,
-   "cost": 11
+   "cost": 11,
+   "was": 4
   },
   {
    "id": "harvest",
@@ -999,7 +1017,7 @@
    "name": "High Summer",
    "text": "Heals the whole party, and keeps healing them for 10 seconds.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "healParty": 0.1,
    "partyBuff": true,
    "buff": {
@@ -1008,7 +1026,8 @@
     "hot": 0.014
    },
    "cd": 32,
-   "cost": 18
+   "cost": 18,
+   "was": 7
   },
   {
    "id": "volley",
@@ -1017,12 +1036,13 @@
    "name": "Thorn Volley",
    "text": "Hits everything within 5m of the target with a burst of thorns.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 26,
    "dmg": 1.6,
    "radius": 5,
    "cd": 9,
-   "cost": 7
+   "cost": 7,
+   "was": 4
   },
   {
    "id": "antlers",
@@ -1031,7 +1051,7 @@
    "name": "Antlers Down",
    "text": "For 8 seconds, hit 50% harder and take 20% less damage.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "cd": 30,
    "offGcd": true,
    "buff": {
@@ -1039,7 +1059,8 @@
     "dur": 8,
     "dmg": 1.5,
     "taken": 0.8
-   }
+   },
+   "was": 7
   },
   {
    "id": "barkskin",
@@ -1048,7 +1069,7 @@
    "name": "Barkskin",
    "text": "Your chosen ally takes 35% less damage for 8 seconds, and thorns hurt whatever hits them.",
    "on": "ally",
-   "level": 4,
+   "level": 5,
    "range": 32,
    "cd": 14,
    "cost": 8,
@@ -1057,7 +1078,8 @@
     "dur": 8,
     "taken": 0.65,
     "thorns": 0.25
-   }
+   },
+   "was": 4
   },
   {
    "id": "grove",
@@ -1066,7 +1088,7 @@
    "name": "Standing Grove",
    "text": "The whole party takes 30% less damage for 6 seconds.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "cd": 36,
    "cost": 12,
    "offGcd": true,
@@ -1075,7 +1097,8 @@
     "name": "Standing Grove",
     "dur": 6,
     "taken": 0.7
-   }
+   },
+   "was": 7
   },
   {
    "id": "redharvest",
@@ -1084,13 +1107,14 @@
    "name": "Red Harvest",
    "text": "Hits everything within 5m of the target and heals you.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 4,
    "dmg": 1.1,
    "radius": 5,
    "selfHeal": 0.05,
    "cd": 9,
-   "cost": 20
+   "cost": 20,
+   "was": 4
   },
   {
    "id": "thresher",
@@ -1099,12 +1123,13 @@
    "name": "Threshing",
    "text": "One enormous swing. Hits everything within 8m of the target.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 4,
    "dmg": 2.3,
    "radius": 8,
    "cd": 22,
-   "cost": 35
+   "cost": 35,
+   "was": 7
   },
   {
    "id": "trophy",
@@ -1113,12 +1138,13 @@
    "name": "Take a Trophy",
    "text": "Hits three times as hard if the target is below 35% health.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 4,
    "dmg": 1.2,
    "execute": 3,
    "cd": 12,
-   "cost": 20
+   "cost": 20,
+   "was": 4
   },
   {
    "id": "fromabove",
@@ -1127,12 +1153,13 @@
    "name": "From Above",
    "text": "Leap up to 28m and land hard enough to stun for 2 seconds. Bosses only lose their cast.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 28,
    "dmg": 2,
    "leap": true,
    "stun": 2,
-   "cd": 24
+   "cd": 24,
+   "was": 7
   },
   {
    "id": "warsong",
@@ -1141,7 +1168,7 @@
    "name": "Loud Song",
    "text": "The whole party hits 12% harder for 8 seconds. Builds 20 Rage.",
    "on": "self",
-   "level": 4,
+   "level": 5,
    "cd": 24,
    "gain": 20,
    "offGcd": true,
@@ -1150,7 +1177,8 @@
     "name": "Loud Song",
     "dur": 8,
     "dmg": 1.12
-   }
+   },
+   "was": 4
   },
   {
    "id": "earsplit",
@@ -1159,13 +1187,14 @@
    "name": "Earsplitter",
    "text": "A shout that hits everything within 9m of the target and stuns it for 2.5 seconds. Bosses only lose their cast.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 9,
    "dmg": 1.4,
    "radius": 9,
    "stun": 2.5,
    "cd": 26,
-   "cost": 25
+   "cost": 25,
+   "was": 7
   },
   {
    "id": "palm",
@@ -1174,11 +1203,12 @@
    "name": "Laid Hands",
    "text": "Heals your chosen ally.",
    "on": "ally",
-   "level": 4,
+   "level": 5,
    "range": 32,
    "heal": 0.2,
    "cd": 12,
-   "cost": 20
+   "cost": 20,
+   "was": 4
   },
   {
    "id": "feastday",
@@ -1187,10 +1217,11 @@
    "name": "Feast Day",
    "text": "Heals the whole party for a lot.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "healParty": 0.2,
    "cd": 34,
-   "cost": 35
+   "cost": 35,
+   "was": 7
   },
   {
    "id": "burnword",
@@ -1199,7 +1230,7 @@
    "name": "Burning Word",
    "text": "Hits the target and sets it alight for 8 seconds.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 16,
    "dmg": 1.1,
    "dot": {
@@ -1209,7 +1240,8 @@
    },
    "threat": 3,
    "cd": 10,
-   "cost": 15
+   "cost": 15,
+   "was": 4
   },
   {
    "id": "reckon",
@@ -1218,13 +1250,14 @@
    "name": "Day of Reckoning",
    "text": "Hits everything within 8m of the target, very hard.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 5,
    "dmg": 2.8,
    "radius": 8,
    "threat": 3,
    "cd": 24,
-   "cost": 35
+   "cost": 35,
+   "was": 7
   },
   {
    "id": "behindme",
@@ -1233,7 +1266,7 @@
    "name": "Stand Behind Me",
    "text": "Your chosen ally takes half damage for 5 seconds.",
    "on": "ally",
-   "level": 4,
+   "level": 5,
    "range": 32,
    "cd": 14,
    "cost": 12,
@@ -1242,7 +1275,8 @@
     "name": "Stand Behind Me",
     "dur": 5,
     "taken": 0.5
-   }
+   },
+   "was": 4
   },
   {
    "id": "unbroken",
@@ -1251,7 +1285,7 @@
    "name": "Unbroken",
    "text": "For 5 seconds, take 70% less damage, and hurt whatever hits you.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "cd": 36,
    "offGcd": true,
    "buff": {
@@ -1259,7 +1293,8 @@
     "dur": 5,
     "taken": 0.3,
     "thorns": 1
-   }
+   },
+   "was": 7
   },
   {
    "id": "lockshields",
@@ -1268,7 +1303,7 @@
    "name": "Lock Shields",
    "text": "The whole party takes 25% less damage for 5 seconds.",
    "on": "self",
-   "level": 4,
+   "level": 5,
    "cd": 26,
    "cost": 18,
    "offGcd": true,
@@ -1277,7 +1312,8 @@
     "name": "Lock Shields",
     "dur": 5,
     "taken": 0.75
-   }
+   },
+   "was": 4
   },
   {
    "id": "bristle",
@@ -1286,7 +1322,7 @@
    "name": "Bristle",
    "text": "For 8 seconds, take 25% less damage, and hurt whatever hits you.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "cd": 28,
    "offGcd": true,
    "buff": {
@@ -1294,7 +1330,8 @@
     "dur": 8,
     "taken": 0.75,
     "thorns": 0.8
-   }
+   },
+   "was": 7
   },
   {
    "id": "headbutt",
@@ -1303,13 +1340,14 @@
    "name": "Headbutt",
    "text": "Hits hard and stuns for 2 seconds. Bosses only lose their cast.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 4,
    "dmg": 1.6,
    "stun": 2,
    "threat": 3,
    "cd": 12,
-   "cost": 18
+   "cost": 18,
+   "was": 4
   },
   {
    "id": "lastround",
@@ -1318,13 +1356,14 @@
    "name": "Last Round",
    "text": "Hits three times as hard if the target is below 35% health.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 4,
    "dmg": 1.8,
    "execute": 3,
    "threat": 3,
    "cd": 18,
-   "cost": 25
+   "cost": 25,
+   "was": 7
   },
   {
    "id": "rally",
@@ -1333,7 +1372,7 @@
    "name": "Rally",
    "text": "The whole party hits 10% harder and moves 15% faster for 8 seconds.",
    "on": "self",
-   "level": 4,
+   "level": 5,
    "cd": 26,
    "cost": 12,
    "offGcd": true,
@@ -1343,7 +1382,8 @@
     "dur": 8,
     "dmg": 1.1,
     "speed": 1.15
-   }
+   },
+   "was": 4
   },
   {
    "id": "formup",
@@ -1352,7 +1392,7 @@
    "name": "Form Up",
    "text": "Drags everything within 12m to you, hits it, and makes it attack you for 3 seconds.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 12,
    "dmg": 1,
    "radius": 12,
@@ -1360,7 +1400,8 @@
    "taunt": 3,
    "tauntRadius": 12,
    "threat": 3,
-   "cd": 26
+   "cd": 26,
+   "was": 7
   },
   {
    "id": "pocket",
@@ -1369,12 +1410,13 @@
    "name": "Light Fingers",
    "text": "Hits the target and steals 35 Energy.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 4,
    "dmg": 0.7,
    "gain": 35,
    "cd": 14,
-   "offGcd": true
+   "offGcd": true,
+   "was": 4
   },
   {
    "id": "bigscore",
@@ -1383,7 +1425,7 @@
    "name": "The Big Score",
    "text": "On a Cracked, Soaked or Rooted target, nearly quadruples its damage.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 4,
    "dmg": 1.5,
    "cd": 22,
@@ -1393,7 +1435,8 @@
     "Soaked",
     "Rooted"
    ],
-   "payDmg": 4
+   "payDmg": 4,
+   "was": 7
   },
   {
    "id": "redline",
@@ -1402,7 +1445,7 @@
    "name": "Red Line",
    "text": "Hits the target and opens a second bleed for 8 seconds.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 4,
    "dmg": 0.8,
    "dot": {
@@ -1411,7 +1454,8 @@
     "dps": 0.25
    },
    "cd": 12,
-   "cost": 20
+   "cost": 20,
+   "was": 4
   },
   {
    "id": "bleedout",
@@ -1420,12 +1464,13 @@
    "name": "Bleed Out",
    "text": "Hits three times as hard if the target is below 35% health.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 4,
    "dmg": 1.4,
    "execute": 3,
    "cd": 16,
-   "cost": 25
+   "cost": 25,
+   "was": 7
   },
   {
    "id": "firepot",
@@ -1434,7 +1479,7 @@
    "name": "Fire Pot",
    "text": "Throw it from up to 20m. Hits everything within 6m of the target and leaves it burning.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 20,
    "dmg": 0.8,
    "radius": 6,
@@ -1445,7 +1490,8 @@
     "dps": 0.12
    },
    "cd": 10,
-   "cost": 20
+   "cost": 20,
+   "was": 4
   },
   {
    "id": "keg",
@@ -1454,13 +1500,14 @@
    "name": "Powder Keg",
    "text": "Blows up everything within 8m of the target and stuns it for 1.5 seconds. Bosses only lose their cast.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 20,
    "dmg": 2.4,
    "radius": 8,
    "stun": 1.5,
    "cd": 24,
-   "cost": 30
+   "cost": 30,
+   "was": 7
   },
   {
    "id": "balllight",
@@ -1469,7 +1516,7 @@
    "name": "Ball Lightning",
    "text": "Follows the target around for 8 seconds, shocking it. You can cast it on the run.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 28,
    "dmg": 0.6,
    "dot": {
@@ -1479,7 +1526,8 @@
    },
    "cd": 11,
    "cost": 8,
-   "mobile": true
+   "mobile": true,
+   "was": 4
   },
   {
    "id": "frontride",
@@ -1488,7 +1536,7 @@
    "name": "Ride the Front",
    "text": "For 6 seconds, move 40% faster and hit 25% harder.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "cd": 26,
    "offGcd": true,
    "buff": {
@@ -1496,7 +1544,8 @@
     "dur": 6,
     "speed": 1.4,
     "dmg": 1.25
-   }
+   },
+   "was": 7
   },
   {
    "id": "skyhammer",
@@ -1505,13 +1554,14 @@
    "name": "Sky Hammer",
    "text": "A bolt from straight above. Hits everything within 5m of the target.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 28,
    "cast": 2,
    "dmg": 2,
    "radius": 5,
    "cd": 12,
-   "cost": 10
+   "cost": 10,
+   "was": 4
   },
   {
    "id": "supercell",
@@ -1520,13 +1570,14 @@
    "name": "Supercell",
    "text": "The whole sky at once. Hits everything within 9m of the target.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 28,
    "cast": 3,
    "dmg": 3.8,
    "radius": 9,
    "cd": 28,
-   "cost": 22
+   "cost": 22,
+   "was": 7
   },
   {
    "id": "coldsnap",
@@ -1535,13 +1586,14 @@
    "name": "Cold Snap",
    "text": "Freezes everything within 5m of the target for 2.5 seconds. Bosses only lose their cast.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 28,
    "dmg": 0.8,
    "radius": 5,
    "stun": 2.5,
    "cd": 14,
-   "cost": 10
+   "cost": 10,
+   "was": 4
   },
   {
    "id": "whiteout",
@@ -1550,14 +1602,15 @@
    "name": "Whiteout",
    "text": "Hits everything within 9m of the target and leaves it all Rooted.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "range": 28,
    "dmg": 2,
    "radius": 9,
    "sets": "Rooted",
    "spread": true,
    "cd": 26,
-   "cost": 18
+   "cost": 18,
+   "was": 7
   },
   {
    "id": "tantrum",
@@ -1566,13 +1619,14 @@
    "name": "Tantrum",
    "text": "The fighter hits everything within 5m of the target. Winds them up.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "by": "rage",
    "tilt": 14,
    "range": 4,
    "dmg": 1.4,
    "radius": 5,
-   "cd": 10
+   "cd": 10,
+   "was": 4
   },
   {
    "id": "offleash",
@@ -1581,7 +1635,7 @@
    "name": "Off the Leash",
    "text": "For 8 seconds, both of them do 30% more damage. Winds them up a little.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "by": "rage",
    "tilt": 8,
    "cd": 28,
@@ -1590,7 +1644,8 @@
     "name": "Off the Leash",
     "dur": 8,
     "dmg": 1.3
-   }
+   },
+   "was": 7
   },
   {
    "id": "picnic",
@@ -1599,7 +1654,7 @@
    "name": "Picnic",
    "text": "The healer keeps the whole party healing for 8 seconds. Calms them both down.",
    "on": "self",
-   "level": 4,
+   "level": 5,
    "by": "rest",
    "tilt": -12,
    "cd": 18,
@@ -1608,7 +1663,8 @@
     "name": "Picnic",
     "dur": 8,
     "hot": 0.018
-   }
+   },
+   "was": 4
   },
   {
    "id": "holdhands",
@@ -1617,7 +1673,7 @@
    "name": "Hold Hands",
    "text": "Heals your chosen ally, who then takes 40% less damage for 6 seconds. Calms them a little.",
    "on": "ally",
-   "level": 7,
+   "level": 8,
    "by": "rest",
    "tilt": -8,
    "range": 32,
@@ -1627,7 +1683,8 @@
     "name": "Hold Hands",
     "dur": 6,
     "taken": 0.6
-   }
+   },
+   "was": 7
   },
   {
    "id": "tagteam",
@@ -1636,11 +1693,12 @@
    "name": "Tag Team",
    "text": "One hits the target while the other heals whoever is most hurt. Doesn't move the meter.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "range": 4,
    "dmg": 1.2,
    "lowHeal": 0.07,
-   "cd": 8
+   "cd": 8,
+   "was": 4
   },
   {
    "id": "timing",
@@ -1649,7 +1707,7 @@
    "name": "Perfect Timing",
    "text": "The meter goes straight to the middle, and the whole party hits 12% harder and takes 12% less damage for 6 seconds.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "center": true,
    "offGcd": true,
    "cd": 32,
@@ -1659,7 +1717,8 @@
     "dur": 6,
     "dmg": 1.12,
     "taken": 0.88
-   }
+   },
+   "was": 7
   },
   {
    "id": "nail",
@@ -1723,7 +1782,7 @@
    "name": "Soul Ward",
    "text": "For 4 seconds, take 55% less damage.",
    "on": "self",
-   "level": 5,
+   "level": 4,
    "cd": 22,
    "offGcd": true,
    "buff": {
@@ -1751,7 +1810,7 @@
    "name": "Renew the Vow",
    "text": "Clears your Unrest. For 8 seconds, hit 20% harder.",
    "on": "self",
-   "level": 4,
+   "level": 5,
    "sub": "fairdeal",
    "cd": 24,
    "offGcd": true,
@@ -1760,7 +1819,8 @@
     "name": "Vow",
     "dur": 8,
     "dmg": 1.2
-   }
+   },
+   "was": 4
   },
   {
    "id": "letter",
@@ -1768,12 +1828,13 @@
    "name": "Letter of the Law",
    "text": "One exact strike, very hard.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "sub": "fairdeal",
    "range": 4,
    "dmg": 2.6,
    "cd": 18,
-   "cost": 22
+   "cost": 22,
+   "was": 7
   },
   {
    "id": "provoke",
@@ -1781,13 +1842,14 @@
    "name": "Provoke",
    "text": "Hits hard, and gives you 2 Unrest.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "sub": "badfaith",
    "range": 4,
    "dmg": 1.5,
    "cd": 10,
    "cost": 12,
-   "stir": 2
+   "stir": 2,
+   "was": 4
   },
   {
    "id": "letspeak",
@@ -1795,13 +1857,14 @@
    "name": "Let It Speak",
    "text": "Spends all your Unrest. Every point adds a lot of damage.",
    "on": "enemy",
-   "level": 7,
+   "level": 8,
    "sub": "badfaith",
    "range": 8,
    "dmg": 1.2,
    "cd": 16,
    "cost": 16,
-   "vent": 0.55
+   "vent": 0.55,
+   "was": 7
   },
   {
    "id": "chorus",
@@ -1809,13 +1872,14 @@
    "name": "Chorus",
    "text": "They all speak at once. Hits everything within 5m of the target.",
    "on": "enemy",
-   "level": 4,
+   "level": 5,
    "sub": "manyv",
    "range": 8,
    "dmg": 1.2,
    "cd": 10,
    "cost": 14,
-   "radius": 5
+   "radius": 5,
+   "was": 4
   },
   {
    "id": "allatonce",
@@ -1823,7 +1887,7 @@
    "name": "All at Once",
    "text": "Your pact abilities are ready again. For 6 seconds, hit 15% harder.",
    "on": "self",
-   "level": 7,
+   "level": 8,
    "sub": "manyv",
    "cd": 36,
    "offGcd": true,
@@ -1832,7 +1896,8 @@
     "name": "All at Once",
     "dur": 6,
     "dmg": 1.15
-   }
+   },
+   "was": 7
   },
   {
    "id": "girder",
@@ -1950,6 +2015,153 @@
    "pull": "target",
    "cd": 14,
    "cost": 13
+  },
+  {
+   "id": "warnshot",
+   "cls": "ranger",
+   "name": "Warning Shot",
+   "text": "Knocks the target 8m back. Bosses stay put, and move and swing at half speed for 3 seconds instead.",
+   "on": "enemy",
+   "level": 12,
+   "trainer": true,
+   "range": 28,
+   "dmg": 0.8,
+   "cd": 18,
+   "cost": 10,
+   "push": 8,
+   "slow": {
+    "dur": 3,
+    "to": 0.5,
+    "boss": true
+   }
+  },
+  {
+   "id": "windfall",
+   "cls": "druid",
+   "name": "Windfall",
+   "text": "Drops fruit at your chosen ally’s feet. It heals the first three friends to walk over it, once each.",
+   "on": "ally",
+   "level": 12,
+   "trainer": true,
+   "range": 32,
+   "cd": 20,
+   "cost": 9,
+   "fruit": {
+    "n": 3,
+    "heal": 0.14,
+    "dur": 20
+   }
+  },
+  {
+   "id": "throwsome",
+   "cls": "barbarian",
+   "name": "Throw Something",
+   "text": "Hits a target up to 20m away with whatever is nearest, and gains a little Rage.",
+   "on": "enemy",
+   "level": 12,
+   "trainer": true,
+   "range": 20,
+   "dmg": 1.1,
+   "cd": 10,
+   "gain": 8
+  },
+  {
+   "id": "longwalk",
+   "cls": "paladin",
+   "name": "Long Walk",
+   "text": "Run to a friend up to 25m away. They take 30% less damage for 5 seconds.",
+   "on": "ally",
+   "level": 12,
+   "trainer": true,
+   "range": 25,
+   "cd": 16,
+   "cost": 10,
+   "offGcd": true,
+   "leap": true,
+   "buff": {
+    "name": "Long Walk",
+    "dur": 5,
+    "taken": 0.7
+   }
+  },
+  {
+   "id": "throwshield",
+   "cls": "warrior",
+   "name": "Throw the Shield",
+   "text": "Hits up to three enemies, the first up to 20m away, and makes them attack you for 3 seconds.",
+   "on": "enemy",
+   "level": 12,
+   "trainer": true,
+   "range": 20,
+   "dmg": 0.9,
+   "cd": 16,
+   "cost": 12,
+   "threat": 3,
+   "taunt": 3,
+   "jump": {
+    "n": 2,
+    "share": 1
+   }
+  },
+  {
+   "id": "dust",
+   "cls": "rogue",
+   "name": "Handful of Dust",
+   "text": "Everything within 5m of you deals 30% less damage for 5 seconds.",
+   "on": "self",
+   "level": 12,
+   "trainer": true,
+   "radius": 5,
+   "cd": 22,
+   "cost": 15,
+   "weak": {
+    "dur": 5,
+    "to": 0.7
+   }
+  },
+  {
+   "id": "crosswind",
+   "cls": "weathermage",
+   "name": "Crosswind",
+   "text": "Pushes everything within 8m away from you, and clears marked ground there. Bosses stay put, but the ground still clears.",
+   "on": "self",
+   "level": 12,
+   "trainer": true,
+   "radius": 8,
+   "cd": 20,
+   "cost": 8,
+   "push": 8,
+   "clear": true
+  },
+  {
+   "id": "yourturn",
+   "cls": "duo",
+   "name": "Your Turn",
+   "text": "The meter swings to the same distance on the other side.",
+   "on": "self",
+   "level": 12,
+   "trainer": true,
+   "cd": 14,
+   "offGcd": true,
+   "flip": true
+  },
+  {
+   "id": "redtape",
+   "cls": "binder",
+   "name": "Red Tape",
+   "text": "Hits everything in a line up to 16m long. For 5 seconds it all moves and swings at half speed.",
+   "on": "enemy",
+   "level": 12,
+   "trainer": true,
+   "range": 16,
+   "dmg": 0.8,
+   "cd": 16,
+   "cost": 12,
+   "line": 2,
+   "slow": {
+    "dur": 5,
+    "to": 0.5
+   }
   }
  ],
  "enemies": {
@@ -6351,7 +6563,7 @@
   }
  },
  "progress": {
-  "maxLevel": 10,
+  "maxLevel": 20,
   "xp": [
    40,
    170,
@@ -6364,11 +6576,11 @@
    4200
   ],
   "forks": [
-   4,
-   6,
-   8,
-   9,
-   10
+   5,
+   10,
+   13,
+   16,
+   18
   ],
   "kill": {
    "normal": 7,
@@ -6418,11 +6630,21 @@
   ],
   "ease": [
    0.5,
-   0.58,
-   0.68,
-   0.74,
-   0.82,
-   0.9,
+   0.54,
+   0.64,
+   0.72,
+   0.79,
+   0.86,
+   0.93,
+   0.94,
+   0.96,
+   0.97,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
    1,
    1,
    1,
@@ -6439,7 +6661,48 @@
    1,
    25,
    50
-  ]
+  ],
+  "wasForks": [
+   4,
+   6,
+   8,
+   9,
+   10
+  ],
+  "open": {
+   "weapon": 1,
+   "offhand": 1,
+   "chest": 1,
+   "feet": 1,
+   "legs": 4,
+   "hands": 6,
+   "head": 7,
+   "shoulders": 9,
+   "cloak": 11,
+   "ring": 14,
+   "trinket": 17,
+   "trinket2": 19
+  },
+  "pace": {
+   "hours": 40,
+   "minutes": 28.1,
+   "early": 2.4,
+   "run": 2837
+  },
+  "camp": {
+   "trainer": {
+    "level": 12,
+    "scrap": 150
+   },
+   "bench": {
+    "level": 15,
+    "scrap": 300
+   },
+   "mount": {
+    "level": 20,
+    "scrap": 600
+   }
+  }
  },
  "gear": {
   "budget": 10,
@@ -6488,7 +6751,8 @@
       "per": 0.006,
       "text": "healing on you"
      }
-    ]
+    ],
+    "less": 0.28
    }
   },
   "qualities": [

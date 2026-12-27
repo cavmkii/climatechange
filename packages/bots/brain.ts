@@ -37,7 +37,7 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
     const move = far ? go(leader.x - fx * side[1] - fz * side[0], leader.z - fz * side[1] + fx * side[0], 1) : undefined;
     const hurt = me.hp < me.maxHp * 0.95 || (!c.classes[me.type].builds && !c.classes[me.type].balance && me.res < 85);
     let bind: string[] | undefined; if (c.classes[me.type].pacts && !inCombat(s, me)) { const want = s.slain.filter(k => c.pacts[k]).sort((a, b) => KEEPS.indexOf(c.pacts[a].rule.kind) - KEEPS.indexOf(c.pacts[b].rule.kind)).slice(0, holds(c, s, me)); if (want.join() !== me.pacts.join()) bind = want; }
-    return { move, sit: !move && hurt && me.sit < 0 && !inCombat(s, me), ...(bind && { bind }) };
+    return { move, ...(me !== leader && leader.riding !== me.riding && { ride: leader.riding }), sit: !move && !leader.riding && hurt && me.sit < 0 && !inCombat(s, me), ...(bind && { bind }) };
   }
   const it: Intent = {};
   // Get out of the bad first.
@@ -63,6 +63,7 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   it.target = tgt.id; it.attack = role !== "damage" || !tank || me === leader || s.tick - tgt.engaged >= T(1.5);
   const pair = c.classes[me.type].balance, use = (i: number) => { const tilt = i >= 0 ? abil[i].tilt ?? 0 : 0; if (pair && (me.res + tilt >= 97 || me.res + tilt <= 3) && !me.boons.includes("k_filter")) return false; if (i >= 0 && blocked(c, s, { ...me, target: tgt.id, moving: !!it.move, ally: it.ally ?? me.ally }, i) === "") { it.cast = i; return true; } return false; };
 
+  if (!danger && s.fruit.length && me.hp < me.maxHp * 0.65) { const f = s.fruit.find(f => !f.had.includes(me.id) && dist(f, me) < 10); if (f && me !== tank) { it.move = go(f.x, f.z, 1); danger = !!it.move; } }
   if (wet && !danger) { it.move = ashore(c, s, me); danger = true; }
   // The nearest person who isn't tanking picks up the fallen.
   const down = players(s).filter(p => p.dead).sort((a, b) => dist(a, me) - dist(b, me))[0];
@@ -87,7 +88,10 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   const PAY = at(a => a.consumes), SET = at(a => a.sets), pays = () => { if (PAY < 0) return false; const n = ready(c, s, me, abil[PAY], tgt); return !!n && noticed(c, s, m, `${tgt.id}:${n}:${tgt.setups[n].start}`, 0.15, true) && use(PAY); };
   /** The two abilities a subclass adds, and those from pacts, used by what they do instead of by name. */
   const extra = () => { const low = [...party].sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0], worst = low.hp / low.maxHp, big = !!c.enemies[tgt.type].rank || foes.length > 2, sore = party.filter(p => p.hp / p.maxHp < 0.75).length;
-    return abil.some((a, i) => { if (!(a.sub || a.pact) || a.level > me.level) return false; const b = a.buff; if (a.recall && !abil.some((x, j) => x.pact && me.cds[j] > s.tick + T(4))) return false; if (a.vent && me.unrest < 2) return false;
+    return abil.some((a, i) => { if (!(a.sub || a.pact || a.trainer) || a.level > me.level) return false; const b = a.buff;
+      if (a.flip) return !!pair && Math.abs(me.res - 50) > 28 && use(i); if (a.push && a.on === "enemy" && !c.enemies[tgt.type].rank && tgt.target !== me.id) return false;
+      if (a.radius && a.on === "self") { const near = foes.filter(e => dist(e, me) < a.radius! + e.r); return (a.weak ? near.some(e => c.enemies[e.type].rank) || near.length > 2 : role !== "tank" && near.some(e => e.target === me.id || (e.cast && c.enemies[e.type].rank === "boss" && c.enemies[e.type].abilities[e.cast.ab].kind === "circle"))) && use(i); }
+      if (a.leap && a.on === "ally" && (worst > 0.45 || low === me || dist(low, me) > 12)) return false; if (a.taunt && a.jump && me !== tank) return false; if (a.recall && !abil.some((x, j) => x.pact && me.cds[j] > s.tick + T(4))) return false; if (a.vent && me.unrest < 2) return false;
       if (a.on === "ally") { if (worst > 0.7) return false; const was = it.ally; it.ally = low.id; if (use(i)) return true; it.ally = was; return false; }
       if (a.on === "self") return !!(a.healParty || b?.hot ? sore > 1 || worst < 0.5 : b?.dmg ? big && gap < 24 : b?.taken ? worst < 0.6 && big : big) && use(i);
       if (a.execute) return tgt.hp < tgt.maxHp * 0.35 && use(i); if (a.consumes) return !!ready(c, s, me, a, tgt) && use(i); if (a.pull && !a.taunt && foes.length < 2) return false; if (a.pull && a.taunt && me !== tank) return false; if (a.sets && !open(a.sets)) return false; return use(i); }); };

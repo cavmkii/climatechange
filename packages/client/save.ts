@@ -1,10 +1,10 @@
 // A game is a group of friends with one character each. Each PC keeps its own characters and the last it heard of everyone
 // else's. Friends swap news whenever they are in the game at the same time.
 import type { Content } from "../content/schema.ts";
-import { type Hero, SLOTS, itemOk, takes, legal, lift, need, newHero, slots } from "../sim/progress.ts";
+import { type Hero, SLOTS, itemOk, openSlots, rollItem, takes, legal, lift, need, newHero, slots } from "../sim/progress.ts";
 import { type Line, identity, open, reachable } from "../net/rooms.ts";
 import type { Host, Guest, Leave, Peer, Save, Wire } from "../net/lockstep.ts";
-export interface Char extends Hero { cls: string; /** What the player called this character. */ name: string; scrap: number; /** Highest weather stage this character has opened, and bosses killed there towards the next. */ stage: number; marks?: number; at: number; /** What is on the action bar: ability ids, "flask" or "" for each of the twelve slots. */ bar?: string[]; /** Abilities that have had their turn being put on the bar, so one you dragged off stays off. */ placed?: string[]; /** The storied piece this character has pinned, and each piece's near misses. */ wish?: string; dry?: Record<string, number>; /** Tricks kept for good, the ones equipped, and choices won but not yet made. */ kept?: string[]; tricks?: string[]; owed?: string[][] }
+export interface Char extends Hero { cls: string; /** What the player called this character. */ name: string; scrap: number; /** Highest weather stage this character has opened, and bosses killed there towards the next. */ stage: number; marks?: number; at: number; /** What is on the action bar: ability ids, "flask" or "" for each of the twelve slots. */ bar?: string[]; /** Abilities that have had their turn being put on the bar, so one you dragged off stays off. */ placed?: string[]; /** The storied piece this character has pinned, and each piece's near misses. */ wish?: string; dry?: Record<string, number>; /** Tricks kept for good, the ones equipped, and choices won but not yet made. */ kept?: string[]; tricks?: string[]; owed?: string[][]; /** What this character has paid for at camp: lessons by ability id, "bench", "mount". Everything a player buys is there for all their characters. */ got?: string[]; ride?: boolean; /** Made for testing. It buys nothing for the others and gets nothing from them. */ test?: boolean }
 /** `run` names this character for good. `carried` is the XP earned here for each friend's character, and `claimed` is what this character has already collected from each friend. Both only ever grow. */
 interface Entry { name: string; made: number; char: Char; gone?: boolean; run: string; joined: number; carried: Record<string, number>; claimed: Record<string, number> }
 export interface Folk { uid: string; me: boolean; char: Char; run: string; joined: number }
@@ -19,7 +19,8 @@ const MOVED: Record<string, string> = { armor: "chest", charm: "trinket" }, move
 /** Stored data can be out of date or written by someone else: keep only what makes sense. */
 export function clean(raw: any): Char | null {
   if (!raw || typeof raw !== "object" || !c.classes[raw.cls]) return null; const cls = raw.cls as string, h: Char = { ...newHero(), cls, name: tidyName(raw.name) || c.classes[cls].name, scrap: Math.max(0, raw.scrap | 0), stage: Math.max(0, Math.min(c.progress.stages.length - 1, raw.stage | 0)), marks: Math.max(0, Math.min(c.progress.marks - 1, raw.marks | 0)), at: +raw.at || 0 };
-  h.level = Math.max(1, Math.min(c.progress.maxLevel, raw.level | 0 || 1)); h.xp = Math.max(0, +raw.xp || 0); h.picks = legal(c, cls, h.level, Array.isArray(raw.picks) ? raw.picks.map(String) : []);
+  h.level = Math.max(1, Math.min(c.progress.maxLevel, raw.level | 0 || 1)); h.xp = Math.max(0, +raw.xp || 0); /* Saved before levels went to 20: whatever it had then, it keeps. */ h.old = raw.old === undefined ? (h.level > 1 || Object.keys(raw.worn ?? {}).length ? Math.min(10, h.level) : 0) : Math.max(0, Math.min(10, raw.old | 0)); h.picks = legal(c, cls, h.level, Array.isArray(raw.picks) ? raw.picks.map(String) : [], h.old);
+  const list = (x: any): string[] => Array.isArray(x) ? [...new Set(x.map(String))] : [], sold = (id: string) => id === "bench" || id === "mount" || c.abilities.some(a => a.trainer && a.id === id); h.got = list(raw.got).filter(sold); h.learned = list(raw.learned).filter(id => c.abilities.some(a => a.trainer && a.cls === cls && a.id === id)); h.ride = !!raw.ride; if (raw.test) h.test = true;
   const known = new Set([...c.gear.effects, ...c.gear.storied].map(e => e.id)), ok = (i: any) => i && typeof i === "object" && i.stats && c.gear.names[i.slot as "weapon"] && !/[<>&"]/.test(`${i.name}${i.id}${i.kind ?? ""}`) && c.gear.qualities[i.q] && itemOk(c, i) && (!i.effect || known.has(i.effect));
   h.bag = (Array.isArray(raw.bag) ? raw.bag : []).map(moved).filter(ok).slice(0, 80); for (const k of SLOTS) { const i = moved(raw.worn?.[k] ?? raw.worn?.[k === "chest" ? "armor" : k === "trinket" ? "charm" : k]); if (ok(i) && i.slot === takes(k)) h.worn[k] = i; }
   if (Array.isArray(raw.bar)) h.bar = Array.from({ length: 12 }, (_, i) => raw.bar[i] === "flask" || c.abilities.some(a => a.cls === cls && !a.swing && a.id === raw.bar[i]) ? raw.bar[i] : ""); h.placed = Array.isArray(raw.placed) ? raw.placed.map(String).filter((x: string) => c.abilities.some(a => a.id === x)).slice(0, 20) : [];
@@ -52,10 +53,19 @@ export function collect(id: string): { from: string[]; xp: number; up: number } 
 }
 export function enter(id: string | null, name: string, cls: string, called: string, old: boolean, swap = false) {
   const at = Date.now(), gid = id ?? newId(), was = old ? earlier(cls) : null, p = id ? place(id) : null, now = swap && id ? mine[id].char : null;
-  mine[gid] = { name: p?.name ?? name, made: p?.made ?? at, run: newRun(), joined: at, carried: {}, claimed: {}, char: { ...(now ? { ...newHero(), cls, name: "", level: now.level, xp: now.xp, scrap: now.scrap, stage: now.stage, at } : was ? { ...structuredClone(was), at } : { ...newHero(), cls, name: "", scrap: 0, stage: 0, at }), name: tidyName(called) || c.classes[cls].name } }; save(gid); return gid;
+  mine[gid] = { name: p?.name ?? name, made: p?.made ?? at, run: newRun(), joined: at, carried: {}, claimed: {}, char: { ...(now ? { ...newHero(), cls, name: "", level: now.level, old: now.old, got: now.got, xp: now.xp, scrap: now.scrap, stage: now.stage, at } : was ? { ...structuredClone(was), at } : { ...newHero(), cls, name: "", scrap: 0, stage: 0, at }), name: tidyName(called) || c.classes[cls].name } }; save(gid); return gid;
+}
+/** Everything this player's characters have bought. A test character only has its own. */
+export const bought = (h: Char) => new Set(h.test ? h.got : Object.values(mine).filter(e => !e.char.test).flatMap(e => e.char.got ?? []));
+/** Write what has been bought into each character, which is how a run and friends hear of it. */
+function share() { for (const id in mine) { const h = mine[id].char, b = bought(h); h.learned = c.abilities.filter(a => a.trainer && a.cls === h.cls && b.has(a.id)).map(a => a.id); h.ride = b.has("mount"); } }
+/** A character to test from a given level, in a group of its own: something plain in every open slot, talents left to choose, and scrap to spend. */
+export function enterTest(cls: string, level: number) {
+  const id = enter(null, `Test, level ${level}`, cls, `Test ${level}`, false), h = mine[id].char; h.test = true; h.level = level; h.scrap = level < 5 ? 0 : level * level * 4; h.stage = level < 10 ? 0 : level < 20 ? 1 : c.progress.stages.length - 1; h.learned = []; h.ride = false;
+  if (level > 1) for (const k of openSlots(c, level)) h.worn[k] = rollItem(c, cls, k === "trinket2" ? "trinket" : k, level < 10 ? 0 : 1, Math.random); save(id); return id;
 }
 export function leave(id: string) { mine[id].gone = true; save(id); }
-export function save(id: string) { mine[id].char.at = Date.now(); local(); push(); }
+export function save(id: string) { mine[id].char.at = Date.now(); share(); local(); push(); }
 /** After this nothing more is written until the game is reloaded. For test fights that must not count. */
 let shut = false; export const forget = () => { shut = true; };
 function local() { if (shut) return; try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {} }
@@ -74,7 +84,7 @@ export function hear(id: string, raw: any, from: string, here: string[]) {
 }
 export async function load(content: Content, onChange: () => void) {
   c = content; told = onChange; const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) ?? "{}"); } catch { return {}; } };
-  Object.assign(mine, entries(read(KEY))); for (const id in mine) mine[id].run ||= newRun(); const f = read(FRIENDS); for (const w of Object.keys(f)) theirs.set(w, entries(f[w]));
+  Object.assign(mine, entries(read(KEY))); for (const id in mine) mine[id].run ||= newRun(); share(); const f = read(FRIENDS); for (const w of Object.keys(f)) theirs.set(w, entries(f[w]));
   const me = await identity(localStorage.getItem(ID)); uid = me.uid; theirs.delete(uid); try { localStorage.setItem(ID, me.keep); } catch {} ready = true; onChange();
 }
 

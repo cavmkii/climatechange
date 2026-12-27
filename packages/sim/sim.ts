@@ -2,13 +2,13 @@
 import { height, lay } from "./layout.ts";
 import type { Content, Ability, EnemyAbility, Mods, Pact, Trick } from "../content/schema.ts";
 
-import { type Drop, type Item, autoPicks, effectOf, legal, need, rollBoss, rollDrop, rollPurse, rollItem, SLOTS } from "./progress.ts";
+import { type Drop, type Item, autoPicks, effectOf, known, legal, need, openSlots, order, rollBoss, rollDrop, rollPurse, rollItem, takes } from "./progress.ts";
 
 export const TPS = 20;
 export const T = (s: number) => Math.round(s * TPS);
 export type V = [number, number];
 export interface Intent { move?: V; cast?: number; target?: number; ally?: number; sit?: boolean; /** Start walking home with everything you have found, or change your mind. */ home?: boolean;
-  /** Start or stop the basic attack. */ attack?: boolean; /** Take everything from a body. */ grab?: number; /** Take one thing from a body: an item's id, "scrap" or "flask". */ take?: [number, string]; drink?: boolean; build?: { picks: string[]; gear: Item[] };
+  /** Start or stop the basic attack. */ attack?: boolean; /** Get on the mount, or off it. */ ride?: boolean; /** Take everything from a body. */ grab?: number; /** Take one thing from a body: an item's id, "scrap" or "flask". */ take?: [number, string]; drink?: boolean; build?: { picks: string[]; gear: Item[]; learned?: string[]; ride?: boolean };
   /** Throw yourself this way. */ dive?: V; /** Hold these pacts and no others, by boss. Out of combat. */ bind?: string[]; /** Put this boss next in the party's plan, or take it out. */ mark?: string; /** Pin this storied piece, or nothing with "". */ wish?: string; /** Take this trick from the oldest offer. */ trick?: string;
   /** A person takes over this character (`Member`), or lets go of it (null). */ seat?: Member | null }
 interface Aura { name: string; src: number; end: number; next: number; taken?: number; hot?: number; dps?: number; speed?: number; dmg?: number; thorns?: number }
@@ -18,7 +18,7 @@ export interface Ent {
   hp: number; maxHp: number; res: number; dead: boolean; diedAt: number; target: number; ally: number; moving: boolean;
   gcd: number; cds: number[]; cast: Cast | null; queued: number; queuedAt: number; auto: boolean; swing: number; swingLen: number; sulk: { who: "rage" | "rest"; until: number } | null; bot: boolean; flasks: number; flaskAt: number; sit: number;
   auras: Aura[]; setups: Record<string, { src: number; start: number; end: number; /** A relic let one combo use it without using it up. */ used?: true }>; locks: Record<string, number>; stun: number; silence: number;
-  threat: Record<number, number>; forced: number; forcedEnd: number; engaged: number; home: V; pack: number; leg: number; adds: number; summoned: boolean; evade: boolean; level: number; bar: number; /** Level of the saved character behind a companion; 0 for hired help. */ own: number; plan: string[]; who: string; boons: string[]; gear: Item[]; held: { by: number; until: number } | null; rescue: number; falls: number; dive: { until: number; dir: V } | null; diveAt: number; /** Pacts held, by boss; how restless they are; and when that last changed. */ pacts: string[]; unrest: number; unrestAt: number; /** When this person last moved, last used an ability, and whom they last struck. Kept only while a pact is held. */ moved: number; spoke: number; /** When they were last near an enemy, and last below full. */ beside: number; spent: number; prey: number; /** When this person started heading home, or -1. */ going: number; /** The storied piece this person has pinned, and how many times each piece's boss has died without dropping it while pinned. */ wish: string; dry: Record<string, number>; /** Pinned pieces whose boss died without dropping them this run. */ near: string[]; /** Tricks in use: the ones kept for good and equipped, then those taken this run. Then the choices still open, oldest first. */ tricks: string[]; kept: string[]; offers: string[][];
+  threat: Record<number, number>; forced: number; forcedEnd: number; engaged: number; home: V; pack: number; leg: number; adds: number; summoned: boolean; evade: boolean; level: number; bar: number; /** Level of the saved character behind a companion; 0 for hired help. */ own: number; plan: string[]; who: string; boons: string[]; gear: Item[]; held: { by: number; until: number } | null; rescue: number; falls: number; dive: { until: number; dir: V } | null; diveAt: number; /** Pacts held, by boss; how restless they are; and when that last changed. */ pacts: string[]; unrest: number; unrestAt: number; /** When this person last moved, last used an ability, and whom they last struck. Kept only while a pact is held. */ moved: number; spoke: number; /** When they were last near an enemy, and last below full. */ beside: number; spent: number; prey: number; /** When this person started heading home, or -1. */ going: number; /** The storied piece this person has pinned, and how many times each piece's boss has died without dropping it while pinned. */ wish: string; dry: Record<string, number>; /** Pinned pieces whose boss died without dropping them this run. */ near: string[]; /** Tricks in use: the ones kept for good and equipped, then those taken this run. Then the choices still open, oldest first. */ tricks: string[]; kept: string[]; offers: string[][]; /** The level this character had when levels went to 20, or 0; what a trainer has taught it; whether it has a mount, and is on it. */ old: number; learned: string[]; canRide: boolean; riding: boolean;
 }
 export interface Fight { name: string; type: string; start: number; end: number; won: boolean; dmg: Record<number, number>; heal: Record<number, number>; taken: Record<number, number>; bonus: Record<number, number>; combos: Record<number, number>; kicks: Record<number, number>; deaths: { id: number; by: string; at: number }[] }
 export interface Ev { k: string; src: number; dst: number; n?: number; name?: string; combo?: string; school?: string; drop?: Drop }
@@ -26,7 +26,7 @@ export interface Tune { enemyHp: number; enemyDmg: number; combo: number; gcd: n
 export interface State {
   tick: number; rng: number; next: number; ents: Ent[]; events: Ev[]; fight: Fight | null; last: Fight | null; tune: Tune;
   /** What new enemies spawn at: the average of the people playing. */ level: number; stage: number; xp: number; drops: Drop[]; /** Relics won so far. */ relics: string[]; /** Which relic each boss guards this run. */ prizes: Record<string, string>; /** The order the party means to take the bosses in. Anyone can change it. */ route: string[]; phase: "run" | "won" | "lost"; water: number; /** What is coming this run, and which wave of it takes each boss. A boss that isn't here is safe. */ forecast: string; doom: Record<string, number>; /** Rewards that open only if the last boss dies, as places in `match.purse`. */ purse: number[]; /** Times the whole party has fallen this run. */ fell: number;
-  /** Which numbered valley this run is in. */ land: number; areas: Area[]; /** Bosses killed, in order. */ slain: string[]; /** Times the whole party fell since the last boss died. */ tries: number; /** How many tides have been set off, when each was, and seconds added to each one's warning. */ tide: number; tideAt: number[]; delay: number[]; /** Strikes still to come. */ later: { at: number; src: number; e: number; x: number; z: number; secs: number; r: number; id: string }[]; /** Ground that hurts enemies. */ pools: { src: number; id: string; name: string; x: number; z: number; r: number; next: number; end: number; dps: number; sets?: string }[];
+  /** Which numbered valley this run is in. */ land: number; areas: Area[]; /** Bosses killed, in order. */ slain: string[]; /** Times the whole party fell since the last boss died. */ tries: number; /** How many tides have been set off, when each was, and seconds added to each one's warning. */ tide: number; tideAt: number[]; delay: number[]; /** Strikes still to come. */ later: { at: number; src: number; e: number; x: number; z: number; secs: number; r: number; id: string }[]; /** Ground that hurts enemies. */ pools: { src: number; id: string; name: string; x: number; z: number; r: number; next: number; end: number; dps: number; sets?: string }[]; /** Fruit on the ground, and who has had some. */ fruit: { src: number; x: number; z: number; end: number; left: number; heal: number; had: number[] }[];
 }
 /** What has happened to one area. Its enemies exist only while someone is near. `gone` lists camps that are dead for good. */
 export interface Area { awake: boolean; gone: number[]; slain: boolean; drowned: boolean }
@@ -40,10 +40,10 @@ export const luck = (s: State) => s.slain.length;
 const sources = (c: Content, p: Ent): { mods?: Mods; ability?: string; set?: Record<string, any> }[] => [...p.boons.map(id => c.nodes.find(n => n.id === id)!), ...p.pacts.map(k => ({ mods: c.pacts[k].mods })), ...new Set(p.gear.map(g => effectOf(c, g)).filter(x => !!x)), ...p.tricks.map(id => c.tricks.find(t => t.id === id)!)]; // tricks come last, so they win;  wearing the same effect twice counts once
 const kits = new Map<string, Ability[]>();
 /** A class's six abilities, then its subclass's two, then one for each pact held, with any upgrades this player has picked applied. */
-export function kit(c: Content, who: string | Ent, picks: string[] = []): Ability[] {
-  if (typeof who === "string") return c.abilities.filter(a => a.cls === who && !a.pact && (!a.sub || a.sub === picks[0]));
-  const key = who.type + "," + who.boons.join() + "," + who.gear.map(g => g.effect ?? "").join() + "," + who.pacts.join() + "," + who.tricks.join(); let k = kits.get(key);
-  if (!k) kits.set(key, k = [...kit(c, who.type, who.boons), ...who.pacts.map(b => c.abilities.find(a => a.pact === b)!)].map(a => { const m: any = { ...a }; for (const b of sources(c, who)) if (b.ability === a.id) { const was = c.tricks.includes(b as Trick) ? m.buff : null; Object.assign(m, b.set); if (was && m.buff) m.buff = { ...m.buff, ...was }; } /* a trick adds to what gear and talents did to a buff */ for (const f in m) if (m[f] === null) delete m[f]; return m as Ability; }));
+export function kit(c: Content, who: string | Ent, picks: string[] = [], old = 0, learned: string[] = []): Ability[] {
+  if (typeof who === "string") return known(c, who, picks[0], old, learned);
+  const was = Math.min(who.old, who.level), key = who.type + "," + was + "," + who.learned.join() + "," + who.boons.join() + "," + who.gear.map(g => g.effect ?? "").join() + "," + who.pacts.join() + "," + who.tricks.join(); let k = kits.get(key);
+  if (!k) kits.set(key, k = [...kit(c, who.type, who.boons, was, who.learned), ...who.pacts.map(b => c.abilities.find(a => a.pact === b)!)].map(a => { const m: any = { ...a }; for (const b of sources(c, who)) if (b.ability === a.id) { const was = c.tricks.includes(b as Trick) ? m.buff : null; Object.assign(m, b.set); if (was && m.buff) m.buff = { ...m.buff, ...was }; } /* a trick adds to what gear and talents did to a buff */ for (const f in m) if (m[f] === null) delete m[f]; return m as Ability; }));
   return k;
 }
 const sums = new Map<string, Partial<Record<keyof Mods, number>>>();
@@ -103,7 +103,7 @@ export function offer(c: Content, p: Ent, boss: string, rnd: () => number): stri
 export const wait = (s: State, e: Ent, a: Ability, i: number) => a.swing ? Math.max(0, e.swing - s.tick) / TPS : Math.max(0, e.cds[i] - s.tick, a.offGcd ? 0 : e.gcd - s.tick) / TPS;
 
 function ent(s: State, kind: Ent["kind"], type: string, name: string, p: V, hp: number, r: number): Ent {
-  const e: Ent = { id: s.next++, kind, type, name, x: p[0], z: p[1], fx: 0, fz: kind === "player" ? -1 : 1, r, hp, maxHp: hp, res: 0, dead: false, diedAt: 0, target: 0, ally: 0, moving: false, gcd: 0, cds: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], cast: null, queued: -1, queuedAt: 0, auto: false, swing: 0, swingLen: 1, sulk: null, bot: false, flasks: 0, flaskAt: 0, sit: -1, auras: [], setups: {}, locks: {}, stun: 0, silence: 0, threat: {}, forced: 0, forcedEnd: 0, engaged: -1, home: [p[0], p[1]], pack: -1, leg: 0, adds: 0, summoned: false, evade: false, level: 1, bar: 0, own: 0, plan: [], who: "", boons: [], gear: [], held: null, rescue: 0, falls: 0, dive: null, diveAt: 0, going: -1, pacts: [], unrest: 0, unrestAt: 0, moved: 0, spoke: 0, beside: 0, spent: 0, prey: 0, wish: "", dry: {}, near: [], tricks: [], kept: [], offers: [] };
+  const e: Ent = { id: s.next++, kind, type, name, x: p[0], z: p[1], fx: 0, fz: kind === "player" ? -1 : 1, r, hp, maxHp: hp, res: 0, dead: false, diedAt: 0, target: 0, ally: 0, moving: false, gcd: 0, cds: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], cast: null, queued: -1, queuedAt: 0, auto: false, swing: 0, swingLen: 1, sulk: null, bot: false, flasks: 0, flaskAt: 0, sit: -1, auras: [], setups: {}, locks: {}, stun: 0, silence: 0, threat: {}, forced: 0, forcedEnd: 0, engaged: -1, home: [p[0], p[1]], pack: -1, leg: 0, adds: 0, summoned: false, evade: false, level: 1, bar: 0, own: 0, plan: [], who: "", boons: [], gear: [], held: null, rescue: 0, falls: 0, dive: null, diveAt: 0, going: -1, pacts: [], unrest: 0, unrestAt: 0, moved: 0, spoke: 0, beside: 0, spent: 0, prey: 0, wish: "", dry: {}, near: [], tricks: [], kept: [], offers: [], old: 0, learned: [], canRide: false, riding: false };
   s.ents.push(e); return e;
 }
 /** Low-level enemies are softer, because low-level characters have few abilities. */
@@ -114,7 +114,7 @@ function spawnEnemy(c: Content, s: State, type: string, p: V, pack: number, leve
 }
 export const defaultTune = (): Tune => ({ enemyHp: 1, enemyDmg: 1, combo: 1, gcd: 1, react: 1 });
 export interface Member { cls: string; name: string; picks?: string[]; gear?: Item[]; level?: number; xp?: number;
-  /** The person this character belongs to. */ who?: string; /** Played by the computer. Assumed when there are no picks. */ bot?: boolean; /** A pinned storied piece, and the near misses so far. */ wish?: string; dry?: Record<string, number>; /** Tricks kept for good that are equipped. */ tricks?: string[] }
+  /** The person this character belongs to. */ who?: string; /** Played by the computer. Assumed when there are no picks. */ bot?: boolean; /** A pinned storied piece, and the near misses so far. */ wish?: string; dry?: Record<string, number>; /** Tricks kept for good that are equipped. */ tricks?: string[]; /** See `Ent`. */ old?: number; learned?: string[]; ride?: boolean }
 /** The people playing. With none, the first in line stands in. */
 export const leads = (s: State) => { const ps = players(s), h = ps.filter(p => !p.bot); return h.length ? h : ps.slice(0, 1); };
 /** Set the match level from the people playing, then bring companions within range of it. Hired help wears as many plain items as the first person does. */
@@ -122,8 +122,8 @@ function muster(c: Content, s: State) {
   const h = leads(s), R = c.progress.companion, r = () => rand(s); s.level = Math.round(h.reduce((a, p) => a + p.level, 0) / h.length);
   for (const p of players(s)) if (p.bot && !h.includes(p)) {
     p.level = Math.max(1, Math.min(c.progress.maxLevel, Math.max(s.level - R.behind, Math.min(s.level + R.ahead, p.own))));
-    p.boons = autoPicks(c, p.type, p.level, r, legal(c, p.type, p.level, p.plan)); if (p.boons.length > p.plan.length) p.plan = p.boons;
-    if (!p.who) while (p.gear.length < h[0].gear.length) p.gear.push(rollItem(c, p.type, SLOTS[p.gear.length], 1, r));
+    const old = Math.min(p.old, p.level); p.boons = autoPicks(c, p.type, p.level, r, legal(c, p.type, p.level, p.plan, old), old); if (!p.who) p.learned = c.abilities.filter(a => a.cls === p.type && a.trainer && a.level <= p.level).map(a => a.id); if (p.boons.length > p.plan.length) p.plan = p.boons;
+    if (!p.who) while (p.gear.length < h[0].gear.length) p.gear.push(rollItem(c, p.type, order(c)[p.gear.length], 1, r));
   }
   for (const p of players(s)) resize(c, s, p);
 }
@@ -131,13 +131,13 @@ function muster(c: Content, s: State) {
 export function gain(c: Content, s: State, n: number) {
   s.xp += n; let up = false; const top = c.progress.maxLevel;
   for (const p of leads(s)) { if (p.level < top) p.bar += n * (1 + c.progress.catchUp * Math.max(0, s.level - p.level));
-    while (p.level < top && p.bar >= need(c, p.level)) { p.bar -= need(c, p.level); p.level++; up = true; if (p.bot) p.boons = autoPicks(c, p.type, p.level, () => rand(s), p.boons); s.events.push({ k: "level", src: 0, dst: p.id, n: p.level }); } if (p.level >= top) p.bar = 0; }
+    while (p.level < top && p.bar >= need(c, p.level)) { p.bar -= need(c, p.level); p.level++; up = true; if (p.bot) p.boons = autoPicks(c, p.type, p.level, () => rand(s), p.boons, p.old); s.events.push({ k: "level", src: 0, dst: p.id, n: p.level }); } if (p.level >= top) p.bar = 0; }
   if (up) { muster(c, s); for (const p of players(s)) if (!p.dead) p.hp = p.maxHp; }
 }
 function enlist(c: Content, s: State, m: Member, at: V, L: number) {
   const p = ent(s, "player", m.cls, m.name, at, base(c, L).hp, 0.5); p.res = c.classes[m.cls].start; p.flasks = c.gear.flask.start; seat(p, m, L); return p;
 }
-function seat(p: Ent, m: Member, L: number) { p.bot = m.bot ?? !m.picks; p.who = m.who ?? ""; p.own = m.level ?? 0; p.level = m.level ?? L; p.bar = m.xp ?? 0; p.plan = m.picks ?? []; p.boons = p.plan; p.gear = m.gear ?? []; p.wish = m.wish ?? ""; p.dry = { ...m.dry }; equip(p, m.tricks ?? []); }
+function seat(p: Ent, m: Member, L: number) { p.bot = m.bot ?? !m.picks; p.who = m.who ?? ""; p.own = m.level ?? 0; p.level = m.level ?? L; p.bar = m.xp ?? 0; p.plan = m.picks ?? []; p.boons = p.plan; p.old = m.old ?? 0; p.learned = m.learned ?? []; p.canRide = !!m.ride; p.riding = false; p.gear = m.gear ?? []; p.wish = m.wish ?? ""; p.dry = { ...m.dry }; equip(p, m.tricks ?? []); }
 /** Swap the tricks someone brought with them and leave the ones they took this run. */
 export function equip(p: Ent, kept: string[]) { const run = p.tricks.filter(x => !p.kept.includes(x)); p.kept = kept; p.tricks = [...new Set([...kept, ...run])]; }
 /** Someone sits down mid-match: into their own character if it is here, else in place of hired help, else as an extra. */
@@ -156,7 +156,7 @@ export function rejoin(c: Content, s: State) {
 export function create(c: Content, party: Member[], seed: number, o: { tune?: Tune; level?: number; stage?: number; xp?: number; forecast?: string; /** Which numbered valley. */ land?: number } = {}): State {
   c = lay(c, o.land ?? 0);
   const L = o.level ?? 1;
-  const w = c.world, s: State = { tick: 0, rng: seed | 0, next: 1, ents: [], events: [], fight: null, last: null, tune: o.tune ?? defaultTune(), level: L, stage: o.stage ?? 0, xp: 0, drops: [], relics: [], prizes: {}, route: [], phase: "run", water: w.water, forecast: "", land: o.land ?? 0, doom: {}, purse: [], fell: 0, areas: [], slain: [], tries: 0, tide: 0, tideAt: [], delay: c.match.tides.map(() => 0), later: [], pools: [] };
+  const w = c.world, s: State = { tick: 0, rng: seed | 0, next: 1, ents: [], events: [], fight: null, last: null, tune: o.tune ?? defaultTune(), level: L, stage: o.stage ?? 0, xp: 0, drops: [], relics: [], prizes: {}, route: [], phase: "run", water: w.water, forecast: "", land: o.land ?? 0, doom: {}, purse: [], fell: 0, areas: [], slain: [], tries: 0, tide: 0, tideAt: [], delay: c.match.tides.map(() => 0), later: [], pools: [], fruit: [] };
   party.forEach((m, i) => { const p = enlist(c, s, m, [w.spawn[0] + (i % 2 ? 2 : 0), w.spawn[1] + i * 1.2], L); if (!i) p.bar = m.xp ?? o.xp ?? 0; if (!i && !m.picks) p.boons = autoPicks(c, m.cls, p.level, () => rand(s)); });
   muster(c, s); for (const p of players(s)) p.hp = p.maxHp;
   s.areas = w.areas.map(a => ({ awake: false, gone: a.camps.flatMap((k, i) => k.rare && rand(s) >= c.match.rare ? [i] : []), slain: false, drowned: false }));
@@ -244,7 +244,7 @@ function die(c: Content, s: State, e: Ent, by: string) {
   if (e.kind === "player") { e.falls++; e.unrest = 0; for (const o of s.ents) delete o.threat[e.id]; if (s.fight) s.fight.deaths.push({ id: e.id, by, at: s.tick - s.fight.start }); return; }
   const d = c.enemies[e.type], area = Math.floor(e.pack / 20), camp = e.pack % 20, here = s.areas[area];
   if (by && !e.summoned) { gain(c, s, c.progress.kill[d.rank ?? "normal"] * c.progress.stages[s.stage].xp);
-    for (const p of players(s)) if (!p.bot) { const l = d.rank === "boss" ? rollBoss(c, p.type, e.type, s.stage, luck(s), () => rand(s), pin(c, s, p)) : rollDrop(c, p.type, d.rank ?? "normal", s.stage, luck(s), () => rand(s)); if (l) { const o = { id: s.next++, to: p.id, x: e.x, z: e.z, from: e.name, ...l }; s.drops.push(o); s.events.push({ k: "drop", src: 0, dst: p.id, drop: o }); if (d.rank === "boss") hoped(c, s, p, l.items, e.type); } } }
+    for (const p of players(s)) if (!p.bot) { const l = d.rank === "boss" ? rollBoss(c, p.type, e.type, s.stage, luck(s), () => rand(s), pin(c, s, p), openSlots(c, p.level, p.old)) : rollDrop(c, p.type, d.rank ?? "normal", s.stage, luck(s), () => rand(s), openSlots(c, p.level, p.old)); if (l) { const o = { id: s.next++, to: p.id, x: e.x, z: e.z, from: e.name, ...l }; s.drops.push(o); s.events.push({ k: "drop", src: 0, dst: p.id, drop: o }); if (d.rank === "boss") hoped(c, s, p, l.items, e.type); } } }
   if (here && !e.summoned && camp !== BOSS && !here.gone.includes(camp) && s.ents.every(o => o.kind !== "enemy" || o.pack !== e.pack || o.dead)) here.gone.push(camp);
   if (s.fight && s.fight.type === e.type) { s.fight.end = s.tick; s.fight.won = !!by; s.last = s.fight; s.fight = null; s.events.push({ k: "report", src: 0, dst: 0 }); for (const o of s.ents) if (o.summoned && !o.dead && o.pack === e.pack) die(c, s, o, ""); }
   if (by && d.rank === "boss" && !e.summoned && here) { here.slain = true; s.tries = 0; s.slain.push(e.type);
@@ -260,12 +260,12 @@ function die(c: Content, s: State, e: Ent, by: string) {
 }
 /** A pinned piece dropped, and the pin comes off, or it didn't. A near miss waits in `near` and only counts if the party goes on to win. */
 function hoped(c: Content, s: State, p: Ent, items: Item[], boss?: string) {
-  const w = c.gear.storied.find(x => x.id === p.wish); if (!w || (boss && w.from !== boss)) return; const hit = items.some(i => i.effect === w.id); if (!hit && !boss) return;
+  const w = c.gear.storied.find(x => x.id === p.wish); if (!w || (boss && w.from !== boss) || !openSlots(c, p.level, p.old).some(k => takes(k) === w.slot)) return; const hit = items.some(i => i.effect === w.id); if (!hit && !boss) return;
   if (hit) { delete p.dry[w.id]; p.near = p.near.filter(k => k !== w.id); p.wish = ""; } else p.near.push(w.id); s.events.push({ k: "wish", src: 0, dst: p.id, name: w.id, n: hit ? 0 : -1 });
 }
 /** The last boss is dead: everyone playing gets their own share of every reward still in the purse. */
 function openPurse(c: Content, s: State, e: Ent) {
-  for (const p of players(s)) if (!p.bot) { if (s.purse.length) { const l = rollPurse(c, p.type, s.purse, s.slain, () => rand(s), p.wish), o: Drop = { id: s.next++, to: p.id, x: e.x + 2, z: e.z + 2, from: "The purse", ...l }; s.drops.push(o); s.events.push({ k: "drop", src: 0, dst: p.id, drop: o }); hoped(c, s, p, l.items); }
+  for (const p of players(s)) if (!p.bot) { if (s.purse.length) { const l = rollPurse(c, p.type, s.purse, s.slain, () => rand(s), p.wish, openSlots(c, p.level, p.old)), o: Drop = { id: s.next++, to: p.id, x: e.x + 2, z: e.z + 2, from: "The purse", ...l }; s.drops.push(o); s.events.push({ k: "drop", src: 0, dst: p.id, drop: o }); hoped(c, s, p, l.items); }
     for (const k of p.near) { p.dry[k] = (p.dry[k] ?? 0) + 1; s.events.push({ k: "wish", src: 0, dst: p.id, name: k, n: p.dry[k] }); } p.near = []; }
 }
 /** Someone stopped an enemy's cast. */
@@ -286,7 +286,7 @@ export function lean(c: Content, s: State, p: Ent) {
 function tip(c: Content, s: State, p: Ent, a: Ability) {
   const b = c.classes[p.type].balance; if (!b) return; if (a.center) { p.res = 50; return; }
   p.res = Math.max(0, Math.min(100, p.res + (a.tilt ?? 0))); const who = p.res >= 100 ? "rage" : p.res <= 0 ? "rest" : null; if (!who || (who === "rage" && mod(c, s, p, "stay"))) return;
-  p.sulk = { who, until: s.tick + T(b.sulk) }; p.res = who === "rage" ? 100 - b.back : b.back; s.events.push({ k: "sulk", src: p.id, dst: p.id, name: b[who] });
+  p.sulk = { who, until: s.tick + T(b.sulk * (p.level >= b.quick.level ? b.quick.to : 1)) }; p.res = who === "rage" ? 100 - b.back : b.back; s.events.push({ k: "sulk", src: p.id, dst: p.id, name: b[who] });
 }
 function hurtEnemy(c: Content, s: State, src: Ent, e: Ent, secs: number, o: { threat?: number; bonus?: number; name?: string; combo?: string; quiet?: boolean } = {}) {
   if (e.dead || e.evade) return;
@@ -302,7 +302,7 @@ function hurtEnemy(c: Content, s: State, src: Ent, e: Ent, secs: number, o: { th
 function hurtPlayer(c: Content, s: State, src: Ent, p: Ent, n: number, name: string) {
   if (p.dead) return;
   if (grouped(s)) n *= c.roles[c.classes[p.type].role].taken;
-  n *= Math.max(0.2, 1 + mod(c, s, p, "taken") + restless(c, s, p).taken); for (const a of p.auras) if (a.taken) n *= a.taken;
+  n *= Math.max(0.2, 1 + mod(c, s, p, "taken") + restless(c, s, p).taken); for (const a of p.auras) if (a.taken) n *= a.taken; for (const a of src.auras) if (a.dmg && src.kind === "enemy") n *= a.dmg;
   p.going = -1; n = Math.min(p.hp, n * s.tune.enemyDmg * (name === "the flood" ? 1 : c.progress.stages[s.stage].dmg * (c.enemies[src.type]?.rank === "boss" ? c.progress.stages[s.stage].boss ?? 1 : 1) * (1 + c.match.grow.dmg * s.slain.length) * ease(c, src.level))); p.hp -= n; p.sit = -1;
   if (c.classes[p.type].builds) p.res = Math.min(100, p.res + 4);
   if (s.fight) add(s.fight.taken, p.id, n);
@@ -342,6 +342,10 @@ export function blocked(c: Content, s: State, p: Ent, i: number, targetId = p.ta
   if (a.on === "ally") { const f = get(s, p.ally) ?? p; if (f.dead) return "They're dead"; if (dist(p, f) > a.range!) return "Too far away"; }
   return "";
 }
+/** Knock something straight back. Bosses don't move. */
+function shove(c: Content, p: Ent, o: Ent, far: number) { if (c.enemies[o.type].rank === "boss") return; const g = norm(o.x - p.x + 0.001, o.z - p.z); for (let k = 0; k < far * 2; k++) { o.x += g[0] / 2; o.z += g[1] / 2; collide(c, o); } }
+/** Leave something on an enemy that slows it or weakens its blows. */
+function blight(s: State, p: Ent, o: Ent, name: string, dur: number, what: { speed?: number; dmg?: number }) { o.auras = o.auras.filter(x => x.name !== name); o.auras.push({ name, src: p.id, end: s.tick + T(dur), next: s.tick + TPS, ...what }); }
 function resolve(c: Content, s: State, p: Ent, i: number, targetId: number, as?: Ability) {
   const a = as ?? kit(c, p)[i];
   if (a.cost) { if (mod(c, s, p, "blood")) p.hp -= bloodCost(p, a.cost); else p.res -= a.cost; } if (a.gain) p.res = Math.min(100, p.res + a.gain * (a.swing ? 1 + mod(c, s, p, "swing") : 1));
@@ -353,7 +357,13 @@ function resolve(c: Content, s: State, p: Ent, i: number, targetId: number, as?:
   if (a.heal) healPlayer(c, s, p, get(s, p.ally) ?? p, a.heal);
   if (a.healParty) for (const f of players(s)) if (dist(f, p) < 34) healPlayer(c, s, p, f, a.healParty);
   if (a.readies) kit(c, p).forEach((x, j) => { if (a.readies!.includes(x.id)) p.cds[j] = s.tick; });
-  if (a.on !== "enemy") { tip(c, s, p, a); return; }
+  if (a.flip) p.res = 100 - p.res;
+  if (a.fruit) { const f = get(s, p.ally) ?? p; s.fruit.push({ src: p.id, x: f.x, z: f.z, end: s.tick + T(a.fruit.dur), left: a.fruit.n, heal: a.fruit.heal, had: [] }); }
+  if (a.on === "ally" && a.leap) { const f = get(s, p.ally) ?? p, d = norm(f.x - p.x, f.z - p.z); for (let k = 0; k < 60 && dist(p, f) > 2; k++) { p.x += d[0] / 2; p.z += d[1] / 2; collide(c, p); } if (d[0] || d[1]) [p.fx, p.fz] = d; }
+  if (a.on !== "enemy") {
+    if (a.radius) for (const o of engaged(s)) if (dist(o, p) < a.radius + o.r) { p.sit = -1; if (a.push) shove(c, p, o, a.push); if (a.weak) blight(s, p, o, a.name, a.weak.dur, { dmg: a.weak.to }); if (a.dmg) hurtEnemy(c, s, p, o, a.dmg * (1 + mod(c, s, p, "abil")), { name: a.name }); }
+    if (a.clear) for (const o of engaged(s)) if (o.cast && c.enemies[o.type].abilities[o.cast.ab].kind === "circle" && dist(p, { x: o.cast.at[0], z: o.cast.at[1] }) < a.radius!) { s.events.push({ k: "clear", src: p.id, dst: o.id }); o.cast = null; }
+    tip(c, s, p, a); return; }
   const e = get(s, targetId)!; const d = norm(e.x - p.x, e.z - p.z); if (d[0] || d[1]) [p.fx, p.fz] = d;
   if (a.dmg) { const was = p.prey && p.prey !== e.id ? get(s, p.prey) : undefined; if (was && !was.dead && was.engaged >= 0) breach(c, s, p, "switch"); p.prey = e.id; }
   if (a.leap) for (let k = 0; k < 40 && dist(p, e) > 2.4 + e.r; k++) { p.x += d[0] / 2; p.z += d[1] / 2; collide(c, p); }
@@ -383,15 +393,16 @@ function resolve(c: Content, s: State, p: Ent, i: number, targetId: number, as?:
     engage(s, o, p); if (players(s).some(q => q.held?.by === o.id)) { o.silence = s.tick + T(a.interrupt); if (s.fight) add(s.fight.kicks, p.id, 1); kicked(c, s, p, o, a); }
     if (o.cast && c.enemies[o.type].abilities[o.cast.ab].interruptible) { o.cast = null; o.silence = s.tick + T(a.interrupt); openFight(c, s, o); if (s.fight) add(s.fight.kicks, p.id, 1); kicked(c, s, p, o, a); }
   }
-  const hit = a.radius ? s.ents.filter(o => o.kind === "enemy" && !o.dead && (o === e || (o.engaged >= 0 && dist(o, e) < a.radius! + o.r))) : [e];
+  const hit = a.line ? s.ents.filter(o => { if (o.kind !== "enemy" || o.dead) return false; if (o === e) return true; const x = o.x - p.x, z = o.z - p.z, far = x * d[0] + z * d[1]; return o.engaged >= 0 && far > 0 && far < a.range! + o.r && Math.abs(x * d[1] - z * d[0]) < a.line! + o.r; }) : a.radius ? s.ents.filter(o => o.kind === "enemy" && !o.dead && (o === e || (o.engaged >= 0 && dist(o, e) < a.radius! + o.r))) : [e];
   const to = a.pull === "me" ? p : e; if (a.pull) for (const o of hit) if (o !== to && c.enemies[o.type].rank !== "boss") { const g = norm(to.x - o.x, to.z - o.z); for (let k = 0; k < 40 && dist(o, to) > 1.8; k++) { o.x += g[0] / 2; o.z += g[1] / 2; } collide(c, o); }
   for (const o of hit) {
+    if (a.slow && !o.dead && (!a.slow.boss || c.enemies[o.type].rank === "boss")) blight(s, p, o, a.name, a.slow.dur, { speed: a.slow.to }); if (a.push) shove(c, p, o, a.push);
     if (a.dmg) hurtEnemy(c, s, p, o, (a.dmg * force + spent) * (a.execute && o.hp < o.maxHp * 0.35 ? a.execute : 1), { threat: a.threat, bonus: o === e ? bonus : 0, name: a.name, combo: o === e ? combo : undefined });
     if (a.stun && !o.dead) { const cut = !!o.cast && c.enemies[o.type].abilities[o.cast.ab].interruptible; if (c.enemies[o.type].rank !== "boss") { o.stun = Math.max(o.stun, s.tick + T(a.stun)); o.cast = null; } else if (cut) { o.cast = null; o.silence = s.tick + T(a.stun); } if (cut) kicked(c, s, p, o); }
     if (combo && a.payStun && !o.dead && c.enemies[o.type].rank !== "boss") { o.stun = s.tick + T(a.payStun); o.cast = null; }
   }
   const place = (n: string, o: Ent) => { if (o.dead || (o.locks[n] ?? 0) > s.tick) return; o.setups[n] = { src: p.id, start: s.tick, end: s.tick + T(c.rules.setupLasts + mod(c, s, p, "setup")) }; s.events.push({ k: "setup", src: p.id, dst: o.id, name: n }); };
-  if (a.jump) for (const o of engaged(s).filter(o => !hit.includes(o) && dist(o, e) < 10 + o.r).sort((x, y) => dist(x, e) - dist(y, e) || x.id - y.id).slice(0, a.jump.n)) { s.events.push({ k: "jump", src: e.id, dst: o.id, name: a.id }); if (a.jump.sets && a.sets) place(a.sets, o); if (a.dmg) hurtEnemy(c, s, p, o, a.dmg * force * a.jump.share, { threat: a.threat, name: a.name }); }
+  if (a.jump) for (const o of engaged(s).filter(o => !hit.includes(o) && dist(o, e) < 10 + o.r).sort((x, y) => dist(x, e) - dist(y, e) || x.id - y.id).slice(0, a.jump.n)) { s.events.push({ k: "jump", src: e.id, dst: o.id, name: a.id }); if (a.jump.sets && a.sets) place(a.sets, o); if (a.taunt) { engage(s, o, p); o.threat[p.id] = Math.max(...Object.values(o.threat)) + 1; o.forced = p.id; o.forcedEnd = s.tick + T(a.taunt); } if (a.dmg) hurtEnemy(c, s, p, o, a.dmg * force * a.jump.share, { threat: a.threat, name: a.name }); }
   if (a.again && a.dmg) for (let k = 1; k <= a.again.n; k++) s.later.push({ at: s.tick + T(a.again.every * k), src: p.id, e: e.id, x: e.x, z: e.z, secs: a.dmg * force * a.again.share, r: a.radius ?? 0, id: a.id });
   if (a.pool) { s.pools = s.pools.filter(o => o.src !== p.id || o.id !== a.id); s.pools.push({ src: p.id, id: a.id, name: a.pool.name, x: e.x, z: e.z, r: a.pool.r, next: s.tick + TPS, end: s.tick + T(a.pool.dur), dps: a.pool.dps * (1 + mod(c, s, p, "abil")), sets: a.sets }); }
   if (combo && a.leaves) place(a.leaves, e);
@@ -453,7 +464,7 @@ function stepPlayer(c: Content, s: State, p: Ent, it: Intent) {
   if (it.bind) { const want = [...new Set(it.bind)].filter(k => s.slain.includes(k) && c.pacts[k]).slice(0, holds(c, s, p));
     if (fighting) s.events.push({ k: "fail", src: p.id, dst: p.id, name: "Not while something is fighting you" });
     else if (want.join() !== p.pacts.join()) { const nu = want.find(k => !p.pacts.includes(k)); p.pacts = want; p.cast = null; p.queued = -1; resize(c, s, p); s.events.push({ k: "bound", src: p.id, dst: p.id, name: nu }); } }
-  if (it.build && !fighting) { p.boons = p.plan = legal(c, p.type, p.level, it.build.picks); p.gear = it.build.gear; p.pacts = p.pacts.slice(0, holds(c, s, p)); p.cast = null; p.queued = -1; muster(c, s); }
+  if (it.build && !fighting) { p.boons = p.plan = legal(c, p.type, p.level, it.build.picks, p.old); p.gear = it.build.gear; if (it.build.learned) p.learned = it.build.learned; if (it.build.ride !== undefined) p.canRide = it.build.ride; p.pacts = p.pacts.slice(0, holds(c, s, p)); p.cast = null; p.queued = -1; muster(c, s); }
   if (it.grab !== undefined) { const d = s.drops.find(o => o.id === it.grab && o.to === p.id); if (d && dist(d, p) < 5) { s.drops = s.drops.filter(o => o !== d); p.flasks = Math.min(c.gear.flask.max, p.flasks + d.flask); s.events.push({ k: "loot", src: p.id, dst: p.id, drop: d }); } }
   if (it.take) { const [id, what] = it.take, d = s.drops.find(o => o.id === id && o.to === p.id); if (d && dist(d, p) < 5) {
     const got: Drop = { ...d, items: d.items.filter(i => i.id === what), scrap: what === "scrap" ? d.scrap : 0, flask: what === "flask" ? d.flask : 0 };
@@ -465,8 +476,10 @@ function stepPlayer(c: Content, s: State, p: Ent, it: Intent) {
     else { p.cast = null; p.moving = false; p.queued = -1; p.moved = p.spoke = p.beside = p.spent = s.tick; if (s.tick % TPS === 0) hurtPlayer(c, s, h, p, c.enemies[h.type].abilities[0].dmg * p.maxHp, "grip"); return; } }
   if (it.dive && p.diveAt <= s.tick) { const D = c.rules.dive, d = norm(it.dive[0], it.dive[1]); p.dive = { until: s.tick + T(D.secs), dir: d[0] || d[1] ? d : [p.fx, p.fz] }; p.diveAt = s.tick + T(D.cd); if (fighting) breach(c, s, p, "dive"); s.events.push({ k: "dive", src: p.id, dst: p.id }); }
   if (p.dive && p.dive.until <= s.tick) p.dive = null;
+  if (it.ride !== undefined) { if (!it.ride) p.riding = false; else if (fighting) s.events.push({ k: "fail", src: p.id, dst: p.id, name: "Not while something is fighting you" }); else if (p.canRide || p.bot) { p.riding = true; p.sit = -1; p.auto = false; p.cast = null; p.going = -1; s.events.push({ k: "ride", src: p.id, dst: p.id }); } }
+  if (p.riding && (fighting || p.auto || p.cast || p.dive || it.cast !== undefined || it.sit || depth(c, s, p) > c.rules.deep)) p.riding = false;
   const m = p.dive ? p.dive.dir : it.move ? norm(it.move[0], it.move[1]) : [0, 0] as V; p.moving = !!(m[0] || m[1]);
-  if (p.moving) { p.sit = -1; if (p.cast && (p.dive || !kit(c, p)[p.cast.ab].mobile)) { p.cast = null; p.gcd = Math.min(p.gcd, s.tick); s.events.push({ k: "fail", src: p.id, dst: p.id, name: "Interrupted" }); } let sp = c.rules.moveSpeed * (1 + mod(c, s, p, "speed")); for (const a of p.auras) if (a.speed) sp *= a.speed; if (!fighting) sp *= 1 + (relic(c, s, "stride")?.n ?? 0); if (p.dive) sp = Math.max(sp, c.rules.dive.speed); walk(c, s, p, m, sp); }
+  if (p.moving) { p.sit = -1; if (p.cast && (p.dive || !kit(c, p)[p.cast.ab].mobile)) { p.cast = null; p.gcd = Math.min(p.gcd, s.tick); s.events.push({ k: "fail", src: p.id, dst: p.id, name: "Interrupted" }); } let sp = c.rules.moveSpeed * (1 + mod(c, s, p, "speed")); for (const a of p.auras) if (a.speed) sp *= a.speed; if (!fighting) sp *= 1 + (relic(c, s, "stride")?.n ?? 0); if (p.riding) sp *= c.rules.mount; if (p.dive) sp = Math.max(sp, c.rules.dive.speed); walk(c, s, p, m, sp); }
   stepPacts(c, s, p, fighting);
   if (it.sit && !fighting && !p.moving) p.sit = p.sit < 0 ? s.tick : -1;
   if (fighting) p.sit = -1;
@@ -523,10 +536,11 @@ function stepEnemy(c: Content, s: State, e: Ent) {
     e.cast = { start: s.tick, end: s.tick + T(a.cast), ab: i, target: v.id, at: [v.x, v.z], dir: [e.fx, e.fz] }; e.cds[i] = s.tick + T(a.cd);
     for (let j = 0; j < d.abilities.length; j++) if (j !== i && e.cds[j] !== -1) e.cds[j] = Math.max(e.cds[j], e.cast.end + T(2));
     s.events.push({ k: "wind", src: e.id, dst: v.id, name: a.name, school: a.kind }); return; }
+  let lag = 1; for (const a of e.auras) if (a.speed) lag = Math.min(lag, a.speed);
   const gap = dist(e, cur), dir = norm(cur.x - e.x, cur.z - e.z), reach = 2.2 + e.r;
   // Same-pack enemies keep a little space so they can be told apart.
-  if (gap > reach) { let dx = dir[0], dz = dir[1]; for (const o of s.ents) if (o !== e && o.kind === "enemy" && !o.dead && dist(o, e) < o.r + e.r + 0.7) { const a = norm(e.x - o.x, e.z - o.z); dx += a[0] * 0.8; dz += a[1] * 0.8; } walk(c, s, e, norm(dx, dz), 5.2); e.moving = true; }
-  else { e.moving = false; [e.fx, e.fz] = dir; if (s.tick >= e.swing) { e.swing = s.tick + T(c.rules.swing); hurtPlayer(c, s, e, cur, base(c, e.level).edps * d.dps * (grouped(s) ? 1 : c.match.alone.dps * (d.rank === "boss" ? c.match.alone.boss : 1)) * (d.rank === "boss" ? worn(c, s) : 1) * c.rules.swing, "blow"); s.events.push({ k: "swing", src: e.id, dst: cur.id }); } }
+  if (gap > reach) { let dx = dir[0], dz = dir[1]; for (const o of s.ents) if (o !== e && o.kind === "enemy" && !o.dead && dist(o, e) < o.r + e.r + 0.7) { const a = norm(e.x - o.x, e.z - o.z); dx += a[0] * 0.8; dz += a[1] * 0.8; } walk(c, s, e, norm(dx, dz), 5.2 * lag); e.moving = true; }
+  else { e.moving = false; [e.fx, e.fz] = dir; if (s.tick >= e.swing) { e.swing = s.tick + T(c.rules.swing / lag); hurtPlayer(c, s, e, cur, base(c, e.level).edps * d.dps * (grouped(s) ? 1 : c.match.alone.dps * (d.rank === "boss" ? c.match.alone.boss : 1)) * (d.rank === "boss" ? worn(c, s) : 1) * c.rules.swing, "blow"); s.events.push({ k: "swing", src: e.id, dst: cur.id }); } }
 }
 /** Allies in the same pack who could use mending, worst first. */
 const kin = (s: State, e: Ent, range: number) => s.ents.filter(o => o.kind === "enemy" && !o.dead && o.pack === e.pack && o.hp < o.maxHp * 0.8 && dist(o, e) < range).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp);
@@ -548,6 +562,8 @@ function stepLater(c: Content, s: State) {
   if (s.pools.length) { s.pools = s.pools.filter(o => o.end >= s.tick && get(s, o.src));
     for (const o of s.pools) if (s.tick >= o.next) { o.next += TPS; const p = get(s, o.src)!; for (const e of engaged(s)) if (dist(e, o) < o.r + e.r) { if (o.sets && !((e.locks[o.sets] ?? 0) > s.tick)) { const had = !!e.setups[o.sets]; e.setups[o.sets] = { src: o.src, start: s.tick, end: s.tick + T(c.rules.setupLasts) }; if (!had) s.events.push({ k: "setup", src: o.src, dst: e.id, name: o.sets }); } hurtEnemy(c, s, p, e, o.dps, { name: o.name, quiet: true }); } } }
 }
+/** Fruit on the ground goes to whoever walks over it and could use it. */
+function stepFruit(c: Content, s: State) { if (!s.fruit.length) return; for (const f of s.fruit) for (const p of players(s)) if (f.left && !p.dead && p.hp < p.maxHp - 1 && !f.had.includes(p.id) && dist(p, f) < 2) { const src = get(s, f.src); if (!src) continue; f.left--; f.had.push(p.id); healPlayer(c, s, src, p, f.heal); } s.fruit = s.fruit.filter(f => f.left && f.end > s.tick); }
 function tickAuras(c: Content, s: State, e: Ent) {
   for (const a of [...e.auras]) if (s.tick >= a.next && !e.dead) { a.next += TPS; const src = get(s, a.src)!; if (a.hot) healPlayer(c, s, src, e, a.hot); if (a.dps) hurtEnemy(c, s, src, e, a.dps, { name: a.name, quiet: true }); }
   e.auras = e.auras.filter(a => a.end > s.tick);
@@ -556,9 +572,9 @@ function tickAuras(c: Content, s: State, e: Ent) {
 export function step(c: Content, s: State, intents: Record<number, Intent>) {
   c = lay(c, s.land);
   s.tick++; s.events = [];
-  for (const id in intents) { const m = intents[id].seat, p = get(s, +id); if (m) join(c, s, m); else if (m === null && p) { p.bot = true; p.own = p.level; p.plan = p.boons; p.auto = false; if (players(s).some(o => !o.bot)) muster(c, s); } }
+  for (const id in intents) { const m = intents[id].seat, p = get(s, +id); if (m) join(c, s, m); else if (m === null && p) { p.bot = true; p.own = p.level; p.plan = p.boons; p.riding = false; p.auto = false; if (players(s).some(o => !o.bot)) muster(c, s); } }
   for (const e of [...s.ents]) { if (!e.dead) tickAuras(c, s, e); if (e.kind === "player") stepPlayer(c, s, e, intents[e.id] ?? {}); else stepEnemy(c, s, e); }
-  stepLater(c, s);
+  stepLater(c, s); stepFruit(c, s);
   // Enemies already in a fight notice anyone who joins it.
   for (const e of engaged(s)) for (const p of players(s)) if (!p.dead && e.threat[p.id] === undefined && dist(e, p) < 16) e.threat[p.id] = 0;
   const ps = players(s);

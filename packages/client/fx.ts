@@ -97,6 +97,7 @@ const LOOK: Record<string, [string, Hue]> = {
   spark: ["orb", 0x9fd8ff], downpour: ["rain", 0x5fb9ee], fork: ["bolt", 0xcfeaff], hail: ["hail", 0xd8f0ff], balllight: ["bigorb", 0xbfe4ff], skyhammer: ["bolts", 0xe6f6ff], supercell: ["storm", 0xcfeaff], coldsnap: ["ice", 0xa8e4ff], whiteout: ["blizzard", 0xe8f8ff], calm: ["shout", 0xcfeaff], tailwind: ["shoutall", 0xcfeaff], frontride: ["rush", 0x9fd8ff],
   breathe: ["heal", 0xa6e3dc], makeup: ["healall", 0xa6e3dc], picnic: ["healall", 0xffd0e0], holdhands: ["bigheal", 0xc79af0], notnow: ["orb", 0xa6e3dc], seered: ["heavy", 0xff5a4a], letrip: ["flurry", 0xff7a55], tantrum: ["spin", 0xff5a4a], tagteam: ["flurry", 0xc79af0], offleash: ["rush", 0xff5a4a], timing: ["shoutall", 0xc79af0],
   chalk: ["seal", 0xf4f0e0], debt: ["cross", 0x5fd6b0], ward: ["guard", 0x5fd6b0], circle: ["hands", 0x5fd6b0], truename: ["shout", 0xf4f0e0], renew: ["rush", 0xf4e8b0], letter: ["heavy", 0xf4f0e0], provoke: ["heavy", 0xff5a6a], letspeak: ["judgement", 0xc04a6a], chorus: ["hands", 0xb0a0ff], allatonce: ["shout", 0xb0a0ff],
+  warnshot: ["bigarrow", 0xf3ead6], windfall: ["motes", 0xf0a848], throwsome: ["hammer", 0xc9a26a], longwalk: ["guard", 0xffe9b0], throwshield: ["wheel", 0xc8dce4], dust: ["smoke", 0xc9b48a], crosswind: ["shout", 0xcfeaff], yourturn: ["rush", 0xc79af0], redtape: ["wheel", 0xff5a5a],
   girder: ["quake", 0xd8714a], loosewheel: ["wheel", 0xc9a26a], dragunder: ["roots", 0x8ac0a0], shallowgrave: ["pit", 0x9fe8ff], tollout: ["shout", 0xffd070], antlerrush: ["slam", 0xe4d9bb], looseswarm: ["thorns", 0xffc040], opengates: ["pit", 0x7fd0e8],
 };
 /** Draw an ability being used by `a` on `b`. `all` is everyone it helps, `r` how far it reaches around the target. */
@@ -137,6 +138,7 @@ export function show(v: Effects, H: (x: number, z: number) => number, name: stri
     case "hail": v.hailstorm(b.x, b.z, c, area, 44); v.ring(b.x, b.z, c, area, 0.8); break;
     case "ice": v.spikes(b.x, b.z, c, area * 0.7, 16, 1.6); v.ring(b.x, b.z, c, area, 0.4); v.scorch(b.x, b.z, c, area, 1.8, 0.35); break;
     case "blizzard": v.hailstorm(b.x, b.z, c, area, 34); v.scorch(b.x, b.z, c, area, 2.4, 0.4); v.spikes(b.x, b.z, 0xa8e4ff, area * 0.6, 14, 1.4); break;
+    case "motes": v.motes(b, c, 14); break;
     case "heal": v.motes(b, c, 14); v.ring(b.x, b.z, c, 1.5, 0.6); break;
     case "bigheal": v.motes(b, c, 26); v.pillar(b.x, b.z, c, 0.9, 4, 0.8); v.ring(b.x, b.z, c, 2, 0.6); break;
     case "healall": v.ring(a.x, a.z, c, 9, 0.8); for (const p of all) { v.motes(p, c, 14); v.pillar(p.x, p.z, c, 0.7, 3.4, 0.8); } break;
