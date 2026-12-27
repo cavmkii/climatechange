@@ -1,5 +1,7 @@
 # Climate Change
 
+> **New work happens in the [Unity repo](https://github.com/cavmkii/climatechange-unity), which is private.** The roadmap, level table and decision log moved there, into `Docs`. This repo stays as the playable version, its installer, and the reference the new C# rules are checked against. The documents as they were are in the history here, at `5558411`.
+
 A co-op fantasy RPG for Windows. Every run draws a new valley: six of eight bosses, one of two last bosses, and different ground. Floods, rockslides or wildfire take part of it after the first and third kills, so you can't have them all.
 
 ## Install
@@ -22,6 +24,6 @@ There is no server. Public relays introduce the PCs to each other, and everythin
     npm run friends    # two copies of the game find each other and play
     npm run exe        # build the installer into release/
 
-`packages/sim` is the rules, `packages/content/game.json` every number, `packages/bots` plays absent characters, `packages/net` keeps matches in step and connects friends, `packages/client` is the game's screen and `desktop` the Windows program. Why things are the way they are is in `DECISIONS.md`.
+`packages/sim` is the rules, `packages/content/game.json` every number, `packages/bots` plays absent characters, `packages/net` keeps matches in step and connects friends, `packages/client` is the game's screen and `desktop` the Windows program. Why things are the way they are is in the decision log, now in the [Unity repo](https://github.com/cavmkii/climatechange-unity/blob/main/Docs/DECISIONS.md).
 
 To release: raise the version in `package.json`, update `desktop/release-notes.md`, then push a tag such as `v0.2.0`. GitHub builds the installer, installs it twice, plays a match with it and attaches it to the release.
