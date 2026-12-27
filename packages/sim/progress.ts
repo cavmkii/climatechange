@@ -26,6 +26,8 @@ export function fork(c: Content, cls: string, picks: string[], i: number): strin
   const b = t.branches.find(x => x.root === picks[0]); if (!b) return null;
   return i === 1 ? b.mid : i === 2 ? t.six : i === 3 ? t.eight : b.keystones;
 }
+/** How many kept tricks can be equipped at once. */
+export const slots = (c: Content, level: number) => c.progress.slots.filter(l => level >= l).length;
 export const forksOpen = (c: Content, level: number) => c.progress.forks.filter(l => level >= l).length;
 /** Take a talent. Choosing the other first branch clears what depended on it. Returns the new picks, or null if not allowed. */
 export function choose(c: Content, cls: string, level: number, picks: string[], id: string): string[] | null {

@@ -6259,7 +6259,12 @@
   },
   "catchUp": 0.25,
   "carry": 0.25,
-  "marks": 6
+  "marks": 6,
+  "slots": [
+   1,
+   25,
+   50
+  ]
  },
  "gear": {
   "budget": 10,
@@ -8509,5 +8514,384 @@
     "short": "Don't get caught"
    }
   }
- }
+ },
+ "tricks": [
+  {
+   "id": "b_shrap",
+   "name": "Shrapnel",
+   "text": "Shieldsplitter throws splinters at the two nearest other enemies, for half damage, and leaves them Cracked too.",
+   "ability": "splitter",
+   "set": {
+    "jump": {
+     "n": 2,
+     "share": 0.5,
+     "sets": true
+    }
+   },
+   "cls": "barbarian",
+   "from": [
+    "wheelwright"
+   ]
+  },
+  {
+   "id": "b_throw",
+   "name": "Get Over Here",
+   "text": "Throw Shieldsplitter from up to 18m. Anything but a boss is dragged to your feet.",
+   "ability": "splitter",
+   "set": {
+    "range": 18,
+    "pull": "me"
+   },
+   "cls": "barbarian",
+   "from": [
+    "reedmother",
+    "gantry"
+   ]
+  },
+  {
+   "id": "b_reply",
+   "name": "Right of Reply",
+   "text": "Stopping a cast with Bellow makes Big Finish ready and gives 30 Rage.",
+   "ability": "bellow",
+   "set": {
+    "onKick": {
+     "ready": "finish",
+     "gain": 30
+    }
+   },
+   "cls": "barbarian",
+   "from": [
+    "sexton",
+    "bellringer"
+   ]
+  },
+  {
+   "id": "b_shout",
+   "name": "Everybody Quiet",
+   "text": "Bellow stops every cast within 9m of the target.",
+   "ability": "bellow",
+   "set": {
+    "radius": 9,
+    "stopAll": true
+   },
+   "cls": "barbarian",
+   "from": [
+    "bellringer"
+   ]
+  },
+  {
+   "id": "b_leave",
+   "name": "Something to Remember",
+   "text": "Big Finish’s combo leaves the target Cracked for someone else.",
+   "ability": "finish",
+   "set": {
+    "leaves": "Cracked"
+   },
+   "cls": "barbarian",
+   "from": [
+    "reedmother",
+    "sexton"
+   ]
+  },
+  {
+   "id": "b_wide",
+   "name": "Mind Your Heads",
+   "text": "Big Finish’s combo also hits everything within 6m of the target.",
+   "ability": "finish",
+   "set": {
+    "payRadius": 6
+   },
+   "cls": "barbarian",
+   "from": [
+    "gantry"
+   ]
+  },
+  {
+   "id": "b_kill",
+   "name": "Next Please",
+   "text": "Killing anything makes Pounce ready.",
+   "ability": "pounce",
+   "set": {
+    "killReady": true
+   },
+   "cls": "barbarian",
+   "from": [
+    "sexton",
+    "stag"
+   ]
+  },
+  {
+   "id": "b_land",
+   "name": "Hard Landing",
+   "text": "Pounce hits everything within 6m of where you land and drags it together.",
+   "ability": "pounce",
+   "set": {
+    "radius": 6,
+    "pull": "target"
+   },
+   "cls": "barbarian",
+   "from": [
+    "reedmother",
+    "stag"
+   ]
+  },
+  {
+   "id": "b_turn",
+   "name": "Keep Turning",
+   "text": "Windmill strikes three times over 2 seconds and follows the target. Each strike is about half as hard.",
+   "ability": "windmill",
+   "set": {
+    "dmg": 0.52,
+    "again": {
+     "n": 2,
+     "every": 0.9,
+     "share": 1
+    }
+   },
+   "cls": "barbarian",
+   "from": [
+    "wheelwright",
+    "gantry"
+   ]
+  },
+  {
+   "id": "b_brace",
+   "name": "Nobody Touches Me",
+   "text": "Take half damage for 3 seconds after Windmill.",
+   "ability": "windmill",
+   "set": {
+    "buff": {
+     "name": "Nobody Touches Me",
+     "dur": 3,
+     "taken": 0.5
+    }
+   },
+   "cls": "barbarian",
+   "from": [
+    "stag"
+   ]
+  },
+  {
+   "id": "b_bounce",
+   "name": "Clumsy Swing",
+   "text": "Hack also catches one other enemy, for half damage.",
+   "ability": "hack",
+   "set": {
+    "jump": {
+     "n": 1,
+     "share": 0.5
+    }
+   },
+   "cls": "barbarian",
+   "from": [
+    "wheelwright"
+   ]
+  },
+  {
+   "id": "b_rhythm",
+   "name": "Find the Rhythm",
+   "text": "Each Hack takes half a second off all your other cooldowns.",
+   "mods": {
+    "opening": 0.5
+   },
+   "cls": "barbarian",
+   "from": [
+    "bellringer"
+   ]
+  },
+  {
+   "id": "w_pool",
+   "name": "Standing Water",
+   "text": "Downpour leaves a pool for 9 seconds. It hurts what stands in it and keeps it Soaked.",
+   "ability": "downpour",
+   "set": {
+    "pool": {
+     "name": "Standing Water",
+     "r": 4,
+     "dur": 9,
+     "dps": 0.08
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "reedmother"
+   ]
+  },
+  {
+   "id": "w_soft",
+   "name": "Soft Rain",
+   "text": "Downpour also heals whoever is most hurt.",
+   "ability": "downpour",
+   "set": {
+    "lowHeal": 0.08
+   },
+   "cls": "weathermage",
+   "from": [
+    "reedmother"
+   ]
+  },
+  {
+   "id": "w_clap",
+   "name": "Thunderclap",
+   "text": "Stopping a cast with Dead Calm also strikes the target with Forked Lightning, for free.",
+   "ability": "calm",
+   "set": {
+    "onKick": {
+     "use": "fork"
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "bellringer"
+   ]
+  },
+  {
+   "id": "w_air",
+   "name": "Dead Air",
+   "text": "Dead Calm stops every cast within 8m of the target.",
+   "ability": "calm",
+   "set": {
+    "radius": 8,
+    "stopAll": true
+   },
+   "cls": "weathermage",
+   "from": [
+    "bellringer"
+   ]
+  },
+  {
+   "id": "w_three",
+   "name": "Three Forks",
+   "text": "Forked Lightning jumps to two other enemies, for half damage.",
+   "ability": "fork",
+   "set": {
+    "jump": {
+     "n": 2,
+     "share": 0.5
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "wheelwright",
+    "gantry"
+   ]
+  },
+  {
+   "id": "w_ground",
+   "name": "Grounded",
+   "text": "Forked Lightning’s combo leaves the target Rooted for someone else.",
+   "ability": "fork",
+   "set": {
+    "leaves": "Rooted"
+   },
+   "cls": "weathermage",
+   "from": [
+    "reedmother",
+    "sexton"
+   ]
+  },
+  {
+   "id": "w_twice",
+   "name": "Late Thunder",
+   "text": "Forked Lightning strikes the same target again 2 seconds later, for a third of the damage.",
+   "ability": "fork",
+   "set": {
+    "again": {
+     "n": 1,
+     "every": 2,
+     "share": 0.35
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "wheelwright",
+    "bellringer"
+   ]
+  },
+  {
+   "id": "w_carry",
+   "name": "Carried Along",
+   "text": "Tailwind also heals everyone for 2% of their health each second.",
+   "ability": "tailwind",
+   "set": {
+    "buff": {
+     "name": "Tailwind",
+     "dur": 5,
+     "speed": 1.45,
+     "hot": 0.02
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "sexton",
+    "stag"
+   ]
+  },
+  {
+   "id": "w_back",
+   "name": "Back Draught",
+   "text": "Tailwind makes Downpour and Forked Lightning ready.",
+   "ability": "tailwind",
+   "set": {
+    "readies": [
+     "downpour",
+     "fork"
+    ]
+   },
+   "cls": "weathermage",
+   "from": [
+    "wheelwright",
+    "stag"
+   ]
+  },
+  {
+   "id": "w_stay",
+   "name": "It Isn’t Over",
+   "text": "Hailstorm hits half as hard, then keeps falling there for 7 seconds.",
+   "ability": "hail",
+   "set": {
+    "dmg": 0.75,
+    "pool": {
+     "name": "Hailstorm",
+     "r": 6,
+     "dur": 7,
+     "dps": 0.17
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "sexton",
+    "gantry"
+   ]
+  },
+  {
+   "id": "w_walk",
+   "name": "Walking Weather",
+   "text": "Cast Hailstorm while moving.",
+   "ability": "hail",
+   "set": {
+    "mobile": true
+   },
+   "cls": "weathermage",
+   "from": [
+    "stag"
+   ]
+  },
+  {
+   "id": "w_arc",
+   "name": "Arc",
+   "text": "Spark jumps to one other enemy, for half damage.",
+   "ability": "spark",
+   "set": {
+    "jump": {
+     "n": 1,
+     "share": 0.5
+    }
+   },
+   "cls": "weathermage",
+   "from": [
+    "gantry"
+   ]
+  }
+ ]
 }

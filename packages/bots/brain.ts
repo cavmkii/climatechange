@@ -13,6 +13,7 @@ function noticed(c: Content, s: State, m: Mind, key: string, slow: number, canMi
   return !k.miss && s.tick >= k.at;
 }
 export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot: number): Intent {
+  if (me.offers.length) return { trick: me.offers[0][s.slain.length % me.offers[0].length] };
   if (me.dead) return {};
   if (s.tick % 400 === 0) m.seen = {};
   const foes = engaged(s), abil = kit(c, me), at = (f: (a: Ability) => unknown) => abil.findIndex(a => a.level <= me.level && f(a)), role = c.classes[me.type].role;
@@ -113,7 +114,7 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   if (extra()) return it;
   const dot = abil.find(a => a.dot && !a.sub && !a.sets && a.level <= me.level); if (dot && !tgt.auras.some(a => a.name === dot.dot!.name) && tgt.hp > tgt.maxHp * 0.2 && use(abil.indexOf(dot))) return it;
   if (party.length === 1 && use(PAY)) return it;
-  const wide = at(a => a.radius && !a.consumes && a !== abil[0]); if (wide >= 0 && (foes.length > 2 || (c.classes[me.type].builds && me.res > 55)) && use(wide)) return it;
+  const wide = at(a => a.radius && !a.interrupt && !a.leap && !a.consumes && a !== abil[0]); if (wide >= 0 && (foes.length > 2 || (c.classes[me.type].builds && me.res > 55)) && use(wide)) return it;
   return it;
 }
 
