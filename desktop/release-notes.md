@@ -15,3 +15,5 @@ Try these first, and say what you think before the other classes get the same tr
 - Menu has sliders for effect intensity, screen shake and flashing. Menu, Tuning has a 20-second frame rate test with 8 characters. It doesn't touch your character.
 
 Characters made in the browser version don't carry over.
+
+Not confirmed yet: two Windows PCs playing together. It works between two copies on one Linux machine. Playing alone or with the computer doesn't depend on it.

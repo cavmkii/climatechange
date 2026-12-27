@@ -21,6 +21,11 @@ jobs:
       - name: Install twice
         shell: pwsh
         run: ./test/install.ps1 (Get-ChildItem release/*Setup*.exe).FullName
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" release/*Setup*.exe --title "Climate Change ${GITHUB_REF_NAME#v}" --notes-file desktop/release-notes.md
       - name: Two installed copies play together
         timeout-minutes: 4
         shell: bash
@@ -37,8 +42,3 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with: { name: windows, path: "release/*.exe\ndist/shots" }
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: bash
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "$GITHUB_REF_NAME" release/*Setup*.exe --title "Climate Change ${GITHUB_REF_NAME#v}" --notes-file desktop/release-notes.md
