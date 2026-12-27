@@ -2,7 +2,7 @@
 
 **1. A run is a valley of dungeon-like areas you can leave at any time.** Changed on 2026-12-27; it replaced a 12 minute, two-day match, which had replaced the charter's MMO. Six areas each have a boss, and three boss kills open the seventh, the Mint. A bot party takes 18 to 37 minutes to finish one. Relics last for the run; levels, talents and gear last for good. There are no quests. `GAME_CHARTER.md` hasn't been rewritten and conflicts with this in sections 1, 2, 3.4 to 3.7, 3.9 to 3.12 and 4.
 
-**2. Rising water is based on elevation, and killing bosses raises it.** Ground height lives in the sim (`world.hills` in content). The river comes up after two bosses and again after four, with two minutes' warning, and drowns any boss still standing on low ground. So the order you pick matters, and one run can't reach everything. Rejected: a clock from the start of the run, which would punish a slow or interrupted session.
+**2. Rising water is based on elevation, and killing bosses raises it.** Ground height lives in the sim (`world.hills` in content). The river comes up after the first boss and again after the third, with two minutes' warning, and drowns any boss still standing on low ground. So the order you pick matters, and one run can't reach everything. Rejected: a clock from the start of the run, which would punish a slow or interrupted session.
 
 **3. Demo runs entirely in the browser.** Same sim and bots as the headless tests. There is no server; see 19 for how people play together without one.
 
@@ -26,7 +26,7 @@
 
 **13. Basic attacks repeat by themselves.** They run on a swing timer outside the global cooldown and take no place on the action bar (see 22). They start when you right-click an enemy, press T or are hit. Druid and weather mage must stand still for it. Abilities no longer compete with a filler, so roughly half of sustained damage is automatic at level 10 and all of it is at level 1.
 
-**14. Characters start with only the basic attack.** Abilities open at 2, 3, 5, 6 and 7, talents at 4, 6, 8, 9 and 10. XP is paid as enemies die, so abilities arrive mid-match. Rejected: paying it at the end, which would mean a full match of nothing but auto-attack. Content is checked so that no talent changes an ability that hasn't opened yet.
+**14. Characters start with only the basic attack.** Abilities open at 2 to 6, with the interrupt at 3; the subclass at 4 with one ability and at 7 with its second; talents at 6, 8, 9 and 10. Druids, who have no interrupt, run a level later. XP is paid as enemies die, so abilities arrive mid-match. Rejected: paying it at the end, which would mean a full match of nothing but auto-attack. Content is checked so that no talent changes an ability that hasn't opened yet.
 
 **15. Enemies drop loot, which can be worn mid-match outside combat.** The bag holds 40. Everything you find is made for your class, with your class's names and effects, and nobody else can find it. Items still share one stat total (charter 3.10); what makes loot matter is effects, quick and heavy weapons, and stats that are worth about half again as much as before. Flasks reset each match. Losing keeps everything picked up.
 
@@ -52,7 +52,7 @@
 
 **26. Going home is free, and the run waits.** Six seconds without being hit, from anywhere. You keep everything, including XP and progress to the next stage: six bosses on your highest stage open the next one, or one finished run. Playing alone or with the computer, the run is kept in the browser and carries on where it was. With other people in it, the computer takes over your character and they play on. A kept run is dropped when an update changes the content. Rejected: losing unbanked loot on leaving or dying, which is what "exfil" means in extraction games, because it punishes exactly the short session this is for.
 
-**27. Loot chances are shown, and they are the real ones.** The guide (L, or Loot at camp) reads the same table the drops are rolled from, and a test compares the two over 4,000 kills. Storied pieces come mostly from named bosses, at 10% each plus 1.5 points for each point of loot luck and 3 for each stage, up to 45%. Luck is bosses killed this run minus times the whole party fell. That is the only cost of a wipe, and it is what makes staying in one run worth more than starting over.
+**27. Loot chances are shown, and they are the real ones.** The guide (L, or Loot at camp) reads the same table the drops are rolled from, and a test compares the two over 4,000 kills. Storied pieces come mostly from named bosses, at 10% each plus 1.5 points for each point of loot luck and 3 for each stage. That tops out at 28%, or 33% with Magpie's Eye. Luck is bosses killed this run minus times the whole party fell. That is the only cost of a wipe, and it is what makes staying in one run worth more than starting over.
 
 **28. Tab only picks what you can reach.** On screen and within your longest attack, or 10 metres if that is shorter, nearest first, then outward, with anything behind you last. An ability pressed with no target looks within its own range. The 10 metre floor is so melee classes can pick something to walk to.
 
