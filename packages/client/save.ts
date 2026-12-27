@@ -54,9 +54,11 @@ export function enter(id: string | null, name: string, cls: string, called: stri
 }
 export function leave(id: string) { mine[id].gone = true; save(id); }
 export function save(id: string) { mine[id].char.at = Date.now(); local(); push(); }
-function local() { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {} }
+/** After this nothing more is written until the game is reloaded. For test fights that must not count. */
+let shut = false; export const forget = () => { shut = true; };
+function local() { if (shut) return; try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {} }
 /** Tell friends who are here about this character, at most once a second. */
-function push() { if (pushing) return; pushing = true; setTimeout(() => { pushing = false; for (const [id, l] of lines) if (mine[id]) l.tell({ g: id, all: { [uid]: mine[id] } }); }, 1000); }
+function push() { if (pushing || shut) return; pushing = true; setTimeout(() => { pushing = false; for (const [id, l] of lines) if (mine[id]) l.tell({ g: id, all: { [uid]: mine[id] } }); }, 1000); }
 /** Everyone's characters in a game as we last knew them, so a friend who is offline is still passed along. */
 const known = (id: string) => { const all: Record<string, Entry> = {}; if (mine[id]) all[uid] = mine[id]; for (const [w, g] of theirs) if (g[id]) all[w] = g[id]; return { g: id, all }; };
 /** News of characters. A friend's own word always counts; second-hand word only if it's newer and they aren't here to ask. */

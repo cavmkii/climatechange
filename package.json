@@ -27,7 +27,7 @@
     "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A co-op fantasy RPG where every boss you kill raises the water.",
   "author": "cavmkii",
   "main": "desktop/main.cjs",
