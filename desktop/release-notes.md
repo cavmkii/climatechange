@@ -16,4 +16,4 @@ Try these first, and say what you think before the other classes get the same tr
 
 Characters made in the browser version don't carry over.
 
-Not confirmed yet: two Windows PCs playing together. It works between two copies on one Linux machine. Playing alone or with the computer doesn't depend on it.
+Two installed copies on Windows have been tested playing together over the public internet, on one machine. Two separate homes is still untested, and some strict networks may block a direct connection.

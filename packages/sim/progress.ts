@@ -62,16 +62,24 @@ export function rollDrop(c: Content, cls: string, rank: string, stage: number, r
   for (let i = 0; i < n; i++) { let r = rnd(), q = 0; while (q < 3 && r >= odds[q]) r -= odds[q++]; items.push(rollItem(c, cls, SLOTS[(i * 4 + off) % SLOTS.length], q, rnd)); }
   const scrap = rnd() < d.scrap ? 1 + (d.luck ? 2 : 0) : 0, flask = rnd() < d.flask ? 1 : 0; return items.length || scrap || flask ? { items, scrap, flask } : null;
 }
+/** The piece someone has pinned, and what that adds to its chance. */
+export interface Pin { id: string; more: number }
 /** What a boss can leave for one class: ordinary items by slot, and its storied pieces with their real chances. */
-export function lootTable(c: Content, cls: string, boss: string, stage: number, luck: number, eye = 0) {
-  const g = c.gear.chase, list = c.gear.storied.filter(e => e.from === boss && mine(e, cls)), p = Math.min(g.max, g.base + g.luck * luck + g.stage * stage + eye);
-  return { slots: c.enemies[boss].loot!, odds: chestOdds(c, stage, c.gear.drops.boss.luck + luck), count: c.gear.drops.boss.items, chase: list.map(e => ({ e, p })) };
+export function lootTable(c: Content, cls: string, boss: string, stage: number, luck: number, pin: Pin = { id: "", more: 0 }) {
+  const g = c.gear.chase, list = c.gear.storied.filter(e => e.from === boss && mine(e, cls)), p = Math.min(g.max, g.base + g.luck * luck + g.stage * stage);
+  return { slots: c.enemies[boss].loot!, odds: chestOdds(c, stage, c.gear.drops.boss.luck + luck), count: c.gear.drops.boss.items, chase: list.map(e => ({ e, p: e.id === pin.id ? Math.min(1, p + pin.more) : p })) };
 }
-export function rollBoss(c: Content, cls: string, boss: string, stage: number, luck: number, rnd: () => number, eye = 0): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
-  const t = lootTable(c, cls, boss, stage, luck, eye), items: Item[] = [], n = t.slots.length, off = Math.floor(rnd() * n);
+export function rollBoss(c: Content, cls: string, boss: string, stage: number, luck: number, rnd: () => number, pin?: Pin): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
+  const t = lootTable(c, cls, boss, stage, luck, pin), items: Item[] = [], n = t.slots.length, off = Math.floor(rnd() * n);
   for (let i = 0; i < t.count; i++) { let r = rnd(), q = 0; while (q < 2 && r >= t.odds[q]) r -= t.odds[q++]; items.push(rollItem(c, cls, t.slots[(off + i) % n], q, rnd)); }
   for (const { e, p } of t.chase) if (rnd() < p) items.push({ ...rollItem(c, cls, e.slot, 1, rnd), kind: undefined, q: 3, name: e.name, effect: e.id });
   return { items, scrap: 3, flask: 1 };
+}
+/** One person's share of the purse. Its storied pieces come from the bosses killed this run. */
+export function rollPurse(c: Content, cls: string, purse: number[], slain: string[], rnd: () => number): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
+  const items: Item[] = [], from = c.gear.storied.filter(e => slain.includes(e.from!) && mine(e, cls)); let scrap = 0;
+  for (const k of purse) { const r = c.match.purse[k]; scrap += r.scrap; for (let i = 0; i < r.items; i++) items.push(rollItem(c, cls, SLOTS[Math.floor(rnd() * SLOTS.length)], r.q, rnd)); if (rnd() < r.storied && from.length) { const e = pick(from, rnd); items.push({ ...rollItem(c, cls, e.slot, 1, rnd), kind: undefined, q: 3, name: e.name, effect: e.id }); } }
+  return { items, scrap, flask: 0 };
 }
 /** Luck and the stage both raise the odds of better items. */
 export function chestOdds(c: Content, stage: number, relics: number): number[] { const n = relics + c.progress.stages[stage].chest, storied = Math.min(0.08, 0.004 * n), fine = Math.min(0.6, 0.05 * n), sound = Math.min(1 - storied - fine, 0.35 + 0.04 * n); return [1 - storied - fine - sound, sound, fine, storied]; }

@@ -1948,7 +1948,7 @@
   "gantry": {
    "name": "Gantry Jack",
    "hp": 20.0,
-   "dps": 3,
+   "dps": 3.48,
    "size": 1.8,
    "rank": "boss",
    "addsAt": [
@@ -1962,7 +1962,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 6,
-     "dmg": 0.7,
+     "dmg": 0.812,
      "range": 11,
      "interruptible": false
     },
@@ -1972,7 +1972,7 @@
      "cast": 2.4,
      "cd": 10,
      "first": 10,
-     "dmg": 0.55,
+     "dmg": 0.638,
      "radius": 4,
      "range": 60,
      "interruptible": false
@@ -1983,7 +1983,7 @@
      "cast": 3,
      "cd": 18,
      "first": 15,
-     "dmg": 0.3,
+     "dmg": 0.348,
      "range": 60,
      "interruptible": true
     }
@@ -2004,7 +2004,7 @@
   "assayer": {
    "name": "The Assayer",
    "hp": 23,
-   "dps": 4,
+   "dps": 3.52,
    "size": 2.3,
    "rank": "boss",
    "addsAt": [
@@ -2019,7 +2019,7 @@
      "cast": 3,
      "cd": 19,
      "first": 9,
-     "dmg": 0.38,
+     "dmg": 0.334,
      "interruptible": true,
      "range": 60
     },
@@ -2029,7 +2029,7 @@
      "cast": 2.4,
      "cd": 12,
      "first": 5,
-     "dmg": 0.65,
+     "dmg": 0.572,
      "radius": 4.5,
      "range": 60,
      "interruptible": false
@@ -2040,7 +2040,7 @@
      "cast": 2.4,
      "cd": 21,
      "first": 16,
-     "dmg": 0.9,
+     "dmg": 0.792,
      "range": 12,
      "interruptible": false
     }
@@ -2261,7 +2261,7 @@
   "wheelwright": {
    "name": "The Wheelwright",
    "hp": 12.5,
-   "dps": 2.6,
+   "dps": 3.28,
    "size": 1.7,
    "rank": "boss",
    "loot": [
@@ -2276,7 +2276,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 5,
-     "dmg": 0.6,
+     "dmg": 0.756,
      "range": 10,
      "interruptible": false
     },
@@ -2286,7 +2286,7 @@
      "cast": 2.4,
      "cd": 9,
      "first": 9,
-     "dmg": 0.5,
+     "dmg": 0.63,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2300,7 +2300,7 @@
   "reedmother": {
    "name": "The Reedmother",
    "hp": 12.5,
-   "dps": 2.4,
+   "dps": 3.6,
    "size": 1.7,
    "rank": "boss",
    "loot": [
@@ -2325,7 +2325,7 @@
      "cast": 3,
      "cd": 17,
      "first": 13,
-     "dmg": 0.26,
+     "dmg": 0.39,
      "range": 60,
      "interruptible": true
     },
@@ -2335,7 +2335,7 @@
      "cast": 2.4,
      "cd": 10,
      "first": 5,
-     "dmg": 0.5,
+     "dmg": 0.75,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2350,7 +2350,7 @@
   "sexton": {
    "name": "Sexton Marl",
    "hp": 13.1,
-   "dps": 2.5,
+   "dps": 3.2,
    "size": 1.6,
    "rank": "boss",
    "loot": [
@@ -2365,7 +2365,7 @@
      "cast": 2.2,
      "cd": 8,
      "first": 4,
-     "dmg": 0.55,
+     "dmg": 0.704,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2376,7 +2376,7 @@
      "cast": 3,
      "cd": 18,
      "first": 10,
-     "dmg": 0.3,
+     "dmg": 0.384,
      "range": 60,
      "interruptible": true
     }
@@ -2389,7 +2389,7 @@
   "bellringer": {
    "name": "The Bellringer",
    "hp": 16.2,
-   "dps": 2.9,
+   "dps": 4.12,
    "size": 1.8,
    "rank": "boss",
    "loot": [
@@ -2404,7 +2404,7 @@
      "cast": 3,
      "cd": 15,
      "first": 6,
-     "dmg": 0.32,
+     "dmg": 0.454,
      "range": 60,
      "interruptible": true
     },
@@ -2414,7 +2414,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 10,
-     "dmg": 0.75,
+     "dmg": 1.065,
      "range": 11,
      "interruptible": false
     }
@@ -2427,13 +2427,14 @@
   "stag": {
    "name": "The Hollow Stag",
    "hp": 16.2,
-   "dps": 3,
+   "dps": 2.52,
    "size": 1.9,
    "rank": "boss",
    "loot": [
     "feet",
     "trinket",
-    "legs"
+    "legs",
+    "chest"
    ],
    "abilities": [
     {
@@ -2442,7 +2443,7 @@
      "cast": 2.2,
      "cd": 9,
      "first": 5,
-     "dmg": 0.7,
+     "dmg": 0.558,
      "range": 13,
      "interruptible": false
     },
@@ -2450,9 +2451,9 @@
      "name": "Falling Boughs",
      "kind": "circle",
      "cast": 2.3,
-     "cd": 8,
+     "cd": 10,
      "first": 8,
-     "dmg": 0.5,
+     "dmg": 0.45,
      "range": 60,
      "interruptible": false,
      "radius": 4.5
@@ -3878,82 +3879,237 @@
   "worn": {
    "each": 0.07,
    "least": 0.55
-  }
+  },
+  "shut": 120,
+  "falls": 3,
+  "forecasts": [
+   {
+    "id": "flood",
+    "name": "Flood",
+    "text": "The river comes up. The lowest ground goes first.",
+    "kind": "water",
+    "takes": [],
+    "killer": "the flood",
+    "warn": "The river is coming up",
+    "start": "The water is rising",
+    "lost": "is under water",
+    "safe": "Never floods"
+   },
+   {
+    "id": "slide",
+    "name": "Rockslide",
+    "text": "The hills come down. The highest ground goes first.",
+    "kind": "high",
+    "takes": [
+     2,
+     2
+    ],
+    "killer": "the rockslide",
+    "warn": "The hills are moving",
+    "start": "The hills are coming down",
+    "lost": "is buried",
+    "safe": "Out of reach of the slides"
+   },
+   {
+    "id": "fire",
+    "name": "Wildfire",
+    "text": "The valley burns, wherever the wind takes it.",
+    "kind": "drawn",
+    "takes": [
+     2,
+     2
+    ],
+    "killer": "the fire",
+    "warn": "There is smoke on the wind",
+    "start": "The fire is here",
+    "lost": "has burned",
+    "safe": "The fire goes around it"
+   }
+  ],
+  "purse": [
+   {
+    "name": "Copper",
+    "text": "A sound item and 4 scrap",
+    "items": 1,
+    "q": 1,
+    "scrap": 4,
+    "storied": 0
+   },
+   {
+    "name": "Silver",
+    "text": "A fine item",
+    "items": 1,
+    "q": 2,
+    "scrap": 0,
+    "storied": 0
+   },
+   {
+    "name": "Gold",
+    "text": "Two fine items",
+    "items": 2,
+    "q": 2,
+    "scrap": 0,
+    "storied": 0
+   },
+   {
+    "name": "A sealed box",
+    "text": "A fine item, and a 35% chance of a storied piece",
+    "items": 1,
+    "q": 2,
+    "scrap": 0,
+    "storied": 0.35
+   },
+   {
+    "name": "A heavier box",
+    "text": "A fine item, and a 60% chance of a storied piece",
+    "items": 1,
+    "q": 2,
+    "scrap": 0,
+    "storied": 0.6
+   },
+   {
+    "name": "The strongbox",
+    "text": "A storied piece",
+    "items": 0,
+    "q": 2,
+    "scrap": 0,
+    "storied": 1
+   }
+  ]
  },
  "relics": [
   {
-   "id": "edge",
-   "name": "Whetted Coin",
-   "text": "The whole party deals 12% more damage",
-   "mods": {
-    "dmg": 0.12
+   "id": "bucket",
+   "name": "Leaking Bucket",
+   "text": "Soaked spreads to every enemy within 10 metres, and combos that use it hit three times as hard",
+   "rule": {
+    "kind": "spread",
+    "setup": "Soaked",
+    "n": 10,
+    "n2": 2
    },
    "strong": true
   },
   {
-   "id": "heart",
-   "name": "Miller's Loaf",
-   "text": "The whole party has 15% more health",
-   "mods": {
-    "hp": 0.15
+   "id": "fig",
+   "name": "Strangler Fig",
+   "text": "Rooted lasts through its first combo, so two people can use it, and both hit twice as hard",
+   "rule": {
+    "kind": "twice",
+    "setup": "Rooted",
+    "n": 1,
+    "n2": 1
    },
    "strong": true
   },
   {
-   "id": "quick",
-   "name": "Running Water",
-   "text": "The whole party acts 8% faster",
-   "mods": {
-    "haste": 0.08
+   "id": "fault",
+   "name": "Fault Line",
+   "text": "Combos that use Cracked hit twice as hard, and strike every enemy within 8 metres",
+   "rule": {
+    "kind": "burst",
+    "setup": "Cracked",
+    "n": 8,
+    "n2": 1
+   },
+   "strong": true
+  },
+  {
+   "id": "ink",
+   "name": "Red Ink",
+   "text": "Combos that use Marked hit twice as hard, and whoever set it gets 6 seconds off every cooldown",
+   "rule": {
+    "kind": "refund",
+    "setup": "Marked",
+    "n": 6,
+    "n2": 1
    }
   },
   {
-   "id": "hide",
-   "name": "Wet Leather",
-   "text": "The whole party takes 10% less damage",
-   "mods": {
-    "taken": -0.1
+   "id": "cork",
+   "name": "Cork",
+   "text": "Interrupting an enemy heals the whole party for 15% and gives it 50% more damage for 6 seconds",
+   "rule": {
+    "kind": "hush",
+    "n": 0.15,
+    "n2": 0.5
    },
    "strong": true
   },
   {
-   "id": "wick",
-   "name": "Borrowed Candle",
-   "text": "The whole party regains its resource 20% faster",
-   "mods": {
-    "regen": 0.2
+   "id": "kettle",
+   "name": "Boiling Kettle",
+   "text": "Healing that would be wasted scalds the healer's enemy instead",
+   "rule": {
+    "kind": "spill",
+    "n": 30
+   },
+   "strong": true
+  },
+  {
+   "id": "burr",
+   "name": "Coat of Burrs",
+   "text": "Whatever hits a tank is hurt for it, and so is everything within 6 metres",
+   "rule": {
+    "kind": "thorns",
+    "n": 2,
+    "n2": 6
+   },
+   "strong": true
+  },
+  {
+   "id": "dice",
+   "name": "Loaded Dice",
+   "text": "Two in three ranged basic attacks land twice",
+   "rule": {
+    "kind": "dice",
+    "n": 0.67
+   }
+  },
+  {
+   "id": "jar",
+   "name": "Leech Jar",
+   "text": "A fifth of the damage everyone deals comes back as health, but healing abilities do half as much",
+   "rule": {
+    "kind": "leech",
+    "n": 0.2,
+    "n2": 0.5
+   }
+  },
+  {
+   "id": "fuse",
+   "name": "Long Fuse",
+   "text": "Anything with a cast time hits twice as hard",
+   "rule": {
+    "kind": "slow",
+    "n": 1
    }
   },
   {
    "id": "boots",
    "name": "Dry Boots",
-   "text": "Shallow water doesn't slow the party, and deep water hurts it half as much",
-   "mods": {
-    "wader": 1
+   "text": "Everyone runs 40% faster outside a fight",
+   "rule": {
+    "kind": "stride",
+    "n": 0.4
    }
   },
   {
-   "id": "knot",
-   "name": "Good Knot",
-   "text": "The whole party's combos hit 20% harder",
-   "mods": {
-    "combo": 0.2
-   }
-  },
-  {
-   "id": "sluice",
-   "name": "Sluice Key",
-   "text": "The next flood's warning is 1 minute longer",
-   "mods": {
-    "sluice": 60
+   "id": "vane",
+   "name": "Weathervane",
+   "text": "The next warning is 2 minutes longer",
+   "rule": {
+    "kind": "later",
+    "n": 120
    }
   },
   {
    "id": "magpie",
    "name": "Magpie's Eye",
-   "text": "Storied pieces are 5 points more likely",
-   "mods": {
-    "magpie": 0.05
+   "text": "Whatever each person has pinned is 15 points more likely",
+   "rule": {
+    "kind": "magpie",
+    "n": 0.15
    }
   }
  ],
@@ -6050,7 +6206,7 @@
     "name": "Drizzle",
     "text": "Learn the valley.",
     "hp": 1,
-    "dmg": 1,
+    "dmg": 1.1,
     "xp": 1,
     "chest": 0
    },
@@ -6058,7 +6214,7 @@
     "name": "Downpour",
     "text": "Wear something.",
     "hp": 1.35,
-    "dmg": 1.45,
+    "dmg": 1.75,
     "xp": 1.3,
     "chest": 3
    },
@@ -6066,9 +6222,11 @@
     "name": "Storm",
     "text": "A finished build and a plan.",
     "hp": 1.75,
-    "dmg": 1.85,
+    "dmg": 1.8,
     "xp": 1.6,
-    "chest": 6
+    "chest": 6,
+    "strict": true,
+    "boss": 1.05
    },
    {
     "name": "Deluge",
@@ -6076,7 +6234,9 @@
     "hp": 2.15,
     "dmg": 2.05,
     "xp": 2,
-    "chest": 9
+    "chest": 9,
+    "strict": true,
+    "boss": 1.18
    }
   ],
   "ease": [
@@ -7714,7 +7874,7 @@
      "dmg": 1.4,
      "cost": 15
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_ranger_a",
@@ -7731,7 +7891,7 @@
      },
      "cost": 20
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_ranger_c",
@@ -7758,7 +7918,7 @@
      "radius": 5,
      "dmg": 1.44
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_druid_a",
@@ -7774,7 +7934,7 @@
       "hot": 0.036
      }
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_druid_c",
@@ -7800,7 +7960,7 @@
      "radius": 5,
      "dmg": 1
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_barbarian_a",
@@ -7815,7 +7975,7 @@
     "mods": {
      "healed": -0.3
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_barbarian_c",
@@ -7842,7 +8002,7 @@
      "dmg": 1.8,
      "cost": 15
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_paladin_a",
@@ -7859,7 +8019,7 @@
      },
      "cd": 11
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_paladin_c",
@@ -7885,7 +8045,7 @@
      "dmg": 1.6,
      "cost": 20
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_warrior_a",
@@ -7902,7 +8062,7 @@
       "taken": 0.75
      }
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_warrior_c",
@@ -7928,7 +8088,7 @@
      "swing": 1,
      "dmg": 0.51
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_rogue_a",
@@ -7947,7 +8107,7 @@
       "speed": 1.4
      }
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_rogue_c",
@@ -7974,7 +8134,7 @@
      "spread": true,
      "cost": 24
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_weathermage_a",
@@ -7991,7 +8151,7 @@
       "taken": 0.8
      }
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_weathermage_c",
@@ -8017,7 +8177,7 @@
      "radius": 5,
      "dmg": 1.36
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_duo_a",
@@ -8030,7 +8190,7 @@
      "healParty": 0.2,
      "cd": 32
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_duo_c",
@@ -8166,7 +8326,7 @@
      "swing": 1.4,
      "dmg": 0.87
     },
-    "from": "wheelwright"
+    "from": "gantry"
    },
    {
     "id": "u_binder_a",
@@ -8184,7 +8344,7 @@
       "taken": 0.7
      }
     },
-    "from": "bellringer"
+    "from": "stag"
    },
    {
     "id": "u_binder_c",
@@ -8262,7 +8422,8 @@
    "base": 0.1,
    "luck": 0.015,
    "stage": 0.03,
-   "max": 0.33
+   "max": 0.33,
+   "dry": 0.05
   }
  },
  "pacts": {

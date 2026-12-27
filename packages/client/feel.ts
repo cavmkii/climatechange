@@ -9,14 +9,16 @@ export const weight = (id: string, swing: boolean) => swing ? 1 : ["thresher", "
 const far = (a: Ent) => a.type === "weathermage";
 /** What each relic does to the look of an ability. They pile up, so a party late in a run throws far more around than one at its start. */
 const RELIC: Record<string, (v: Effects, H: (x: number, z: number) => number, a: Ent, b: Ent, big: number) => void> = {
-  edge: (v, _H, a, b, k) => far(a) ? v.strike(b.x + 0.5, b.z + 0.3, 0xffffff, 0.04 + k * 0.02, 0.05) : v.slash(a, b, 0xffffff, 2.2 + k * 0.5, false, 0.9, 0.05),
-  quick: (v, _H, a, b, k) => { if (far(a)) { v.arc(a, b, 0x9fe8ff, 0.03 + k * 0.008, 0.4); return; } v.slash(a, b, 0x9fe8ff, 1.9 + k * 0.4, false, -0.6, 0.12); v.slash(a, b, 0x9fe8ff, 1.7 + k * 0.4, false, -0.2, 0.2); },
-  heart: (v, _H, _a, b, k) => v.ring(b.x, b.z, 0xffd28a, 1.8 + k, 0.55, 0.05),
-  hide: (v, _H, a, _b, k) => v.dome(a, 0xb8a078, 1.1 + k * 0.1, 0.45),
-  wick: (v, H, _a, b, k) => v.sparks(b.x, H(b.x, b.z) + 0.6, b.z, 0xffa030, 8 + k * 6, { out: 1.6, up: 4.5, fall: -1, size: 0.24, d: 1.1, wide: 0.6 }),
-  boots: (v, H, _a, b, k) => v.sparks(b.x, H(b.x, b.z) + 0.1, b.z, 0x5fb9ee, 8 + k * 5, { out: 4, up: 4, fall: 12, size: 0.2, d: 0.6 }),
-  knot: (v, _H, _a, b, k) => { v.ring(b.x, b.z, 0xd79bf0, 1.3 + k * 0.6, 0.6); v.ring(b.x, b.z, 0xf2b45c, 1.7 + k * 0.6, 0.6, 0.08); },
-  sluice: (v, _H, _a, b, k) => v.hailstorm(b.x, b.z, 0x5fb9ee, 0.8 + k * 0.5, 6 + k * 5, false, true),
+  bucket: (v, _H, _a, b, k) => { v.hailstorm(b.x, b.z, 0x5fb9ee, 0.8 + k * 0.5, 6 + k * 5, false, true); v.ring(b.x, b.z, 0x5fb9ee, 3 + k, 0.5, 0.05); },
+  fig: (v, _H, _a, b, k) => { v.ring(b.x, b.z, 0x7ecb5a, 1.3 + k * 0.6, 0.6); v.ring(b.x, b.z, 0x4f8f3a, 1.7 + k * 0.6, 0.6, 0.12); },
+  fault: (v, _H, _a, b, k) => v.crack(b.x, b.z, 0xf2b45c, 2 + k * 0.9),
+  ink: (v, H, _a, b, k) => v.shards(b.x, H(b.x, b.z) + 1.2, b.z, 0xe0283a, 3 + k * 3, { size: 0.12, out: 3, up: 6 }),
+  cork: (v, _H, a, _b, k) => v.dome(a, 0xf0dcb0, 1.1 + k * 0.1, 0.45),
+  kettle: (v, H, _a, b, k) => v.sparks(b.x, H(b.x, b.z) + 0.6, b.z, 0xf4f0e8, 6 + k * 5, { out: 1.2, up: 5, fall: -1, size: 0.4, d: 1.1, wide: 0.6 }),
+  burr: (v, H, a, _b, k) => v.shards(a.x, H(a.x, a.z) + 1, a.z, 0xb8a078, 3 + k * 3, { size: 0.14, out: 4, up: 3 }),
+  dice: (v, _H, a, b, k) => { if (far(a)) { v.arc(a, b, 0xffffff, 0.03 + k * 0.008, 0.4); return; } v.slash(a, b, 0xffffff, 1.9 + k * 0.4, false, -0.6, 0.12); },
+  jar: (v, _H, a, b, k) => { for (let i = 0; i < 1 + k; i++) v.shot(b, a, 0xe0283a, { size: 0.1, arc: 0.6 + i * 0.3, d: 0.4, n: 2 }); },
+  fuse: (v, H, _a, b, k) => v.sparks(b.x, H(b.x, b.z) + 0.6, b.z, 0xffa030, 8 + k * 6, { out: 1.6, up: 4.5, fall: -1, size: 0.24, d: 1.1, wide: 0.6 }),
   magpie: (v, H, _a, b, k) => v.shards(b.x, H(b.x, b.z) + 1, b.z, 0xffd24a, 3 + k * 3, { size: 0.12, out: 3, up: 6 }),
 };
 export function relics(v: Effects, H: (x: number, z: number) => number, own: string[], a: Ent, b: Ent, big: number) { for (const r of own) RELIC[r]?.(v, H, a, b, big); }

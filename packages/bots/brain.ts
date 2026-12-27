@@ -1,6 +1,6 @@
 // Decides what a non-human party member does. Produces the same Intents a person's client does.
 import type { Ability, Content } from "../content/schema.ts";
-import { type State, type Ent, type Intent, type V, T, blocked, holds, depth, dist, engaged, get, inCombat, inCone, kit, ready, norm, players, rand, step } from "../sim/sim.ts";
+import { type State, type Ent, type Intent, type V, T, blocked, holds, buried, depth, dist, engaged, get, inCombat, inCone, kit, ready, norm, players, rand, step } from "../sim/sim.ts";
 
 export interface Mind { seen: Record<string, { at: number; miss: boolean }>; }
 export const mind = (): Mind => ({ seen: {} });
@@ -9,7 +9,7 @@ export const mind = (): Mind => ({ seen: {} });
 const KEEPS = ["dive", "drink", "quiet", "caught", "still", "switch"];
 /** Notice something `slow` seconds after a human might. Once in a while, don't notice at all. */
 function noticed(c: Content, s: State, m: Mind, key: string, slow: number, canMiss: boolean) {
-  const k = m.seen[key] ??= { at: s.tick + T((c.bots.react * (0.7 + rand(s) * 0.9)) * s.tune.react + slow), miss: canMiss && rand(s) < c.bots.miss * s.tune.react };
+  const k = m.seen[key] ??= { at: s.tick + T((c.bots.react * (0.7 + rand(s) * 0.9)) * s.tune.react + slow + (c.bots.late && rand(s) < c.bots.late.odds ? c.bots.late.secs * (0.5 + rand(s)) : 0)), miss: canMiss && rand(s) < c.bots.miss * s.tune.react };
   return !k.miss && s.tick >= k.at;
 }
 export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot: number): Intent {
@@ -19,6 +19,8 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   const party = players(s).filter(p => !p.dead);
   const go = (x: number, z: number, stop: number): V | undefined => { const d = dist(me, { x, z }); return d > stop ? norm(x - me.x, z - me.z) : undefined; };
   const high = c.world.areas.find(a => a.needs)!.at, wet = depth(c, s, me) > c.rules.wade && s.water > 0;
+  const trap = buried(c, s, me), out = trap >= 0 ? norm(me.x - c.world.areas[trap].at[0] + 0.01, me.z - c.world.areas[trap].at[1]) : undefined;
+  if (out) return { move: out };
   if (!foes.length) {
     const side = [[-1.6, 1.8], [1.6, 1.8], [0, 3.2]][slot % 3], fx = leader.fx, fz = leader.fz;
     const far = dist(me, leader) > (me.moving ? 2.5 : 5);
