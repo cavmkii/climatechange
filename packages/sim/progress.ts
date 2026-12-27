@@ -66,7 +66,7 @@ export function rollDrop(c: Content, cls: string, rank: string, stage: number, r
 export interface Pin { id: string; more: number }
 /** What a boss can leave for one class: ordinary items by slot, and its storied pieces with their real chances. */
 export function lootTable(c: Content, cls: string, boss: string, stage: number, luck: number, pin: Pin = { id: "", more: 0 }) {
-  const g = c.gear.chase, list = c.gear.storied.filter(e => e.from === boss && mine(e, cls)), p = Math.min(g.max, g.base + g.luck * luck + g.stage * stage);
+  const g = c.gear.chase, list = c.gear.storied.filter(e => e.from === boss && mine(e, cls)), p = Math.min(g.max, g.base + g.luck * luck + g.stage * stage) * (c.world.areas.find(a => a.boss === boss)?.needs ? g.last : 1);
   return { slots: c.enemies[boss].loot!, odds: chestOdds(c, stage, c.gear.drops.boss.luck + luck), count: c.gear.drops.boss.items, chase: list.map(e => ({ e, p: e.id === pin.id ? Math.min(1, p + pin.more) : p })) };
 }
 export function rollBoss(c: Content, cls: string, boss: string, stage: number, luck: number, rnd: () => number, pin?: Pin): Omit<Drop, "id" | "to" | "x" | "z" | "from"> {
