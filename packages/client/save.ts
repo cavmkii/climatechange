@@ -15,7 +15,7 @@ const KEY = "climate-games-1", FRIENDS = "climate-friends-1", ID = "climate-id-1
 export const total = (h: Hero) => { let n = h.xp; for (let l = 1; l < h.level; l++) n += need(c, l); return n; };
 /** A name someone typed, made safe to show and store. */
 export const tidyName = (x: unknown) => typeof x === "string" ? x.replace(/[<>&"\\\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 16) : "";
-const MOVED: Record<string, string> = { armor: "chest", charm: "trinket" }, moved = (i: any) => i && MOVED[i.slot] ? { ...i, slot: MOVED[i.slot] } : i; // from when there were three slots
+const MOVED: Record<string, string> = { armor: "chest", charm: "trinket" }, moved = (i: any) => { if (i && MOVED[i.slot]) i = { ...i, slot: MOVED[i.slot] }; return typeof i?.name === "string" && i.name.endsWith(" of Good Habits") ? { ...i, name: i.name.replace("Good Habits", "Short Breaks") } : i; }; // from when there were three slots, and an effect renamed since
 /** Stored data can be out of date or written by someone else: keep only what makes sense. */
 export function clean(raw: any): Char | null {
   if (!raw || typeof raw !== "object" || !c.classes[raw.cls]) return null; const cls = raw.cls as string, h: Char = { ...newHero(), cls, name: tidyName(raw.name) || c.classes[cls].name, scrap: Math.max(0, raw.scrap | 0), stage: Math.max(0, Math.min(c.progress.stages.length - 1, raw.stage | 0)), marks: Math.max(0, Math.min(c.progress.marks - 1, raw.marks | 0)), at: +raw.at || 0 };

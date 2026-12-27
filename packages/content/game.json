@@ -7410,7 +7410,7 @@
    },
    {
     "id": "warrior_0",
-    "name": "of Good Habits",
+    "name": "of Short Breaks",
     "text": "Each basic attack takes 0.3 seconds off your cooldowns",
     "slot": "weapon",
     "cls": "warrior",
@@ -8887,7 +8887,7 @@
  "tricks": [
   {
    "id": "b_shrap",
-   "name": "Shrapnel",
+   "name": "Never Sweeps Up",
    "text": "Shieldsplitter throws splinters at the two nearest other enemies, for half damage, and leaves them Cracked too.",
    "ability": "splitter",
    "set": {
@@ -8904,7 +8904,7 @@
   },
   {
    "id": "b_throw",
-   "name": "Get Over Here",
+   "name": "Reaching Across the Table",
    "text": "Throw Shieldsplitter from up to 18m. Anything but a boss is dragged to your feet.",
    "ability": "splitter",
    "set": {
@@ -8920,7 +8920,7 @@
   },
   {
    "id": "b_reply",
-   "name": "Right of Reply",
+   "name": "Finishing People’s Sentences",
    "text": "Stopping a cast with Bellow makes Big Finish ready and gives 30 Rage.",
    "ability": "bellow",
    "set": {
@@ -8937,7 +8937,7 @@
   },
   {
    "id": "b_shout",
-   "name": "Everybody Quiet",
+   "name": "Talking Over Everyone",
    "text": "Bellow stops every cast within 9m of the target.",
    "ability": "bellow",
    "set": {
@@ -8952,7 +8952,7 @@
   },
   {
    "id": "b_leave",
-   "name": "Something to Remember",
+   "name": "Leaving It for Someone Else",
    "text": "Big Finish’s combo leaves the target Cracked for someone else.",
    "ability": "finish",
    "set": {
@@ -8967,7 +8967,7 @@
   },
   {
    "id": "b_wide",
-   "name": "Mind Your Heads",
+   "name": "Swinging Without Looking",
    "text": "Big Finish’s combo also hits everything within 6m of the target.",
    "ability": "finish",
    "set": {
@@ -8981,7 +8981,7 @@
   },
   {
    "id": "b_kill",
-   "name": "Next Please",
+   "name": "Can’t Sit Still",
    "text": "Killing anything makes Pounce ready.",
    "ability": "pounce",
    "set": {
@@ -8995,7 +8995,7 @@
   },
   {
    "id": "b_land",
-   "name": "Hard Landing",
+   "name": "Dropping In Unannounced",
    "text": "Pounce hits everything within 6m of where you land and drags it together.",
    "ability": "pounce",
    "set": {
@@ -9010,7 +9010,7 @@
   },
   {
    "id": "b_turn",
-   "name": "Keep Turning",
+   "name": "Going Round and Round",
    "text": "Windmill strikes three times over 2 seconds and follows the target. Each strike is about half as hard.",
    "ability": "windmill",
    "set": {
@@ -9029,12 +9029,12 @@
   },
   {
    "id": "b_brace",
-   "name": "Nobody Touches Me",
+   "name": "Doesn’t Like Being Touched",
    "text": "Take half damage for 3 seconds after Windmill.",
    "ability": "windmill",
    "set": {
     "buff": {
-     "name": "Nobody Touches Me",
+     "name": "Doesn’t Like Being Touched",
      "dur": 3,
      "taken": 0.5
     }
@@ -9047,7 +9047,7 @@
   },
   {
    "id": "b_bounce",
-   "name": "Clumsy Swing",
+   "name": "Clipping Things in Passing",
    "text": "Hack also catches one other enemy, for half damage.",
    "ability": "hack",
    "set": {
@@ -9063,7 +9063,7 @@
   },
   {
    "id": "b_rhythm",
-   "name": "Find the Rhythm",
+   "name": "Humming While Working",
    "text": "Each Hack takes half a second off all your other cooldowns.",
    "mods": {
     "opening": 0.5
@@ -9076,12 +9076,12 @@
   },
   {
    "id": "w_pool",
-   "name": "Standing Water",
+   "name": "Leaving the Tap On",
    "text": "Downpour leaves a pool for 9 seconds. It hurts what stands in it and keeps it Soaked.",
    "ability": "downpour",
    "set": {
     "pool": {
-     "name": "Standing Water",
+     "name": "Leaving the Tap On",
      "r": 4,
      "dur": 9,
      "dps": 0.08
@@ -9095,7 +9095,7 @@
   },
   {
    "id": "w_soft",
-   "name": "Soft Rain",
+   "name": "Mothering People",
    "text": "Downpour also heals whoever is most hurt.",
    "ability": "downpour",
    "set": {
@@ -9109,7 +9109,7 @@
   },
   {
    "id": "w_clap",
-   "name": "Thunderclap",
+   "name": "Answering Back",
    "text": "Stopping a cast with Dead Calm also strikes the target with Forked Lightning, for free.",
    "ability": "calm",
    "set": {
@@ -9124,7 +9124,7 @@
   },
   {
    "id": "w_air",
-   "name": "Dead Air",
+   "name": "Shushing the Whole Room",
    "text": "Dead Calm stops every cast within 8m of the target.",
    "ability": "calm",
    "set": {
@@ -9139,7 +9139,7 @@
   },
   {
    "id": "w_three",
-   "name": "Three Forks",
+   "name": "Never Stops at One",
    "text": "Forked Lightning jumps to two other enemies, for half damage.",
    "ability": "fork",
    "set": {
@@ -9156,7 +9156,7 @@
   },
   {
    "id": "w_ground",
-   "name": "Grounded",
+   "name": "Keeping People Waiting",
    "text": "Forked Lightning’s combo leaves the target Rooted for someone else.",
    "ability": "fork",
    "set": {
@@ -9170,7 +9170,7 @@
   },
   {
    "id": "w_twice",
-   "name": "Late Thunder",
+   "name": "Saying Everything Twice",
    "text": "Forked Lightning strikes the same target again 2 seconds later, for a third of the damage.",
    "ability": "fork",
    "set": {
@@ -9188,7 +9188,7 @@
   },
   {
    "id": "w_carry",
-   "name": "Carried Along",
+   "name": "Seeing Everyone Home",
    "text": "Tailwind also heals everyone for 2% of their health each second.",
    "ability": "tailwind",
    "set": {
@@ -9208,7 +9208,7 @@
   },
   {
    "id": "w_back",
-   "name": "Back Draught",
+   "name": "Already On to the Next Thing",
    "text": "Tailwind makes Downpour and Forked Lightning ready.",
    "ability": "tailwind",
    "set": {
@@ -9225,7 +9225,7 @@
   },
   {
    "id": "w_stay",
-   "name": "It Isn’t Over",
+   "name": "Overstaying",
    "text": "Hailstorm hits half as hard, then keeps falling there for 7 seconds.",
    "ability": "hail",
    "set": {
@@ -9245,7 +9245,7 @@
   },
   {
    "id": "w_walk",
-   "name": "Walking Weather",
+   "name": "Never Stopping to Talk",
    "text": "Cast Hailstorm while moving.",
    "ability": "hail",
    "set": {
@@ -9259,7 +9259,7 @@
   },
   {
    "id": "w_arc",
-   "name": "Arc",
+   "name": "Passing It Along",
    "text": "Spark jumps to one other enemy, for half damage.",
    "ability": "spark",
    "set": {
