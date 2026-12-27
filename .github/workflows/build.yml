@@ -38,14 +38,14 @@ jobs:
         timeout-minutes: 4
         shell: bash
         run: |
-          node test/friends.mjs "$LOCALAPPDATA/Programs/climate-change/Climate Change.exe" > friends.log 2>&1; code=$?
+          timeout -k 5 170 node test/friends.mjs "$LOCALAPPDATA/Programs/climate-change/Climate Change.exe" > friends.log 2>&1; code=$?
           taskkill //F //IM "Climate Change.exe" > /dev/null 2>&1; cat friends.log; exit $code
       - name: The same, meeting over the internet
         continue-on-error: true
         timeout-minutes: 4
         shell: bash
         run: |
-          node test/friends.mjs "$LOCALAPPDATA/Programs/climate-change/Climate Change.exe" --public > friends.log 2>&1; code=$?
+          timeout -k 5 170 node test/friends.mjs "$LOCALAPPDATA/Programs/climate-change/Climate Change.exe" --public > friends.log 2>&1; code=$?
           taskkill //F //IM "Climate Change.exe" > /dev/null 2>&1; cat friends.log; exit $code
       - uses: actions/upload-artifact@v5
         if: always()
