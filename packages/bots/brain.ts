@@ -1,16 +1,25 @@
 // Decides what a non-human party member does. Produces the same Intents a person's client does.
 import type { Ability, Content } from "../content/schema.ts";
+import { height } from "../sim/layout.ts";
 import { type State, type Ent, type Intent, type V, T, blocked, holds, buried, depth, dist, engaged, get, inCombat, inCone, kit, ready, norm, players, rand, step } from "../sim/sim.ts";
+
+import { lay } from "../sim/layout.ts";
 
 export interface Mind { seen: Record<string, { at: number; miss: boolean }>; }
 export const mind = (): Mind => ({ seen: {} });
 
 /** Pact rules, easiest for the computer to keep first. */
-const KEEPS = ["dive", "drink", "quiet", "caught", "still", "switch"];
+const KEEPS = ["dive", "drink", "quiet", "caught", "still", "full", "far", "switch"];
 /** Notice something `slow` seconds after a human might. Once in a while, don't notice at all. */
 function noticed(c: Content, s: State, m: Mind, key: string, slow: number, canMiss: boolean) {
   const k = m.seen[key] ??= { at: s.tick + T((c.bots.react * (0.7 + rand(s) * 0.9)) * s.tune.react + slow + (c.bots.late && rand(s) < c.bots.late.odds ? c.bots.late.secs * (0.5 + rand(s)) : 0)), miss: canMiss && rand(s) < c.bots.miss * s.tune.react };
   return !k.miss && s.tick >= k.at;
+}
+/** The way out of the water: the nearest dry ground, or if there's none close by, towards the last boss, which is always dry. */
+const ROUND: V[] = [[1, 0], [0.924, 0.383], [0.707, 0.707], [0.383, 0.924], [0, 1], [-0.383, 0.924], [-0.707, 0.707], [-0.924, 0.383], [-1, 0], [-0.924, -0.383], [-0.707, -0.707], [-0.383, -0.924], [0, -1], [0.383, -0.924], [0.707, -0.707], [0.924, -0.383]];
+function ashore(c: Content, s: State, me: Ent): V {
+  for (const far of [3, 6, 10, 15, 22, 30]) { let best: V | undefined, h = s.water - c.rules.wade; for (const d of ROUND) { const x = me.x + d[0] * far, z = me.z + d[1] * far, y = height(c, x, z); if (y > h && dist({ x, z }, { x: c.world.center[0], z: c.world.center[1] }) < c.world.radius) { h = y; best = d; } } if (best) return best; }
+  const high = c.world.areas.find(a => a.needs)!.at; return norm(high[0] - me.x, high[1] - me.z);
 }
 export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot: number): Intent {
   if (me.offers.length) return { trick: me.offers[0][s.slain.length % me.offers[0].length] };
@@ -19,7 +28,7 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   const foes = engaged(s), abil = kit(c, me), at = (f: (a: Ability) => unknown) => abil.findIndex(a => a.level <= me.level && f(a)), role = c.classes[me.type].role;
   const party = players(s).filter(p => !p.dead);
   const go = (x: number, z: number, stop: number): V | undefined => { const d = dist(me, { x, z }); return d > stop ? norm(x - me.x, z - me.z) : undefined; };
-  const high = c.world.areas.find(a => a.needs)!.at, wet = depth(c, s, me) > c.rules.wade && s.water > 0;
+  const wet = depth(c, s, me) > c.rules.wade && s.water > 0;
   const trap = buried(c, s, me), out = trap >= 0 ? norm(me.x - c.world.areas[trap].at[0] + 0.01, me.z - c.world.areas[trap].at[1]) : undefined;
   if (out) return { move: out };
   if (!foes.length) {
@@ -35,6 +44,9 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   let danger = false;
   for (const e of foes) if (e.cast) { const a = c.enemies[e.type].abilities[e.cast.ab], key = `${e.id}:${e.cast.start}:dodge`;
     if (a.kind === "circle") { const p = { x: e.cast.at[0], z: e.cast.at[1] }; if (dist(me, p) < a.radius! + 0.8 && noticed(c, s, m, key, 0, true)) { const d = norm(me.x - p.x + 0.01 * (slot + 1), me.z - p.z + 0.01); it.move = d; danger = true; } }
+    // Two that work the other way round: get close to it, or get in with the others.
+    if (a.kind === "ring" && dist(me, e) > a.radius! - 1 && noticed(c, s, m, key, 0, true)) { it.move = go(e.x, e.z, 1); danger = true; }
+    if (a.kind === "share" && noticed(c, s, m, key, 0, true)) { it.move = go(e.cast.at[0], e.cast.at[1], a.radius! - 1.2); danger = true; }
     if (a.kind === "cone" && inCone(e, me, e.cast.dir, a.range + 1) && noticed(c, s, m, key, 0, true)) { const rx = me.x - e.x, rz = me.z - e.z, side = rx * -e.cast.dir[1] + rz * e.cast.dir[0] >= 0 ? 1 : -1; it.move = norm(-e.cast.dir[1] * side - e.cast.dir[0] * 0.7, e.cast.dir[0] * side - e.cast.dir[1] * 0.7); danger = true; } }
 
   const grabs = (e: Ent) => party.some(p => p.held?.by === e.id) ? 0 : 1; // free people first
@@ -51,7 +63,7 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
   it.target = tgt.id; it.attack = role !== "damage" || !tank || me === leader || s.tick - tgt.engaged >= T(1.5);
   const pair = c.classes[me.type].balance, use = (i: number) => { const tilt = i >= 0 ? abil[i].tilt ?? 0 : 0; if (pair && (me.res + tilt >= 97 || me.res + tilt <= 3) && !me.boons.includes("k_filter")) return false; if (i >= 0 && blocked(c, s, { ...me, target: tgt.id, moving: !!it.move, ally: it.ally ?? me.ally }, i) === "") { it.cast = i; return true; } return false; };
 
-  if (wet && !danger) { it.move = norm(high[0] - me.x, high[1] - me.z); danger = true; }
+  if (wet && !danger) { it.move = ashore(c, s, me); danger = true; }
   // The nearest person who isn't tanking picks up the fallen.
   const down = players(s).filter(p => p.dead).sort((a, b) => dist(a, me) - dist(b, me))[0];
   if (down && !danger && me !== tank) { const near = party.filter(p => p !== tank).sort((a, b) => dist(a, down) - dist(b, down))[0]; if (near === me) { it.move = go(down.x, down.z, 1.8); if (!it.move && !me.cast) return { target: tgt.id }; if (it.move) return it; } }
@@ -120,6 +132,7 @@ export function think(c: Content, s: State, me: Ent, m: Mind, leader: Ent, slot:
 
 /** Run one tick: people act through `said`, the computer plays everyone else. Every browser in a match must call this the same way. */
 export function drive(c: Content, s: State, minds: Record<number, Mind>, said: Record<number, Intent>) {
+  c = lay(c, s.land);
   const ps = players(s), people = ps.filter(p => !p.bot), lead = people.find(p => !p.dead) ?? people[0] ?? ps[0], all: Record<number, Intent> = { ...said }; let n = 0;
   for (const p of ps) if (p.bot) { const it = think(c, s, p, minds[p.id] ??= mind(), lead, n++); all[p.id] = said[p.id]?.seat !== undefined ? { ...it, seat: said[p.id].seat } : it; }
   step(c, s, all);

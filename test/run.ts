@@ -3,6 +3,7 @@ import type { Content } from "../packages/content/schema.ts";
 import { type State, create, defaultTune, engaged, players, wake, step, TPS } from "../packages/sim/sim.ts";
 import { dist, norm, takenBy, tideIn } from "../packages/sim/sim.ts";
 import { rollItem, seeded, SLOTS } from "../packages/sim/progress.ts";
+import { lay } from "../packages/sim/layout.ts";
 import { mind, think } from "../packages/bots/brain.ts";
 export function arrange(c: Content, party: string[], enemy: string, n: number, seed: number, react = 1): State {
   const s = create(c, party.map(cls => ({ cls, name: cls, level: 10 })), seed, { tune: { ...defaultTune(), react }, level: 10 });
@@ -32,7 +33,8 @@ export function boss(c: Content, party: string[], seed: number, react = 1) {
 }
 
 /** A run with a bot leader who clears areas from low to high, then goes to the Mint. `bosses` is how many to kill before that. */
-export function match(c: Content, party: string[], seed: number, react = 1, o: { level?: number; stage?: number; gear?: number; friends?: number; bosses?: number; cap?: number } = {}) {
+export function match(c: Content, party: string[], seed: number, react = 1, o: { level?: number; stage?: number; gear?: number; friends?: number; bosses?: number; cap?: number; land?: number } = {}) {
+  c = lay(c, o.land ?? 0);
   const s = create(c, party.map((cls, i) => ({ cls, name: cls, ...(i && o.friends ? { level: o.friends, who: cls } : {}), gear: i && !o.friends ? undefined : SLOTS.slice(0, Math.round((o.gear ?? 0) / 3 * SLOTS.length)).map(x => rollItem(c, cls, x, 1, seeded(seed))) })), seed, { tune: { ...defaultTune(), react }, ...o }), minds = players(s).map(mind), log: string[] = []; players(s)[0].bot = false; let deaths = 0, wipes = 0, items = 0, chase = 0;
   const W = c.world.areas, bosses = o.bosses ?? 5, end = W.findIndex(a => a.needs); let big = 0;
   while (s.phase === "run" && s.tick < (o.cap ?? 75) * 60 * TPS) {

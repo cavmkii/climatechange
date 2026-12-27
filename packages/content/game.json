@@ -1917,6 +1917,39 @@
    "cd": 12,
    "cost": 10,
    "leap": true
+  },
+  {
+   "id": "looseswarm",
+   "cls": "binder",
+   "name": "Loose the Swarm",
+   "text": "Bees settle on a target up to 20m away and sting it for 8 seconds.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "comb",
+   "range": 20,
+   "dmg": 0.6,
+   "dot": {
+    "name": "Stings",
+    "dur": 8,
+    "dps": 0.16
+   },
+   "cd": 11,
+   "cost": 11
+  },
+  {
+   "id": "opengates",
+   "cls": "binder",
+   "name": "Open the Gates",
+   "text": "Drags everything within 8m to the target. Bosses stay where they are.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "lockkeeper",
+   "range": 12,
+   "dmg": 1.4,
+   "radius": 8,
+   "pull": "target",
+   "cd": 14,
+   "cost": 13
   }
  ],
  "enemies": {
@@ -2300,7 +2333,7 @@
   "reedmother": {
    "name": "The Reedmother",
    "hp": 12.5,
-   "dps": 4.41,
+   "dps": 4.1,
    "size": 1.7,
    "rank": "boss",
    "loot": [
@@ -2315,7 +2348,7 @@
      "cast": 2,
      "cd": 20,
      "first": 8,
-     "dmg": 0.05,
+     "dmg": 0.048,
      "range": 26,
      "interruptible": true
     },
@@ -2325,7 +2358,7 @@
      "cast": 3,
      "cd": 17,
      "first": 13,
-     "dmg": 0.477,
+     "dmg": 0.453,
      "range": 60,
      "interruptible": true
     },
@@ -2335,7 +2368,7 @@
      "cast": 2.4,
      "cd": 10,
      "first": 5,
-     "dmg": 0.505,
+     "dmg": 0.48,
      "range": 60,
      "interruptible": false,
      "radius": 4
@@ -2389,7 +2422,7 @@
   "bellringer": {
    "name": "The Bellringer",
    "hp": 16.2,
-   "dps": 4.14,
+   "dps": 3.81,
    "size": 1.8,
    "rank": "boss",
    "loot": [
@@ -2405,7 +2438,7 @@
      "cast": 3,
      "cd": 15,
      "first": 6,
-     "dmg": 0.456,
+     "dmg": 0.429,
      "range": 60,
      "interruptible": true
     },
@@ -2415,7 +2448,7 @@
      "cast": 2.4,
      "cd": 11,
      "first": 10,
-     "dmg": 0.588,
+     "dmg": 0.553,
      "range": 11,
      "interruptible": false
     }
@@ -2464,6 +2497,148 @@
     0.5
    ],
    "adds": "bramble"
+  },
+  "comb": {
+   "name": "Mother Comb",
+   "hp": 16.5,
+   "dps": 3.8,
+   "size": 1.8,
+   "rank": "boss",
+   "addsAt": [
+    0.5
+   ],
+   "adds": "bramble",
+   "abilities": [
+    {
+     "name": "Smoke the Field",
+     "kind": "ring",
+     "cast": 3.2,
+     "cd": 14,
+     "first": 5,
+     "dmg": 0.54,
+     "range": 60,
+     "radius": 6,
+     "interruptible": false
+    },
+    {
+     "name": "Spilled Hive",
+     "kind": "circle",
+     "cast": 2.4,
+     "cd": 10,
+     "first": 11,
+     "dmg": 0.4,
+     "range": 60,
+     "radius": 4,
+     "interruptible": false
+    }
+   ],
+   "loot": [
+    "trinket",
+    "hands",
+    "head"
+   ]
+  },
+  "lockkeeper": {
+   "name": "The Lockkeeper",
+   "hp": 15.5,
+   "dps": 3.1,
+   "size": 1.8,
+   "rank": "boss",
+   "addsAt": [
+    0.5
+   ],
+   "adds": "siltling",
+   "abilities": [
+    {
+     "name": "High Water",
+     "kind": "share",
+     "cast": 3.2,
+     "cd": 15,
+     "first": 6,
+     "dmg": 0.86,
+     "range": 60,
+     "radius": 4,
+     "interruptible": false
+    },
+    {
+     "name": "Undertow",
+     "kind": "cone",
+     "cast": 2.4,
+     "cd": 11,
+     "first": 11,
+     "dmg": 0.31,
+     "range": 12,
+     "interruptible": false
+    },
+    {
+     "name": "Last Boat",
+     "kind": "party",
+     "cast": 3,
+     "cd": 20,
+     "first": 15,
+     "dmg": 0.33,
+     "range": 60,
+     "interruptible": true
+    }
+   ],
+   "loot": [
+    "legs",
+    "shoulders",
+    "cloak"
+   ]
+  },
+  "almanac": {
+   "name": "The Almanac",
+   "hp": 22,
+   "dps": 3.35,
+   "size": 2.3,
+   "rank": "boss",
+   "addsAt": [
+    0.66,
+    0.33
+   ],
+   "adds": "clerk",
+   "abilities": [
+    {
+     "name": "Eye of the Storm",
+     "kind": "ring",
+     "cast": 3.2,
+     "cd": 17,
+     "first": 6,
+     "dmg": 0.35,
+     "range": 60,
+     "radius": 6.5,
+     "interruptible": false
+    },
+    {
+     "name": "Shared Forecast",
+     "kind": "share",
+     "cast": 3.2,
+     "cd": 18,
+     "first": 13,
+     "dmg": 0.84,
+     "range": 60,
+     "radius": 4,
+     "interruptible": false
+    },
+    {
+     "name": "Foregone Conclusion",
+     "kind": "party",
+     "cast": 3,
+     "cd": 26,
+     "first": 20,
+     "dmg": 0.3,
+     "range": 60,
+     "interruptible": true
+    }
+   ],
+   "loot": [
+    "head",
+    "ring",
+    "feet",
+    "chest",
+    "offhand"
+   ]
   }
  },
  "world": {
@@ -8365,6 +8540,172 @@
      "cost": 20
     },
     "from": "sexton"
+   },
+   {
+    "id": "n_trinket",
+    "name": "Jar of Something Dark",
+    "text": "Healing on you is 20% stronger. Move 4% slower.",
+    "slot": "trinket",
+    "any": true,
+    "mods": {
+     "healed": 0.2,
+     "speed": -0.04
+    },
+    "from": "comb"
+   },
+   {
+    "id": "n_legs2",
+    "name": "Waders of the Long Shift",
+    "text": "Water doesn't slow you, and you take 5% less damage. Abilities do 4% less.",
+    "slot": "legs",
+    "any": true,
+    "mods": {
+     "dry": 1,
+     "taken": -0.05,
+     "abil": -0.04
+    },
+    "from": "lockkeeper"
+   },
+   {
+    "id": "n_ring2",
+    "name": "Tomorrow's Ring",
+    "text": "Act 8% faster. Have 5% less health.",
+    "slot": "ring",
+    "any": true,
+    "mods": {
+     "haste": 0.08,
+     "hp": -0.05
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_ranger_h",
+    "name": "The Weather Eye",
+    "text": "Tumble lasts 4 seconds and makes you 40% faster. It takes 16 seconds to be ready.",
+    "slot": "head",
+    "cls": "ranger",
+    "ability": "tumble",
+    "set": {
+     "cd": 16,
+     "buff": {
+      "name": "Tumble",
+      "dur": 4,
+      "taken": 0.5,
+      "speed": 1.4
+     }
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_druid_h",
+    "name": "Crown of Second Thoughts",
+    "text": "Sap casts in 1.2 seconds. It heals 30% less.",
+    "slot": "head",
+    "cls": "druid",
+    "ability": "sap",
+    "set": {
+     "cast": 1.2,
+     "heal": 0.12
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_barbarian_h",
+    "name": "Someone Else's Horns",
+    "text": "Pounce is ready every 7 seconds. It costs 15 Rage.",
+    "slot": "head",
+    "cls": "barbarian",
+    "ability": "pounce",
+    "set": {
+     "cd": 7,
+     "cost": 15
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_paladin_h",
+    "name": "The Quiet Halo",
+    "text": "Hold Your Tongue reaches 20m. It takes 16 seconds to be ready.",
+    "slot": "head",
+    "cls": "paladin",
+    "ability": "tongue",
+    "set": {
+     "range": 20,
+     "cd": 16
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_warrior_h",
+    "name": "The Dented Forecast",
+    "text": "Sunder Cracks everything within 5m, and hits 20% softer.",
+    "slot": "head",
+    "cls": "warrior",
+    "ability": "sunder",
+    "set": {
+     "radius": 5,
+     "spread": true,
+     "dmg": 0.8
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_rogue_h",
+    "name": "The Same Face Twice",
+    "text": "Slip is ready every 14 seconds. It lasts 2 seconds.",
+    "slot": "head",
+    "cls": "rogue",
+    "ability": "slip",
+    "set": {
+     "cd": 14,
+     "buff": {
+      "name": "Slip",
+      "dur": 2,
+      "taken": 0.3,
+      "speed": 1.6
+     }
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_weathermage_h",
+    "name": "A Hat With Its Own Weather",
+    "text": "Downpour Soaks everything within 5m. It costs 12 Mana.",
+    "slot": "head",
+    "cls": "weathermage",
+    "ability": "downpour",
+    "set": {
+     "radius": 5,
+     "spread": true,
+     "cost": 12
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_duo_h",
+    "name": "Paper Crowns",
+    "text": "Breathe heals half again as much, and calms them half again as much.",
+    "slot": "head",
+    "cls": "duo",
+    "ability": "breathe",
+    "set": {
+     "heal": 0.195,
+     "tilt": -30
+    },
+    "from": "almanac"
+   },
+   {
+    "id": "u_binder_h",
+    "name": "Nobody's Halo",
+    "text": "Chalk Seal reaches 20m. It costs 14 Will.",
+    "slot": "head",
+    "cls": "binder",
+    "ability": "chalk",
+    "set": {
+     "range": 20,
+     "cost": 14
+    },
+    "from": "almanac"
    }
   ],
   "kinds": [
@@ -8513,6 +8854,34 @@
     "text": "It was never once caught. Don't get hit by anything marked on the ground.",
     "short": "Don't get caught"
    }
+  },
+  "comb": {
+   "name": "The Queen's Share",
+   "sign": "Dark honeycomb grows over your shoulder",
+   "gift": "Healing on you is 8% stronger",
+   "mods": {
+    "healed": 0.08
+   },
+   "rule": {
+    "kind": "far",
+    "text": "Nothing leaves the hive. In a fight, don't be more than 12m from every enemy for 4 seconds.",
+    "short": "Stay close",
+    "secs": 4
+   }
+  },
+  "lockkeeper": {
+   "name": "The Lockkeeper's Key",
+   "sign": "A wet iron key hangs at your back",
+   "gift": "Regain Will 10% faster",
+   "mods": {
+    "regen": 0.1
+   },
+   "rule": {
+    "kind": "full",
+    "text": "The water has to go somewhere. In a fight, don't sit at full Will for 4 seconds.",
+    "short": "Spend your Will",
+    "secs": 4
+   }
   }
  },
  "tricks": [
@@ -8545,7 +8914,8 @@
    "cls": "barbarian",
    "from": [
     "reedmother",
-    "gantry"
+    "gantry",
+    "lockkeeper"
    ]
   },
   {
@@ -8576,7 +8946,8 @@
    },
    "cls": "barbarian",
    "from": [
-    "bellringer"
+    "bellringer",
+    "lockkeeper"
    ]
   },
   {
@@ -8590,7 +8961,8 @@
    "cls": "barbarian",
    "from": [
     "reedmother",
-    "sexton"
+    "sexton",
+    "lockkeeper"
    ]
   },
   {
@@ -8603,7 +8975,8 @@
    },
    "cls": "barbarian",
    "from": [
-    "gantry"
+    "gantry",
+    "comb"
    ]
   },
   {
@@ -8668,7 +9041,8 @@
    },
    "cls": "barbarian",
    "from": [
-    "stag"
+    "stag",
+    "comb"
    ]
   },
   {
@@ -8696,7 +9070,8 @@
    },
    "cls": "barbarian",
    "from": [
-    "bellringer"
+    "bellringer",
+    "comb"
    ]
   },
   {
@@ -8714,7 +9089,8 @@
    },
    "cls": "weathermage",
    "from": [
-    "reedmother"
+    "reedmother",
+    "lockkeeper"
    ]
   },
   {
@@ -8727,7 +9103,8 @@
    },
    "cls": "weathermage",
    "from": [
-    "reedmother"
+    "reedmother",
+    "comb"
    ]
   },
   {
@@ -8756,7 +9133,8 @@
    },
    "cls": "weathermage",
    "from": [
-    "bellringer"
+    "bellringer",
+    "lockkeeper"
    ]
   },
   {
@@ -8824,7 +9202,8 @@
    "cls": "weathermage",
    "from": [
     "sexton",
-    "stag"
+    "stag",
+    "comb"
    ]
   },
   {
@@ -8874,7 +9253,8 @@
    },
    "cls": "weathermage",
    "from": [
-    "stag"
+    "stag",
+    "lockkeeper"
    ]
   },
   {
@@ -8890,8 +9270,470 @@
    },
    "cls": "weathermage",
    "from": [
-    "gantry"
+    "gantry",
+    "comb"
    ]
   }
- ]
+ ],
+ "region": {
+  "lands": 99999,
+  "bosses": 6,
+  "arenas": [
+   {
+    "id": "hives",
+    "name": "the Hives",
+    "text": "Smoke drifts over a field of old straw hives. She is safest to stand beside, and nowhere else is.",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 33,
+    "camps": [
+     {
+      "mobs": [
+       "bramble",
+       "bramble"
+      ],
+      "at": [
+       24,
+       14
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "caller"
+      ],
+      "at": [
+       -22,
+       12
+      ]
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       10,
+       20
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "bramble"
+      ],
+      "at": [
+       -6,
+       10
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       -24,
+       -10
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller"
+      ],
+      "at": [
+       22,
+       -4
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "bramble",
+       "bramble"
+      ],
+      "at": [
+       6,
+       38
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "hound"
+      ],
+      "at": [
+       -37,
+       20
+      ]
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "caller"
+      ],
+      "at": [
+       38,
+       -18
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "bramble",
+       "bramble"
+      ],
+      "at": [
+       -14,
+       -37
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       -10,
+       37
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "caller"
+      ],
+      "at": [
+       40,
+       16
+      ]
+     }
+    ],
+    "boss": "comb",
+    "bossAt": [
+     10,
+     -16
+    ]
+   },
+   {
+    "id": "lock",
+    "name": "the Drowned Lock",
+    "text": "The gates still open for one boat at a time. Stand together when the water comes down.",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 33,
+    "camps": [
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       -22,
+       16
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "siltling"
+      ],
+      "at": [
+       22,
+       14
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "caller"
+      ],
+      "at": [
+       2,
+       18
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "riverhand"
+      ],
+      "at": [
+       -24,
+       -6
+      ]
+     },
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "caller"
+      ],
+      "at": [
+       24,
+       -8
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "siltling"
+      ],
+      "at": [
+       -8,
+       6
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "riverhand"
+      ],
+      "at": [
+       -38,
+       12
+      ]
+     },
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       14,
+       37
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller",
+       "siltling"
+      ],
+      "at": [
+       38,
+       8
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "clerk"
+      ],
+      "at": [
+       -16,
+       36
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "caller"
+      ],
+      "at": [
+       24,
+       -34
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "wick"
+      ],
+      "at": [
+       -34,
+       -22
+      ]
+     }
+    ],
+    "boss": "lockkeeper",
+    "bossAt": [
+     -8,
+     -15
+    ]
+   },
+   {
+    "id": "dome",
+    "name": "the Observatory",
+    "text": "It has already written down what happens to you. Learn when to stand close and when to stand together.",
+    "at": [
+     0,
+     0
+    ],
+    "radius": 26,
+    "camps": [],
+    "boss": "almanac",
+    "bossAt": [
+     0,
+     -4
+    ],
+    "needs": 3
+   }
+  ],
+  "marks": {
+   "mill": [
+    -22,
+    -8,
+    4
+   ],
+   "tower": [
+    24,
+    -22,
+    4
+   ],
+   "oak": [
+    -21,
+    -22,
+    1.4
+   ],
+   "hives": [
+    -20,
+    -20,
+    2.4
+   ],
+   "lock": [
+    22,
+    -21,
+    3
+   ]
+  },
+  "wilds": [
+   "the Sheepwash",
+   "Nobody's Acre",
+   "the Burnt Orchard",
+   "the Ropewalk",
+   "the Old Fairground",
+   "the Tithe Field"
+  ],
+  "fires": [
+   "the plateau fire",
+   "the upper fire"
+  ],
+  "packs": [
+   [
+    "drudge",
+    "drudge"
+   ],
+   [
+    "drudge",
+    "caller"
+   ],
+   [
+    "drudge"
+   ],
+   [
+    "drudge",
+    "drudge"
+   ],
+   [
+    "drudge",
+    "caller",
+    "drudge"
+   ],
+   [
+    "clerk",
+    "clerk",
+    "caller"
+   ],
+   [
+    "foreman",
+    "drudge"
+   ],
+   [
+    "drudge",
+    "clerk",
+    "clerk"
+   ],
+   [
+    "caller",
+    "drudge",
+    "drudge"
+   ],
+   [
+    "hound",
+    "hound",
+    "caller"
+   ],
+   [
+    "caller",
+    "caller",
+    "warden"
+   ],
+   [
+    "bramble",
+    "bramble",
+    "hound"
+   ],
+   [
+    "matriarch",
+    "bramble"
+   ],
+   [
+    "hound",
+    "hound"
+   ],
+   [
+    "caller",
+    "bramble"
+   ],
+   [
+    "drudge",
+    "drudge",
+    "warden"
+   ],
+   [
+    "clerk",
+    "wick"
+   ],
+   [
+    "siltling",
+    "siltling",
+    "siltling"
+   ],
+   [
+    "riverhand",
+    "siltling"
+   ],
+   [
+    "bramble",
+    "hound"
+   ],
+   [
+    "foreman",
+    "caller"
+   ],
+   [
+    "clerk",
+    "clerk"
+   ]
+  ],
+  "rares": [
+   [
+    "nan",
+    "siltling",
+    "siltling"
+   ],
+   [
+    "tollman"
+   ],
+   [
+    "buck",
+    "hound",
+    "hound"
+   ]
+  ]
+ }
 }

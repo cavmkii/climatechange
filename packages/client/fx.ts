@@ -97,7 +97,7 @@ const LOOK: Record<string, [string, Hue]> = {
   spark: ["orb", 0x9fd8ff], downpour: ["rain", 0x5fb9ee], fork: ["bolt", 0xcfeaff], hail: ["hail", 0xd8f0ff], balllight: ["bigorb", 0xbfe4ff], skyhammer: ["bolts", 0xe6f6ff], supercell: ["storm", 0xcfeaff], coldsnap: ["ice", 0xa8e4ff], whiteout: ["blizzard", 0xe8f8ff], calm: ["shout", 0xcfeaff], tailwind: ["shoutall", 0xcfeaff], frontride: ["rush", 0x9fd8ff],
   breathe: ["heal", 0xa6e3dc], makeup: ["healall", 0xa6e3dc], picnic: ["healall", 0xffd0e0], holdhands: ["bigheal", 0xc79af0], notnow: ["orb", 0xa6e3dc], seered: ["heavy", 0xff5a4a], letrip: ["flurry", 0xff7a55], tantrum: ["spin", 0xff5a4a], tagteam: ["flurry", 0xc79af0], offleash: ["rush", 0xff5a4a], timing: ["shoutall", 0xc79af0],
   chalk: ["seal", 0xf4f0e0], debt: ["cross", 0x5fd6b0], ward: ["guard", 0x5fd6b0], circle: ["hands", 0x5fd6b0], truename: ["shout", 0xf4f0e0], renew: ["rush", 0xf4e8b0], letter: ["heavy", 0xf4f0e0], provoke: ["heavy", 0xff5a6a], letspeak: ["judgement", 0xc04a6a], chorus: ["hands", 0xb0a0ff], allatonce: ["shout", 0xb0a0ff],
-  girder: ["quake", 0xd8714a], loosewheel: ["wheel", 0xc9a26a], dragunder: ["roots", 0x8ac0a0], shallowgrave: ["pit", 0x9fe8ff], tollout: ["shout", 0xffd070], antlerrush: ["slam", 0xe4d9bb],
+  girder: ["quake", 0xd8714a], loosewheel: ["wheel", 0xc9a26a], dragunder: ["roots", 0x8ac0a0], shallowgrave: ["pit", 0x9fe8ff], tollout: ["shout", 0xffd070], antlerrush: ["slam", 0xe4d9bb], looseswarm: ["thorns", 0xffc040], opengates: ["pit", 0x7fd0e8],
 };
 /** Draw an ability being used by `a` on `b`. `all` is everyone it helps, `r` how far it reaches around the target. */
 export function show(v: Effects, H: (x: number, z: number) => number, name: string, a: Ent, b: Ent, all: Ent[], r: number, own: Hue) {

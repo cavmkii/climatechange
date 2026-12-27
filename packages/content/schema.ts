@@ -48,17 +48,18 @@ export const Boon = z.strictObject({ id: z.string(), name: z.string(), text: z.s
  * hush: stopping a cast heals the party by n and adds n2 damage for a while. thorns: hitting a tank costs n seconds of the tank's damage to everything within n2 metres. spill: a healer's wasted healing hurts, n seconds of damage per full bar. leech: n of all damage heals, healing abilities lose n2.
  * dice: chance that a ranged basic attack lands twice. slow: abilities with a cast time gain n. stride: n faster outside fights. later: n seconds more warning. magpie: n more chance for pinned pieces. */
 export const Rule = z.strictObject({ kind: z.enum(["spread", "twice", "burst", "refund", "hush", "thorns", "spill", "leech", "slow", "dice", "stride", "later", "magpie"]), setup: z.string().optional(), n: z.number(), n2: z.number().optional() });
-export const RULES = ["dive", "drink", "quiet", "caught", "still", "switch"] as const;
+export const RULES = ["dive", "drink", "quiet", "caught", "still", "switch", "far", "full"] as const;
 /** What a dead boss offers: an ability (which names it), a small bonus, a sign on the body, and one rule. */
 export const Pact = z.strictObject({ name: z.string(), sign: z.string(), gift: z.string(), mods: Mods, rule: z.strictObject({ kind: z.enum(RULES), text: z.string(), /** Shown beside the action while it matters. */ short: z.string(), /** For rules about time. */ secs: pos.optional() }) });
 export const EnemyAbility = z.strictObject({
-  name: z.string(), kind: z.enum(["bolt", "party", "circle", "cone", "grab", "heal"]), cast: pos, cd: pos, first: pos, dmg: pos,
+  name: z.string(), /** ring: hits everyone further than `radius` from it, so the safe place is close. share: one blow, split between everyone inside the circle. If nobody is, everyone takes half of it. */ kind: z.enum(["bolt", "party", "circle", "cone", "grab", "heal", "ring", "share"]), cast: pos, cd: pos, first: pos, dmg: pos,
   range: pos, radius: pos.optional(), interruptible: z.boolean(),
 });
 export const Enemy = z.strictObject({
   name: z.string(), hp: pos, dps: pos, size: pos, rank: z.enum(["elite", "rare", "boss"]).optional(), /** Which slots a boss drops ordinary items for. */ loot: z.array(z.enum(ITEM_SLOTS)).min(2).optional(),
   abilities: z.array(EnemyAbility), addsAt: z.array(z.number()).optional(), adds: z.string().optional(),
 });
+export const Area = z.strictObject({ id: z.string(), name: z.string(), text: z.string(), at: pair, radius: pos, boss: z.string().optional(), bossAt: pair.optional(), /** Bosses that must be dead before this area opens. */ needs: z.number().int().optional(), camps: z.array(z.strictObject({ mobs: z.array(z.string()), at: pair, rare: z.literal(true).optional() })).max(19) });
 export const Content = z.strictObject({
   level: z.number().int().min(1).max(10),
   curves: z.strictObject({ playerHp: pair, playerDps: pair, enemyHp: pair, enemyDps: pair }),
@@ -92,8 +93,10 @@ export const Content = z.strictObject({
     solids: z.array(z.tuple([z.number(), z.number(), pos])),
     arena: z.strictObject({ at: pair, radius: pos, pillars: z.number().int() }),
     fires: z.array(z.strictObject({ name: z.string(), at: pair })).min(1),
-    areas: z.array(z.strictObject({ id: z.string(), name: z.string(), text: z.string(), at: pair, radius: pos, boss: z.string().optional(), bossAt: pair.optional(), /** Bosses that must be dead before this area opens. */ needs: z.number().int().optional(), camps: z.array(z.strictObject({ mobs: z.array(z.string()), at: pair, rare: z.literal(true).optional() })).max(19) })),
+    areas: z.array(Area), /** Lines between places, for the ground and the map. */ roads: z.array(z.array(pair)).optional(), /** Which numbered valley this is. */ land: z.number().int().optional(),
   }),
+  /** What each run's valley is made from. `world` is the original one: its arenas are used too, moved to wherever they land. */
+  region: z.strictObject({ /** How many numbered valleys there are. Every one is checked. */ lands: z.number().int(), /** How many of the regular bosses are there at once. */ bosses: z.number().int(), /** The arenas that aren't in `world`, placed around 0, 0. */ arenas: z.array(Area), /** Solid scenery that belongs to an arena, from its middle. */ marks: z.record(z.string(), z.tuple([z.number(), z.number(), pos])), /** Names for ground no boss holds, and for the two fires. */ wilds: z.array(z.string()).min(2), fires: z.tuple([z.string(), z.string()]), /** Who camps between the arenas. */ packs: z.array(z.array(z.string())).min(8), rares: z.array(z.array(z.string())) }),
   bots: z.strictObject({ react: pos, miss: z.number().min(0).max(1), /** For tests that stand in for people: how often a reaction comes late, and by about how much. */ late: z.strictObject({ odds: z.number(), secs: pos }).optional() }),
 }).superRefine((c, ctx) => {
   const bad = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -102,22 +105,24 @@ export const Content = z.strictObject({
   for (const k of Object.keys(c.classes)) { const [first, ...rest] = c.abilities.filter(a => a.cls === k); if (!first.swing || first.level !== 1 || rest.some(a => a.swing || a.level < 2)) bad(`class ${k}: the first ability is the basic attack, and only that is known at level 1`); }
   for (const k in c.pacts) if (c.enemies[k]?.rank !== "boss" || c.abilities.filter(a => a.pact === k).length !== 1) bad(`pact ${k} needs a boss and one ability`);
   for (const a of c.abilities) if (a.pact && (!c.pacts[a.pact] || !c.classes[a.cls]?.pacts || a.sub || a.cast || a.level < 2)) bad(`ability ${a.id}: not a valid pact ability`);
-  for (const r of ["still", "quiet"]) for (const p of Object.values(c.pacts)) if (p.rule.kind === r && !p.rule.secs) bad(`${p.name}: how long?`);
+  for (const r of ["still", "quiet", "far", "full"]) for (const p of Object.values(c.pacts)) if (p.rule.kind === r && !p.rule.secs) bad(`${p.name}: how long?`);
   if (c.progress.xp.length !== c.progress.maxLevel - 1 || c.progress.ease.length !== c.progress.maxLevel) bad("progress: xp and ease need one number per level");
   const sets = new Set(c.abilities.map(a => a.sets));
   for (const a of c.abilities) for (const n of a.consumes ?? []) if (!sets.has(n)) bad(`ability ${a.id}: nothing sets ${n}`);
+  const every = [...c.world.areas, ...c.region.arenas], regular = every.filter(a => a.boss && !a.needs); if (regular.length < c.region.bosses) bad("too few bosses for a valley"); for (const l of [...c.region.packs, ...c.region.rares]) for (const m of l) if (!c.enemies[m]) bad(`unknown enemy ${m}`);
+  for (const a of regular) if (!c.pacts[a.boss!]) bad(`no pact for ${a.boss}`); for (const e of Object.values(c.enemies)) for (const a of e.abilities) if (/circle|ring|share/.test(a.kind) && !a.radius) bad(`${a.name}: how wide?`);
   const ground = (p: number[]) => Math.max(0, ...c.world.hills.map(([x, z, top, foot, up]) => { const d = Math.hypot(p[0] - x, p[1] - z), k = Math.min(1, Math.max(0, (foot - d) / (foot - top))); return up * k * k * (3 - 2 * k); }));
-  for (const a of c.world.areas) { for (const m of a.camps.flatMap(k => k.mobs)) if (!c.enemies[m]) bad(`${a.id}: unknown enemy ${m}`); if (!a.boss !== !a.bossAt) bad(`${a.id}: a boss needs a place to stand`); for (const [x, z, r] of c.world.solids) if ([...a.camps.map(k => k.at), ...(a.bossAt ? [a.bossAt] : [])].some(p => Math.hypot(p[0] - x, p[1] - z) < r + 2)) bad(`${a.id}: something stands inside scenery at ${x}, ${z}`); if (a.boss && (c.enemies[a.boss]?.rank !== "boss" || !c.enemies[a.boss].loot)) bad(`${a.id}: ${a.boss} is not a boss with loot`); }
+  for (const a of every) { for (const m of a.camps.flatMap(k => k.mobs)) if (!c.enemies[m]) bad(`${a.id}: unknown enemy ${m}`); if (!a.boss !== !a.bossAt) bad(`${a.id}: a boss needs a place to stand`); for (const [x, z, r] of c.world.solids) if ([...a.camps.map(k => k.at), ...(a.bossAt ? [a.bossAt] : [])].some(p => Math.hypot(p[0] - x, p[1] - z) < r + 2)) bad(`${a.id}: something stands inside scenery at ${x}, ${z}`); if (a.boss && (c.enemies[a.boss]?.rank !== "boss" || !c.enemies[a.boss].loot)) bad(`${a.id}: ${a.boss} is not a boss with loot`); }
   const last = c.world.areas.filter(a => a.needs); if (last.length !== 1 || !last[0].boss) bad("exactly one area should be the last one"); else { if (ground(last[0].bossAt!) <= c.match.tides.at(-1)!.water + 1) bad("the last boss's plateau would be under water"); const dry = c.world.areas.filter(a => a.boss && !a.needs && ground(a.bossAt!) > c.match.tides[0].water); if (dry.length < last[0].needs!) bad("the first tide could leave too few bosses to open the last area"); }
   const six = c.world.areas.filter(a => a.boss && !a.needs).length; for (const f of c.match.forecasts) if (f.kind !== "water" && (f.takes.length !== c.match.tides.length || six - f.takes[0] < (last[0]?.needs ?? 0) || f.takes.reduce((a, b) => a + b, 0) > six)) bad(`${f.id}: takes too many areas, or the wrong number of waves`);
   for (const f of c.world.fires) if (c.world.areas.some(a => a.boss && Math.hypot(a.at[0] - f.at[0], a.at[1] - f.at[1]) < a.radius + 2)) bad(`${f.name} could be shut in by rock or fire`);
   for (const r of c.relics) { if (r.rule?.setup && !sets.has(r.rule.setup)) bad(`${r.id}: nothing sets ${r.rule.setup}`); if (!r.rule && !r.mods) bad(`${r.id} does nothing`); }
   if (ground(c.world.fires.at(-1)!.at) <= c.match.tides.at(-1)!.water) bad("the last fire needs to stay dry"); if (c.relics.length < c.world.areas.filter(a => a.boss).length) bad("each boss needs a relic");
-  for (const e of c.gear.storied) if (!c.world.areas.some(a => a.boss === e.from)) bad(`${e.id}: no boss drops it`);
+  for (const e of c.gear.storied) if (!every.some(a => a.boss === e.from)) bad(`${e.id}: no boss drops it`);
   const fits = (cls: string, n: z.infer<typeof Node>) => { if (!n.ability) return; const a = c.abilities.find(x => x.id === n.ability && x.cls === cls); if (!a) return bad(`${n.id} changes an ability ${cls} doesn't have`);
     const m: any = { ...a, ...n.set }; for (const k in m) if (m[k] === null) delete m[k]; const r = Ability.safeParse(m); if (!r.success) bad(`${n.id}: ${r.error.message}`); };
   for (const t of c.tricks) { fits(t.cls, t); if (!t.ability && !t.mods) bad(`${t.id} does nothing`); const st: any = t.set ?? {}, names = [st.onKick?.ready, st.onKick?.use, ...(st.readies ?? [])].filter(Boolean); for (const n of names) if (!c.abilities.some(a => a.id === n && a.cls === t.cls && !a.sub)) bad(`${t.id}: no ability ${n}`); if (st.leaves && !sets.has(st.leaves)) bad(`${t.id}: nothing sets ${st.leaves}`); }
-  for (const cls of new Set(c.tricks.map(t => t.cls))) for (const a of c.world.areas) if (a.boss && !a.needs && c.tricks.filter(t => t.cls === cls && t.from.includes(a.boss!)).length !== 3) bad(`${a.boss} needs three tricks for ${cls}`);
+  for (const cls of new Set(c.tricks.map(t => t.cls))) for (const a of every) if (a.boss && !a.needs && c.tricks.filter(t => t.cls === cls && t.from.includes(a.boss!)).length !== 3) bad(`${a.boss} needs three tricks for ${cls}`);
   for (const cls of Object.keys(c.classes)) { const tr = c.trees[cls], early = (ids: string[], L: number) => { for (const id of ids) { const n = c.nodes.find(x => x.id === id), a = c.abilities.find(x => x.id === n?.ability); if (a && a.level > L + 1) bad(`${id} changes ${a.id} before it unlocks`); } }; if (!tr) { bad(`no tree for ${cls}`); continue; } if (!c.lines[cls]) bad(`no lines for ${cls}`); if (!c.gear.names.weapon[cls]) bad(`no weapons for ${cls}`);
     const F = c.progress.forks; early(tr.branches.map(b => b.root), F[0]); early(tr.branches.flatMap(b => b.mid), F[1]); early(tr.six, F[2]); early(tr.eight, F[3]); early(tr.branches.flatMap(b => b.keystones), F[4]);
     for (const id of [...tr.branches.flatMap(b => [b.root, ...b.mid, ...b.keystones]), ...tr.six, ...tr.eight]) { const n = c.nodes.find(x => x.id === id); n ? fits(cls, n) : bad(`${cls}: unknown node ${id}`); } }

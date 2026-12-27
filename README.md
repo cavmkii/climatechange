@@ -1,6 +1,6 @@
 # Climate Change
 
-A co-op fantasy RPG for Windows. Six bosses share a valley, each guarding a different relic every run. The river rises after the first and third kills, so you can't have them all.
+A co-op fantasy RPG for Windows. Every run draws a new valley: six of eight bosses, one of two last bosses, and different ground. Floods, rockslides or wildfire take part of it after the first and third kills, so you can't have them all.
 
 ## Install
 

@@ -12,7 +12,7 @@ How things work today is in the game doc; why, in [DECISIONS.md](DECISIONS.md).
 | | Step | Status |
 |---|---|---|
 | 1 | Tricks for the Barbarian and the Weather mage | ✅ |
-| 2 | Shuffled Valley, two more regular bosses, a second final boss | 🟨 |
+| 2 | Shuffled Valley, two more regular bosses, a second final boss | ✅ |
 | 3 | Level-by-level table to 60 for all nine classes, agreed before any of it is built | ⬜ |
 | 4 | Levels 1–20 and their camp unlocks. Cap at 20 | ⬜ |
 | 5 | The next two regions, cap 40, then reactions | ⬜ |
@@ -116,7 +116,7 @@ Bosses and arenas are made by hand and shuffled each run: which six of about eig
 
 | Region | Levels | How it loses ground | Status |
 |---|---|---|---|
-| The Valley | 1–20 | Flood, rockslide, wildfire | 🟨 |
+| The Valley | 1–20 | Flood, rockslide, wildfire | ✅ |
 | Highland moors | 15–30 | Peat fire travels underground and surfaces somewhere else. Smoke shows where it may come up next. Mist cuts how far you can see | ⬜ |
 | Drowned town | 25–40 | A reservoir in drought. Each kill lowers the water and uncovers streets and bosses, but healing springs dry up | ⬜ |
 | The cave | 35–50 | Each wave puts out the lights in some areas. You can still go in, but enemies are stronger and one person has to carry the lamp. One large cavern, because the ground can only have one height at each spot | ⬜ |
@@ -127,9 +127,9 @@ The Valley in detail:
 |---|---|
 | Flood, rockslide, wildfire | ✅ |
 | Six regular bosses and the Assayer | ✅ |
-| Shuffled layouts, each checked as playable | 🟨 |
-| Two more regular bosses: Mother Comb, the Lockkeeper | 🟨 |
-| Second final boss: the Almanac | 🟨 |
+| Shuffled layouts, each checked as playable | ✅ |
+| Two more regular bosses: Mother Comb, the Lockkeeper | ✅ |
+| Second final boss: the Almanac | ✅ |
 
 ---
 
