@@ -51,7 +51,7 @@ const sums = new Map<string, Partial<Record<keyof Mods, number>>>();
 export const mod = (c: Content, s: State, p: Ent, k: keyof Mods) => {
   const key = p.boons.join() + "|" + p.pacts.join() + "|" + p.tricks.join() + "|" + p.gear.map(g => g.id + (g.effect ?? "") + JSON.stringify(g.stats)).join() + "|" + s.relics.join(); let m = sums.get(key);
   if (!m) { m = {}; if (sums.size > 400) sums.clear(); const put = (o?: Mods) => { for (const x in o) { const y = x as keyof Mods; m![y] = (m![y] ?? 0) + (o[y] ?? 0); } };
-    for (const b of sources(c, p)) put(b.mods); for (const id of s.relics) put(c.relics.find(r => r.id === id)?.mods); for (const g of p.gear) for (const n in g.stats) { const st = c.gear.stats[n]; put({ [st.mod]: g.stats[n] * st.per } as Mods); } for (const g of p.gear) put(c.gear.kinds.find(k => k.id === g.kind)?.mods); sums.set(key, m); }
+    for (const b of sources(c, p)) put(b.mods); for (const id of s.relics) put(c.relics.find(r => r.id === id)?.mods); for (const g of p.gear) for (const n in g.stats) { const st = c.gear.stats[n]; for (const e of [st, ...(st.also ?? [])]) put({ [e.mod]: g.stats[n] * e.per } as Mods); } for (const g of p.gear) put(c.gear.kinds.find(k => k.id === g.kind)?.mods); sums.set(key, m); }
   return m[k] ?? 0; };
 /** The rule of a relic the party holds, if its kind is this one and it is about this setup. */
 export function relic(c: Content, s: State, kind: string, setup?: string) { for (const id of s.relics) { const r = c.relics.find(x => x.id === id)?.rule; if (r && r.kind === kind && (!r.setup || r.setup === setup)) return r; } }
@@ -345,7 +345,7 @@ export function blocked(c: Content, s: State, p: Ent, i: number, targetId = p.ta
 function resolve(c: Content, s: State, p: Ent, i: number, targetId: number, as?: Ability) {
   const a = as ?? kit(c, p)[i];
   if (a.cost) { if (mod(c, s, p, "blood")) p.hp -= bloodCost(p, a.cost); else p.res -= a.cost; } if (a.gain) p.res = Math.min(100, p.res + a.gain * (a.swing ? 1 + mod(c, s, p, "swing") : 1));
-  if (a.cd) p.cds[i] = s.tick + T(a.cd);
+  if (a.cd) p.cds[i] = s.tick + T(a.cd / (1 + mod(c, s, p, "cool")));
   s.events.push({ k: "use", src: p.id, dst: a.on === "enemy" ? targetId : a.on === "ally" ? p.ally || p.id : p.id, name: a.id });
   if (a.buff) { for (const f of a.partyBuff ? players(s).filter(o => !o.dead && dist(o, p) < 40) : [a.on === "ally" ? get(s, p.ally) ?? p : p]) { f.auras = f.auras.filter(x => x.name !== a.buff!.name); f.auras.push({ name: a.buff.name, src: p.id, end: s.tick + T(a.buff.dur), next: s.tick + TPS, taken: a.buff.taken, hot: a.buff.hot, speed: a.buff.speed, dmg: a.buff.dmg, thorns: a.buff.thorns }); } }
   if (a.blink) { const d: V = [p.fx, p.fz]; for (let k = 0; k < a.blink * 2; k++) { p.x += d[0] / 2; p.z += d[1] / 2; collide(c, p); } }
@@ -393,7 +393,7 @@ function resolve(c: Content, s: State, p: Ent, i: number, targetId: number, as?:
   const place = (n: string, o: Ent) => { if (o.dead || (o.locks[n] ?? 0) > s.tick) return; o.setups[n] = { src: p.id, start: s.tick, end: s.tick + T(c.rules.setupLasts + mod(c, s, p, "setup")) }; s.events.push({ k: "setup", src: p.id, dst: o.id, name: n }); };
   if (a.jump) for (const o of engaged(s).filter(o => !hit.includes(o) && dist(o, e) < 10 + o.r).sort((x, y) => dist(x, e) - dist(y, e) || x.id - y.id).slice(0, a.jump.n)) { s.events.push({ k: "jump", src: e.id, dst: o.id, name: a.id }); if (a.jump.sets && a.sets) place(a.sets, o); if (a.dmg) hurtEnemy(c, s, p, o, a.dmg * force * a.jump.share, { threat: a.threat, name: a.name }); }
   if (a.again && a.dmg) for (let k = 1; k <= a.again.n; k++) s.later.push({ at: s.tick + T(a.again.every * k), src: p.id, e: e.id, x: e.x, z: e.z, secs: a.dmg * force * a.again.share, r: a.radius ?? 0, id: a.id });
-  if (a.pool) { s.pools = s.pools.filter(o => o.src !== p.id || o.id !== a.id); s.pools.push({ src: p.id, id: a.id, name: a.pool.name, x: e.x, z: e.z, r: a.pool.r, next: s.tick + TPS, end: s.tick + T(a.pool.dur), dps: a.pool.dps, sets: a.sets }); }
+  if (a.pool) { s.pools = s.pools.filter(o => o.src !== p.id || o.id !== a.id); s.pools.push({ src: p.id, id: a.id, name: a.pool.name, x: e.x, z: e.z, r: a.pool.r, next: s.tick + TPS, end: s.tick + T(a.pool.dur), dps: a.pool.dps * (1 + mod(c, s, p, "abil")), sets: a.sets }); }
   if (combo && a.leaves) place(a.leaves, e);
   tip(c, s, p, a);
   if (a.swing) { const wind = T(mod(c, s, p, "opening")), echo = mod(c, s, p, "echo") + (a.id !== "side" && !c.classes[p.type].melee ? relic(c, s, "dice")?.n ?? 0 : 0); if (wind) p.cds = p.cds.map(x => x > s.tick ? x - wind : x); if (echo && !e.dead && rand(s) < echo) hurtEnemy(c, s, p, e, a.dmg! * force, { threat: a.threat, name: a.name }); }
@@ -402,7 +402,7 @@ function resolve(c: Content, s: State, p: Ent, i: number, targetId: number, as?:
   const wide = a.sets ? relic(c, s, "spread", a.sets) : undefined;
   if (a.sets) for (const o of wide ? engaged(s).filter(x => x === e || hit.includes(x) && a.spread || dist(x, e) < wide.n + x.r) : a.spread ? hit : [e]) if (!o.dead && !((o.locks[a.sets] ?? 0) > s.tick)) { o.setups[a.sets] = { src: p.id, start: s.tick, end: s.tick + T(c.rules.setupLasts + mod(c, s, p, "setup")) }; s.events.push({ k: "setup", src: p.id, dst: o.id, name: a.sets }); }
   if (e.dead) return;
-  if (a.dot) for (const o of a.spread ? hit : [e]) { if (o.dead) continue; o.auras = o.auras.filter(x => !(x.name === a.dot!.name && x.src === p.id)); o.auras.push({ name: a.dot.name, src: p.id, end: s.tick + T(a.dot.dur), next: s.tick + TPS, dps: a.dot.dps }); }
+  if (a.dot) for (const o of a.spread ? hit : [e]) { if (o.dead) continue; o.auras = o.auras.filter(x => !(x.name === a.dot!.name && x.src === p.id)); o.auras.push({ name: a.dot.name, src: p.id, end: s.tick + T(a.dot.dur), next: s.tick + TPS, dps: a.dot.dps * (1 + mod(c, s, p, "abil")) }); }
 }
 function tryCast(c: Content, s: State, p: Ent, i: number, loud: boolean): boolean {
   const a = kit(c, p)[i]; if (!a) return false;

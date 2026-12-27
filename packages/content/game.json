@@ -6446,23 +6446,49 @@
   "stats": {
    "Stamina": {
     "mod": "hp",
-    "per": 0.0045,
+    "per": 0.003,
     "text": "health"
    },
-   "Power": {
-    "mod": "dmg",
-    "per": 0.00375,
-    "text": "damage"
+   "Force": {
+    "mod": "abil",
+    "per": 0.0042,
+    "text": "ability damage",
+    "also": [
+     {
+      "mod": "heal",
+      "per": 0.0016,
+      "text": "healing"
+     }
+    ]
+   },
+   "Might": {
+    "mod": "auto",
+    "per": 0.006,
+    "text": "basic attack damage"
    },
    "Haste": {
     "mod": "haste",
-    "per": 0.0025,
-    "text": "speed"
+    "per": 0.0035,
+    "text": "speed",
+    "also": [
+     {
+      "mod": "cool",
+      "per": 0.006,
+      "text": "faster cooldowns"
+     }
+    ]
    },
    "Resolve": {
     "mod": "regen",
-    "per": 0.0125,
-    "text": "resource"
+    "per": 0.0105,
+    "text": "resource",
+    "also": [
+     {
+      "mod": "healed",
+      "per": 0.006,
+      "text": "healing on you"
+     }
+    ]
    }
   },
   "qualities": [

@@ -13,8 +13,8 @@ How things work today is in the game doc; why, in [DECISIONS.md](DECISIONS.md).
 |---|---|---|
 | 1 | Habits (called tricks at first) for the Barbarian and the Weather mage | ✅ |
 | 2 | Shuffled Valley, two more regular bosses, a second final boss | ✅ |
-| 3 | Level-by-level table to 60 for all nine classes, agreed before any of it is built | 🟨 Proposed in [LEVELS.md](LEVELS.md), waiting for an answer |
-| 4 | Make the stats compete. Then levels 1–20 with their camp unlocks and item slots, cap at 20, and the best-gear list | ⬜ |
+| 3 | Level-by-level table to 60 for all nine classes, agreed before any of it is built | 🟨 [LEVELS.md](LEVELS.md): 1–20 approved, 21–60 a draft |
+| 4 | Make the stats compete. Then levels 1–20 with their camp unlocks and item slots, cap at 20, and the best-gear list | 🟨 Stats done and results sent. Levels not started |
 | 5 | Highland moors and the drowned town, cap 40, then reactions | ⬜ |
 | 6 | The cave and Thawing ice, cap 60 | ⬜ |
 
@@ -28,14 +28,17 @@ Stop after each step so it can be played.
 
 | Item | Status | In the code today |
 |---|---|---|
-| Level cap of 60, about 40 hours or 120 runs. First run ends around level 5 | ⬜ | Cap is 10 |
+| Level cap of 60, 40 hours for real players. Run times are recorded from playtests and the curve is easy to change. First run ends around level 5 | ⬜ | Cap is 10 |
 | Something new at least every 2 levels, something big every 10. Mostly options, not bigger numbers | ⬜ | |
 | Cap goes up with the regions: 20, 40, 60 | ⬜ | |
 | Characters above a region's range are scaled down but keep every ability. Friends below are scaled up | ⬜ | |
 | Existing characters keep everything they have | ⬜ | |
 | Habits: Barbarian and Weather mage, 12 each | ✅ | |
 | Habits: the other seven classes | ⬜ | Waiting for feedback on the first two |
-| Final talents, at 60 | ⬜ | |
+| A new final talent at 60, designed when we get there. Today's strong talents stay as they are | ⬜ | |
+| The mount, the way back and the macro keys get buttons of their own, because the bar is full at 60 | ⬜ | |
+| Each boss has a signature habit any class can use. Each class has 3 of its own per region. A boss offers its signature and two class ones | ⬜ | Each boss offers three class ones |
+| A Binder can keep one pact between runs. It takes a habit slot and its rule always applies | ⬜ | |
 | Subclass at 5, so the first run ends with that choice | ⬜ | Opens at 4 |
 | Talents start at 10 | ⬜ | At 6, 8, 9 and 10 |
 | Abilities up to level 10 are learned on level-up, during a run. After that, trainers at camp teach new ones | ⬜ | All learned on level-up |
@@ -95,7 +98,8 @@ This chain already works by hand: Downpour leaves Soaked, and Big Finish uses it
 |---|---|
 | A person always starts the chain | ⬜ |
 | Never automated: interrupts, taunts, dives, leaps, flasks, defensive abilities. Instant abilities only | ⬜ |
-| Starts with 1 macro of 4 steps, grows to 3 macros of 8 | ⬜ |
+| Starts with 1 macro of 4 steps, grows to 3 macros of 8, along with what they can do (see below) | ⬜ |
+| If a talent lets an ability stop a cast, that ability can't be used in macros while the talent is chosen. The talent says so and the editor flags it | ⬜ |
 | Each macro fires once per chain, and each player adds at most 2 links | ⬜ |
 | Links ignore the global cooldown but use the ability's own cooldown, cost and range. About 0.25 seconds apart | ⬜ |
 | First reaction hits at 75%, each later one 10 points more. The same chain on the same enemy within 30 seconds is 25% weaker each time | ⬜ |
@@ -103,6 +107,18 @@ This chain already works by hand: Downpour leaves Soaked, and Big Finish uses it
 | One key holds my reactions back, another swaps between two saved boards | ⬜ |
 | Macros are data and never run code | ⬜ |
 | Each link looks bigger and sounds higher. Long chains end in a finisher. Afterwards, the longest chain and what stopped the others | ⬜ |
+
+**What reactions can do, by level**
+
+| Level | Unlock | Status |
+|---|---|---|
+| 30 | An ally's ability or a setup triggers one of mine | ⬜ |
+| 34 | Conditions on the arrows | ⬜ |
+| 37 | A kill, or an enemy starting to cast, as a trigger | ⬜ |
+| 41 | Split: one result feeds two abilities | ⬜ |
+| 44 | Wait | ⬜ |
+| 47 | Join: fires only when two things have both happened | ⬜ |
+| 53 | Conditions on how long the chain already is | ⬜ |
 
 **Bosses that need chains**
 
@@ -112,6 +128,7 @@ This chain already works by hand: Downpour leaves Soaked, and Big Finish uses it
 | 3 links at first, and party size plus 2 on the hardest weather. Computer allies count | ⬜ |
 | Some guards need a certain setup, or links from different players | ⬜ |
 | A chain can’t break two guards in a row on the same boss. This is separate from the damage penalty for repeating one | ⬜ |
+| No boss has two guards before Thawing ice | ⬜ |
 | Ready-made macros can break the early guards, also when playing with the computer | ⬜ |
 
 ### 3. Regions
@@ -146,9 +163,9 @@ In the spirit of the WoW Forever add-on [Forever Leveling BiS](https://www.curse
 
 | Item | Status | |
 |---|---|---|
-| **First:** split Power into ability damage and basic attack damage | ⬜ | The code already has a separate modifier for each |
-| **First:** raise Haste or replace it | ⬜ | |
-| **First, the aim:** no stat is best for more than half of the 27 subclasses, and the top two are within about 15% for each | ⬜ | To be measured with simulated fights |
+| **First:** split Power into ability damage and basic attack damage | ✅ | Force and Might |
+| **First:** raise Haste or replace it | ✅ | It shortens cooldowns too |
+| **First, the aim:** no stat is best for more than half of the 27 subclasses, and the top two are within about 15% for each | 🟨 | No stat is best for more than 10 of 27. The top two are within 15% for 19; the other eight are at 75–82% |
 | The top three items for every slot, each with a reason, from your subclass, abilities and habits. Within 5% is a tie, and nothing is called the best | ⬜ | |
 | Where each one comes from | ⬜ | The boss, its real odds, and whether it's in this valley |
 | A score on every item: how close it is to the best you could have in that slot now | ⬜ | Goes in the comparison tooltip, which is already in |
@@ -166,7 +183,6 @@ Why the stats come first: for damage classes twelve Power items add about 13 dam
 
 - **Classes:** Mesmer (steals resource, punishes casting and attacking) is next in line, then Necromancer and a Dark Knight tank.
 - **Subclasses:** Enchanter for the Ranger, Leper and Huskar for the Barbarian, position swap for the Weather mage, bear form for the Druid. Original versions only.
-- **Binder:** one pact that stays between runs. Proposed, not answered.
 - **Leech Jar:** soften it, because it slightly hurts most parties. Proposed, not answered.
 - **On hold:** Zealot, effects that make setups land faster, changes to Provoke and Worse Company.
 
@@ -178,11 +194,8 @@ Why the stats come first: for damage classes twelve Power items add about 13 dam
 
 ## Questions to settle
 
-The ten earlier conflicts were answered on 2026-12-27 and are worked in above. New ones, from the level table:
-
-1. **Habits per region.** At today's 12 per class, four more regions need 432. Proposed: 4 per class and region, 144 in all.
-2. **Two guards on one boss.** Someone alone has one macro until level 36, so they can't make two different chains before then. Proposed: no boss has two guards before Thawing ice.
-3. **The Binder's lesson at 32** is the pact that stays between runs, which was proposed earlier and never answered.
-4. **Bosses in the drowned town and Thawing ice.** One loses bosses and the other gains them. The aim of about four per run has to be measured again for each.
+1. **Stuns and macros.** A stun also stops a cast. Eight abilities stun today, and one is Quake, the Warrior's main payoff. By the rule for talents they'd all be banned from macros. Proposed: used in a macro, they hit as usual but don't stop the cast.
+2. **When the Valley gets its signature habits.** Eight signatures, and three each for the seven classes without any. Proposed: after step 4.
+3. **Bosses in the drowned town and Thawing ice.** One loses bosses and the other gains them. The aim of about four per run has to be measured again for each.
 
 DECISIONS 8 (level cap 10) and 9 (when talents open) will be replaced when step 4 is built.
