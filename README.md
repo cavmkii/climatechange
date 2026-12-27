@@ -17,7 +17,7 @@ There is no server. Public relays introduce the PCs to each other, and everythin
 ## Working on it
 
     npm ci
-    npm start          # build and run (first: node node_modules/electron/install.js)
+    npm start          # build and run (run npx install-electron once first)
     npm test           # rules, balance, loot and live play
     npm run friends    # two copies of the game find each other and play
     npm run exe        # build the installer into release/

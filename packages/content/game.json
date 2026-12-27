@@ -4449,7 +4449,7 @@
   {
    "id": "k_woods",
    "name": "Alone in the Woods",
-   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard.",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard. Best when you play alone.",
    "mods": {
     "own": 1,
     "combo": -0.3
@@ -4886,7 +4886,7 @@
   {
    "id": "k_chain",
    "name": "Do It Myself",
-   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Setups you place fade 2 seconds sooner.",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Setups you place fade 2 seconds sooner. Best when you play alone.",
    "mods": {
     "own": 1,
     "setup": -2
@@ -5114,7 +5114,7 @@
   {
    "id": "k_eye",
    "name": "Eye of the Storm",
-   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard.",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard. Best when you play alone.",
    "mods": {
     "own": 1,
     "combo": -0.3
@@ -5746,7 +5746,7 @@
   {
    "id": "k_notary",
    "name": "Notary",
-   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard.",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard. Best when you play alone.",
    "mods": {
     "own": 1,
     "combo": -0.3

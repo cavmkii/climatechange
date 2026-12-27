@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
 permissions:
   contents: write
 jobs:
@@ -21,10 +22,12 @@ jobs:
         shell: pwsh
         run: ./test/install.ps1 (Get-ChildItem release/*Setup*.exe).FullName
       - name: Two installed copies play together
+        timeout-minutes: 4
         shell: bash
         run: node test/friends.mjs "$LOCALAPPDATA/Programs/climate-change/Climate Change.exe"
       - name: The same, meeting over the internet
         continue-on-error: true
+        timeout-minutes: 4
         shell: bash
         run: node test/friends.mjs "$LOCALAPPDATA/Programs/climate-change/Climate Change.exe" --public
       - uses: actions/upload-artifact@v5
