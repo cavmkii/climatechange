@@ -44,6 +44,7 @@ details summary{cursor:pointer;color:var(--dim);margin:12px 0 8px}
 #mates{display:flex;flex-wrap:wrap;gap:7px}#mates button{padding:6px 12px;line-height:1.15;text-align:left}#mates small{display:block;font-size:14px;color:var(--dim)}#mates [aria-pressed=true]{background:#2f5a4b;border-color:#8fd0b0}#mates [aria-pressed=true] small{color:#cfe8dc}
 @keyframes new{50%{box-shadow:0 0 0 4px #ffe08a,0 0 26px #ffe08a}}
 .vs{font-size:14px;color:var(--dim);flex-basis:100%}.vs i{font-style:normal;margin-right:4px}.vs .up{color:#a8dc8a}.vs .down{color:#ff9d84}
+.try{align-self:start}#make .try{align-self:stretch;margin-top:auto}#trybox{background:#0b1211b0;z-index:20}#tryform label{display:grid;grid-template-columns:110px 1fr;align-items:center;margin:8px 0}#tryform select{font:inherit;font-size:17px;color:var(--ink);background:#0e1716;border:1px solid var(--edge);border-radius:6px;padding:7px 10px}
 #newgame .row{flex-wrap:nowrap}#newname{flex:1}#joingame .row{flex-wrap:nowrap}#joinid{flex:1;text-transform:uppercase}#joinid::placeholder{text-transform:none}#invite{min-height:0;padding:2px 10px;font-weight:700;letter-spacing:.06em;color:var(--gold,#f0c75e);user-select:text}#joinid,#newname,#cname,#joincode,#newcalled input{font:inherit;font-size:17px;color:var(--ink);background:#0e1716;border:1px solid var(--line);border-radius:5px;padding:8px 12px;user-select:text;-webkit-user-select:text}
 #start.out{background:linear-gradient(0deg,#0c1413e6 0,#0c141300 34%);padding:0;overflow:hidden}
 .front{position:absolute;inset:0;display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr) minmax(270px,340px);gap:20px;padding:22px;pointer-events:none}.front>*{pointer-events:auto}
@@ -135,12 +136,12 @@ details summary{cursor:pointer;color:var(--dim);margin:12px 0 8px}
 <div id="report" class="over" hidden><div class="box"><h2></h2><p></p><h3 id="earned" style="font:700 18px/1.35 Alegreya Sans,sans-serif;margin:10px 0"></h3><div id="loot"></div><table></table><p class="dim"></p><div class="row"><button class="go" id="rclass">Back to camp</button><button id="rclose">Go again</button><button id="rcopy">Copy report</button></div></div></div>
 <div id="start" class="over">
 <div id="home" class="front">
- <div class="side"><h1>Climate Change</h1><p class="dim" id="version">Version %VERSION%. F11 for full screen.</p><button id="bye" hidden>Quit to desktop</button></div>
+ <div class="side"><h1>Climate Change</h1><p class="dim" id="version">Version %VERSION%. F11 for full screen.</p><button class="try">Test a level 10 run</button><button id="bye" hidden>Quit to desktop</button></div>
  <div class="mid"><h2 id="hname"></h2><p id="hinfo"></p><button class="go big" id="enter">Enter</button></div>
  <div class="side right"><h2>Characters</h2><div id="roster"></div><button id="newchar">Create new character</button><button id="joinbtn" aria-expanded="false">Join friends</button>
   <form id="joingame" hidden><label for="joinid">Invite code from a friend</label><div class="row"><input id="joinid" maxlength="14" placeholder="XXXXX-XXXXX" autocomplete="off" spellcheck="false"><button class="go">Join</button></div><p class="dim" id="joinnote" role="status"></p></form><button id="delchar">Delete character</button></div></div>
 <div id="make" class="front" hidden>
- <div class="side"><h2>Class</h2><div id="cast"></div></div>
+ <div class="side"><h2>Class</h2><div id="cast"></div><button class="try">Test a level 10 run</button></div>
  <form class="mid" id="making"><p id="mnote" role="status"></p><label id="crow"><span>Name</span><input id="cname" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Up to 16 letters"></label><label id="grow"><span>Group name, if you want one</span><input id="newname" maxlength="40" autocomplete="off"></label><label class="ck" id="oldrow" hidden><input type="checkbox" id="old" checked><span id="oldtext"></span></label><div class="row"><button type="button" id="mback">Back</button><button class="go big" id="mgo">Create character</button></div></form>
  <div class="side right"><h2 id="mname"></h2><p class="dim" id="mrole"></p><p id="mblurb"></p><h3>Subclasses, chosen at level 4</h3><div id="subs"></div><p id="mgroup" class="dim"></p><button id="havecode">Join friends with a code</button></div></div>
 <div id="camp" hidden>
@@ -155,5 +156,8 @@ details summary{cursor:pointer;color:var(--dim);margin:12px 0 8px}
   <div id="t-gear" hidden><p id="gearhelp">Everything you find is made for this character, and no one else can find it. Every item has the same total stats. Better ones add an effect, not bigger numbers. Weapons can be quick, which favors basic attacks, or heavy, which favors abilities. Storied pieces only come from bosses, and the Loot page says which. Break down what you don't want for scrap, and spend scrap on what you wear.</p><div id="worn"></div><div id="bagbar"><h2 class="h">Bag</h2><span id="scrap"></span><button id="undo" hidden>Undo break down</button></div><div id="bag"></div></div>
  </section>
  <footer><p id="now" role="status"></p><button class="go" id="resume" hidden></button><button class="go" id="play">Play now</button><button id="together">Play together</button><button id="solo">Go alone</button><form id="join" hidden><input id="joincode" type="text" maxlength="9" autocomplete="off" placeholder="K7M-4QX" aria-label="Match code"><button>Join with code</button></form></footer></div></div>
+<div id="trybox" class="over" hidden><form class="box" id="tryform" style="width:min(460px,100%)"><h2>Test run</h2><p>Start at level 10 with every slot filled and three computer players. Nothing you do here is saved, and your characters aren't touched.</p>
+ <label><span>Class</span><select id="trycls"></select></label><label><span>Weather</span><select id="trystage"></select></label><label><span>Forecast</span><select id="trycast"></select></label>
+ <p class="dim">Your talents are picked for you. Press N to change them for free, any time you aren't fighting.</p><div class="row"><button class="go">Start</button><button type="button" id="tryno">Cancel</button></div></form></div>
 <script>/*BUNDLE*/</script>
 </body></html>
