@@ -1,0 +1,5 @@
+// Bots play each subclass of one class alone and in a party, at level 10. Usage: branches.ts <class>
+import raw from "../packages/content/game.json"; import { Content } from "../packages/content/schema.ts"; import { match } from "./run.ts";
+const c = Content.parse(raw), k = process.argv[2], role = c.classes[k].role, party = role === "tank" ? [k, "druid", "rogue", "ranger"] : role === "healer" ? ["warrior", k, "rogue", "ranger"] : ["warrior", "druid", k, k === "ranger" ? "rogue" : "ranger"];
+for (const b of [0, 1, 2]) { const d = structuredClone(c); d.trees[k].branches = Array(3).fill(d.trees[k].branches[b]); const go = (p: string[], stage: number, n: number) => { const r = Array.from({ length: n }, (_, i) => match(d, p, i + 1, 1.6, { level: 10, stage, gear: 3 })); return `${r.filter(x => x.phase === "won").length}/${n} deaths ${(r.reduce((a, x) => a + x.deaths, 0) / n).toFixed(1)}`; };
+  console.log(k.padEnd(12), c.nodes.find(n => n.id === c.trees[k].branches[b].root)!.name.padEnd(16), "alone", go([k], 1, 10), " party, stage 3", go(party, 2, 8)); }

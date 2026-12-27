@@ -1,2 +1,27 @@
-# climatechange
-game
+# Climate Change
+
+A co-op fantasy RPG for Windows. Six bosses share a valley, each guarding a different relic every run. The river rises after the first and third kills, so you can't have them all.
+
+## Install
+
+Download `ClimateChange-Setup` from the [latest release](https://github.com/cavmkii/climatechange/releases/latest) and run it. Windows will probably say it doesn't recognize the app, because the installer isn't signed: choose **More info**, then **Run anyway**.
+
+Running it again, or running a newer one, closes the game, deletes the whole installed folder and puts in a fresh copy. Your characters are not in that folder and stay. To erase them as well, delete `%APPDATA%\Climate Change Saves`.
+
+## Playing with friends
+
+Create a game and send your friends its invite code. The first time someone joins, a friend already in the group needs to have the game open. After that everyone keeps the latest version of each other's characters, updated whenever you're online at the same time.
+
+There is no server. Public relays introduce the PCs to each other, and everything after that goes directly between them. This means the people you play with can see your internet address, and a few strict networks won't allow a direct connection. Everyone needs the same version of the game.
+
+## Working on it
+
+    npm ci
+    npm start          # build and run (first: node node_modules/electron/install.js)
+    npm test           # rules, balance, loot and live play
+    npm run friends    # two copies of the game find each other and play
+    npm run exe        # build the installer into release/
+
+`packages/sim` is the rules, `packages/content/game.json` every number, `packages/bots` plays absent characters, `packages/net` keeps matches in step and connects friends, `packages/client` is the game's screen and `desktop` the Windows program. Why things are the way they are is in `DECISIONS.md`.
+
+To release: raise the version in `package.json`, update `desktop/release-notes.md`, then push a tag such as `v0.2.0`. GitHub builds the installer, installs it twice, plays a match with it and attaches it to the release.

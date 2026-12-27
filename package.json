@@ -1,0 +1,65 @@
+{
+  "name": "climate-change",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "fights": "node build.mjs --fights && (for p in drudge boss boss2 pacts party sloppy solo solo2 friends crowd; do node dist/fights.mjs $p & done; wait)",
+    "start": "npm run build && electron .",
+    "exe": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "friends": "npm run build && node test/friends.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "6.0.0",
+    "@fontsource/grenze": "6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.63.0",
+    "three": "^0.188.0",
+    "trystero": "0.27.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "version": "0.1.0",
+  "description": "A co-op fantasy RPG where every boss you kill raises the water.",
+  "author": "cavmkii",
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "com.cavmkii.climatechange",
+    "productName": "Climate Change",
+    "files": [
+      "desktop/main.cjs",
+      "desktop/icon.png",
+      "dist/index.html",
+      "package.json",
+      "!node_modules"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "desktop/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "include": "desktop/installer.nsh",
+      "artifactName": "ClimateChange-Setup-${version}.${ext}",
+      "createDesktopShortcut": "always",
+      "shortcutName": "Climate Change",
+      "uninstallDisplayName": "Climate Change",
+      "differentialPackage": false
+    }
+  }
+}

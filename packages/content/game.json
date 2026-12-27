@@ -1,0 +1,8350 @@
+{
+ "level": 10,
+ "curves": {
+  "playerHp": [
+   80,
+   20
+  ],
+  "playerDps": [
+   6,
+   2
+  ],
+  "enemyHp": [
+   90,
+   30
+  ],
+  "enemyDps": [
+   1.8667,
+   0.46667
+  ]
+ },
+ "rules": {
+  "gcd": 1.5,
+  "setupLasts": 6,
+  "setupLock": 8,
+  "pullOver": 1.2,
+  "healThreat": 0.5,
+  "sitSeconds": 5,
+  "moveSpeed": 6.5,
+  "swing": 2,
+  "queueWindow": 0.4,
+  "leash": 45,
+  "aggro": 9,
+  "regenSeconds": 20,
+  "rescueSeconds": 3,
+  "floodPerSecond": 0.07,
+  "rescueExtra": 2.5,
+  "wade": 0.35,
+  "deep": 1.2,
+  "wadeSpeed": 0.65,
+  "swimSpeed": 0.5,
+  "climb": 0.8,
+  "heldSeconds": 12,
+  "heldAlone": 3,
+  "dive": {
+   "secs": 0.3,
+   "speed": 17,
+   "cd": 5
+  },
+  "home": 6,
+  "pact": {
+   "hold": 1,
+   "more": 9,
+   "max": 5,
+   "each": 0.05,
+   "fade": 15,
+   "grace": 3
+  }
+ },
+ "roles": {
+  "tank": {
+   "dps": 0.6,
+   "taken": 0.5
+  },
+  "healer": {
+   "dps": 0.3,
+   "taken": 1
+  },
+  "damage": {
+   "dps": 1,
+   "taken": 1
+  }
+ },
+ "classes": {
+  "ranger": {
+   "name": "Ranger",
+   "role": "damage",
+   "melee": false,
+   "resource": "Focus",
+   "start": 100,
+   "regen": 5.5,
+   "builds": false,
+   "blurb": "Shoots on the move. The safest damage to play, and marks targets for everyone else.",
+   "off": "Melee weapon",
+   "side": {
+    "name": "Blade",
+    "swing": 2,
+    "dmg": 1.09,
+    "gain": 4,
+    "text": "Up close, you fight with your melee weapon instead. It gives back Focus."
+   }
+  },
+  "druid": {
+   "name": "Druid",
+   "role": "healer",
+   "melee": false,
+   "resource": "Mana",
+   "start": 100,
+   "regen": 2.6,
+   "builds": false,
+   "blurb": "Keeps everyone standing and roots targets, which opens them up for the hard hitters.",
+   "off": "Melee weapon",
+   "side": {
+    "name": "Sickle",
+    "swing": 2.2,
+    "dmg": 1.15,
+    "gain": 3,
+    "text": "Up close, you fight with your melee weapon instead. It works while you move and gives back Mana."
+   }
+  },
+  "barbarian": {
+   "name": "Barbarian",
+   "role": "damage",
+   "melee": true,
+   "resource": "Rage",
+   "start": 30,
+   "regen": 2,
+   "builds": true,
+   "blurb": "Jumps in, builds Rage, spends it. Hits groups hard and has nothing to hide behind.",
+   "off": "Second weapon"
+  },
+  "paladin": {
+   "name": "Paladin",
+   "role": "tank",
+   "melee": true,
+   "resource": "Faith",
+   "start": 30,
+   "regen": 3,
+   "builds": true,
+   "blurb": "Holds the enemy's attention and shelters the whole party. Softer alone, better for friends.",
+   "off": "Shield"
+  },
+  "warrior": {
+   "name": "Warrior",
+   "role": "tank",
+   "melee": true,
+   "resource": "Grit",
+   "start": 30,
+   "regen": 3,
+   "builds": true,
+   "blurb": "Holds the enemy's attention behind a very large shield. The hardest to kill, and can stun.",
+   "off": "Shield"
+  },
+  "rogue": {
+   "name": "Rogue",
+   "role": "damage",
+   "melee": true,
+   "resource": "Energy",
+   "start": 100,
+   "regen": 8,
+   "builds": false,
+   "blurb": "Quick strikes and bleeds. Spends Energy in bursts and slips out of trouble.",
+   "off": "Second weapon"
+  },
+  "weathermage": {
+   "name": "Weather mage",
+   "role": "damage",
+   "melee": false,
+   "resource": "Mana",
+   "start": 100,
+   "regen": 3.4,
+   "builds": false,
+   "blurb": "Slow, heavy lightning. Stands still to cast, soaks targets, and gives everyone a tailwind.",
+   "off": "Melee weapon",
+   "side": {
+    "name": "Dirk",
+    "swing": 2.2,
+    "dmg": 1.24,
+    "gain": 3,
+    "text": "Up close, you fight with your melee weapon instead. It works while you move and gives back Mana."
+   }
+  },
+  "duo": {
+   "name": "Duo",
+   "role": "damage",
+   "melee": true,
+   "resource": "Balance",
+   "start": 50,
+   "regen": 1.5,
+   "builds": false,
+   "blurb": "Two people, one health bar. One fights up close and winds them both up. The other heals from behind and calms them down. Keep the meter near the middle and both work better. Let it hit either end and one of them walks off for a few seconds.",
+   "balance": {
+    "rage": "The fighter",
+    "rest": "The healer",
+    "band": 18,
+    "step": 0.2,
+    "lean": 0.35,
+    "sulk": 4,
+    "back": 30
+   },
+   "off": "The healer's hand"
+  },
+  "binder": {
+   "name": "Binder",
+   "role": "damage",
+   "melee": true,
+   "resource": "Will",
+   "start": 100,
+   "regen": 4.2,
+   "builds": false,
+   "pacts": true,
+   "blurb": "Makes pacts with dead bosses. Each one you kill offers an ability no one else has, and a rule you had better keep. No two runs end with the same Binder.",
+   "off": "Seal"
+  }
+ },
+ "abilities": [
+  {
+   "id": "loose",
+   "cls": "ranger",
+   "name": "Loose",
+   "on": "enemy",
+   "range": 28,
+   "mobile": true,
+   "dmg": 1.25,
+   "text": "Shoots by itself, even while you move.",
+   "swing": 2.2,
+   "level": 1
+  },
+  {
+   "id": "quarry",
+   "cls": "ranger",
+   "name": "Quarry",
+   "on": "enemy",
+   "range": 28,
+   "dmg": 1.3,
+   "cd": 6,
+   "cost": 8,
+   "sets": "Marked",
+   "text": "Leaves the target Marked.",
+   "level": 2
+  },
+  {
+   "id": "hush",
+   "cls": "ranger",
+   "name": "Hush Arrow",
+   "on": "enemy",
+   "range": 28,
+   "cd": 15,
+   "offGcd": true,
+   "interrupt": 3,
+   "text": "Interrupts a cast. Usable any time.",
+   "level": 3
+  },
+  {
+   "id": "cleanshot",
+   "cls": "ranger",
+   "name": "Clean Shot",
+   "on": "enemy",
+   "range": 28,
+   "dmg": 1.6,
+   "cd": 8,
+   "cost": 12,
+   "consumes": [
+    "Rooted",
+    "Cracked"
+   ],
+   "payDmg": 3.1,
+   "text": "On a Rooted or Cracked target, nearly triples its damage.",
+   "level": 4
+  },
+  {
+   "id": "tumble",
+   "cls": "ranger",
+   "name": "Tumble",
+   "on": "self",
+   "cd": 12,
+   "offGcd": true,
+   "blink": 8,
+   "buff": {
+    "name": "Tumble",
+    "dur": 2,
+    "taken": 0.5
+   },
+   "text": "Roll the way you're moving and take half damage for 2 seconds.",
+   "level": 5
+  },
+  {
+   "id": "arrowfall",
+   "cls": "ranger",
+   "name": "Arrowfall",
+   "on": "enemy",
+   "range": 28,
+   "cast": 2,
+   "dmg": 1.4,
+   "cd": 9,
+   "cost": 22,
+   "radius": 6,
+   "text": "Arrows rain on everything around the target.",
+   "level": 6
+  },
+  {
+   "id": "thornlash",
+   "cls": "druid",
+   "name": "Thornlash",
+   "on": "enemy",
+   "range": 26,
+   "dmg": 1.2,
+   "text": "Whips the target by itself while you stand still.",
+   "swing": 2.4,
+   "level": 1
+  },
+  {
+   "id": "sap",
+   "cls": "druid",
+   "name": "Sap",
+   "on": "ally",
+   "range": 32,
+   "cast": 2,
+   "heal": 0.17,
+   "cost": 7,
+   "text": "Heals your chosen ally.",
+   "level": 2
+  },
+  {
+   "id": "moss",
+   "cls": "druid",
+   "name": "Moss",
+   "on": "ally",
+   "range": 32,
+   "cost": 6,
+   "buff": {
+    "name": "Moss",
+    "dur": 9,
+    "hot": 0.018
+   },
+   "text": "Instant. Heals your chosen ally over 9 seconds.",
+   "level": 3
+  },
+  {
+   "id": "snare",
+   "cls": "druid",
+   "name": "Snareroot",
+   "on": "enemy",
+   "range": 26,
+   "dmg": 1.3,
+   "cd": 6,
+   "cost": 2,
+   "sets": "Rooted",
+   "text": "Leaves the target Rooted.",
+   "level": 5
+  },
+  {
+   "id": "bloom",
+   "cls": "druid",
+   "name": "Bloom",
+   "on": "self",
+   "cast": 2.5,
+   "cd": 12,
+   "cost": 14,
+   "healParty": 0.16,
+   "text": "Heals the whole party.",
+   "level": 6
+  },
+  {
+   "id": "reap",
+   "cls": "druid",
+   "name": "Reap",
+   "on": "enemy",
+   "range": 26,
+   "dmg": 1.8,
+   "cd": 8,
+   "cost": 2,
+   "consumes": [
+    "Marked",
+    "Soaked",
+    "Cracked"
+   ],
+   "payHeal": 0.22,
+   "text": "On a Marked, Soaked or Cracked target, also heals whoever set that up.",
+   "level": 7
+  },
+  {
+   "id": "hack",
+   "cls": "barbarian",
+   "name": "Hack",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.03,
+   "gain": 13,
+   "text": "Swings by itself. Each hit builds Rage and heals you a little.",
+   "swing": 2.4,
+   "level": 1,
+   "mobile": true,
+   "selfHeal": 0.015
+  },
+  {
+   "id": "splitter",
+   "cls": "barbarian",
+   "name": "Shieldsplitter",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 0.9,
+   "cd": 6,
+   "gain": 8,
+   "sets": "Cracked",
+   "text": "Leaves the target Cracked.",
+   "level": 2
+  },
+  {
+   "id": "bellow",
+   "cls": "barbarian",
+   "name": "Bellow",
+   "on": "enemy",
+   "range": 9,
+   "dmg": 0.2,
+   "cd": 14,
+   "offGcd": true,
+   "interrupt": 3,
+   "text": "Interrupts a cast. Usable any time.",
+   "level": 3
+  },
+  {
+   "id": "pounce",
+   "cls": "barbarian",
+   "name": "Pounce",
+   "on": "enemy",
+   "range": 20,
+   "dmg": 0.35,
+   "cd": 12,
+   "gain": 10,
+   "leap": true,
+   "text": "Leap to the target.",
+   "level": 4
+  },
+  {
+   "id": "finish",
+   "cls": "barbarian",
+   "name": "Big Finish",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.25,
+   "cd": 8,
+   "consumes": [
+    "Rooted",
+    "Soaked",
+    "Marked"
+   ],
+   "payDmg": 3.1,
+   "paySelf": 0.1,
+   "text": "On a Rooted, Soaked or Marked target, more than triples its damage and heals you.",
+   "level": 5
+  },
+  {
+   "id": "windmill",
+   "cls": "barbarian",
+   "name": "Windmill",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.35,
+   "cost": 40,
+   "radius": 6,
+   "text": "Hits everything within 6m of the target. Costs a lot of Rage.",
+   "level": 6
+  },
+  {
+   "id": "oath",
+   "cls": "paladin",
+   "name": "Oathstrike",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.46,
+   "gain": 13,
+   "threat": 3,
+   "text": "Swings by itself. Each hit builds Faith.",
+   "swing": 2.4,
+   "level": 1,
+   "mobile": true
+  },
+  {
+   "id": "witness",
+   "cls": "paladin",
+   "name": "Bear Witness",
+   "on": "enemy",
+   "range": 16,
+   "dmg": 1.0,
+   "cd": 6,
+   "threat": 3,
+   "sets": "Cracked",
+   "text": "A thrown hammer. Leaves the target Cracked.",
+   "level": 2
+  },
+  {
+   "id": "tongue",
+   "cls": "paladin",
+   "name": "Hold Your Tongue",
+   "on": "enemy",
+   "range": 10,
+   "dmg": 0.2,
+   "cd": 13,
+   "threat": 3,
+   "offGcd": true,
+   "interrupt": 3,
+   "text": "Interrupts a cast. Usable any time.",
+   "level": 3
+  },
+  {
+   "id": "faceme",
+   "cls": "paladin",
+   "name": "Face Me",
+   "on": "enemy",
+   "range": 22,
+   "cd": 8,
+   "offGcd": true,
+   "taunt": 3,
+   "text": "Forces the target to attack you for 3 seconds.",
+   "level": 4
+  },
+  {
+   "id": "ground",
+   "cls": "paladin",
+   "name": "Holy Ground",
+   "on": "enemy",
+   "range": 5,
+   "dmg": 1.1,
+   "cd": 8,
+   "cost": 25,
+   "threat": 3,
+   "radius": 7,
+   "consumes": [
+    "Rooted",
+    "Soaked",
+    "Marked"
+   ],
+   "payDmg": 0.8,
+   "payParty": 0.08,
+   "text": "Hits everything around the target. On a Rooted, Soaked or Marked target, also heals the whole party.",
+   "level": 5
+  },
+  {
+   "id": "shelter",
+   "cls": "paladin",
+   "name": "Shelter",
+   "on": "self",
+   "cd": 28,
+   "offGcd": true,
+   "partyBuff": true,
+   "buff": {
+    "name": "Shelter",
+    "dur": 6,
+    "taken": 0.65
+   },
+   "text": "The whole party takes 35% less damage for 6 seconds.",
+   "level": 6
+  },
+  {
+   "id": "shieldcut",
+   "cls": "warrior",
+   "name": "Shield Cut",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.34,
+   "gain": 13,
+   "threat": 3,
+   "text": "Swings by itself. Each hit builds Grit.",
+   "swing": 2.2,
+   "level": 1,
+   "mobile": true
+  },
+  {
+   "id": "sunder",
+   "cls": "warrior",
+   "name": "Sunder",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.0,
+   "cd": 6,
+   "threat": 3,
+   "sets": "Cracked",
+   "text": "Leaves the target Cracked.",
+   "level": 2
+  },
+  {
+   "id": "bash",
+   "cls": "warrior",
+   "name": "Bash",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 0.2,
+   "cd": 12,
+   "threat": 3,
+   "offGcd": true,
+   "interrupt": 3,
+   "text": "Interrupts a cast. Usable any time.",
+   "level": 3
+  },
+  {
+   "id": "brace",
+   "cls": "warrior",
+   "name": "Brace",
+   "on": "self",
+   "cd": 28,
+   "offGcd": true,
+   "buff": {
+    "name": "Brace",
+    "dur": 6,
+    "taken": 0.5
+   },
+   "text": "Take half damage for 6 seconds.",
+   "level": 4
+  },
+  {
+   "id": "challenge",
+   "cls": "warrior",
+   "name": "Challenge",
+   "on": "enemy",
+   "range": 22,
+   "cd": 8,
+   "offGcd": true,
+   "taunt": 3,
+   "text": "Forces the target to attack you for 3 seconds.",
+   "level": 5
+  },
+  {
+   "id": "quake",
+   "cls": "warrior",
+   "name": "Quake",
+   "on": "enemy",
+   "range": 5,
+   "dmg": 1.1,
+   "cd": 8,
+   "cost": 25,
+   "threat": 3,
+   "radius": 7,
+   "consumes": [
+    "Rooted",
+    "Soaked",
+    "Marked"
+   ],
+   "payStun": 2.5,
+   "payDmg": 0.8,
+   "text": "Hits everything around the target. On a Rooted, Soaked or Marked target, also stuns them. Bosses only lose their cast.",
+   "level": 6
+  },
+  {
+   "id": "cut",
+   "cls": "rogue",
+   "name": "Cut",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 0.76,
+   "text": "Quick strikes, one after another, by themselves.",
+   "swing": 1.4,
+   "level": 1,
+   "mobile": true
+  },
+  {
+   "id": "vein",
+   "cls": "rogue",
+   "name": "Open Vein",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 0.4,
+   "cost": 22,
+   "dot": {
+    "name": "Bleed",
+    "dur": 10,
+    "dps": 0.2
+   },
+   "text": "The target bleeds for 10 seconds.",
+   "level": 2
+  },
+  {
+   "id": "jab",
+   "cls": "rogue",
+   "name": "Throat Jab",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 0.2,
+   "cd": 14,
+   "offGcd": true,
+   "interrupt": 3,
+   "text": "Interrupts a cast. Usable any time.",
+   "level": 3
+  },
+  {
+   "id": "exploit",
+   "cls": "rogue",
+   "name": "Exploit",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 1.6,
+   "cd": 8,
+   "cost": 28,
+   "consumes": [
+    "Cracked",
+    "Soaked"
+   ],
+   "payDmg": 3.1,
+   "payRefund": 40,
+   "text": "On a Cracked or Soaked target, nearly triples its damage and refunds 40 Energy.",
+   "level": 4
+  },
+  {
+   "id": "mark",
+   "cls": "rogue",
+   "name": "Mark",
+   "on": "enemy",
+   "range": 4,
+   "dmg": 0.9,
+   "cd": 6,
+   "cost": 10,
+   "sets": "Marked",
+   "text": "Leaves the target Marked.",
+   "level": 5
+  },
+  {
+   "id": "slip",
+   "cls": "rogue",
+   "name": "Slip",
+   "on": "self",
+   "cd": 22,
+   "offGcd": true,
+   "buff": {
+    "name": "Slip",
+    "dur": 3,
+    "taken": 0.3,
+    "speed": 1.6
+   },
+   "text": "For 3 seconds, run fast and take 70% less damage.",
+   "level": 6
+  },
+  {
+   "id": "spark",
+   "cls": "weathermage",
+   "name": "Spark",
+   "on": "enemy",
+   "range": 28,
+   "dmg": 1.56,
+   "text": "Throws sparks by itself while you stand still.",
+   "swing": 2.6,
+   "level": 1
+  },
+  {
+   "id": "downpour",
+   "cls": "weathermage",
+   "name": "Downpour",
+   "on": "enemy",
+   "range": 28,
+   "dmg": 1.3,
+   "cd": 6,
+   "cost": 5,
+   "sets": "Soaked",
+   "text": "Instant. Leaves the target Soaked.",
+   "level": 2
+  },
+  {
+   "id": "calm",
+   "cls": "weathermage",
+   "name": "Dead Calm",
+   "on": "enemy",
+   "range": 28,
+   "cd": 16,
+   "offGcd": true,
+   "interrupt": 3,
+   "text": "Interrupts a cast. Usable any time.",
+   "level": 3
+  },
+  {
+   "id": "fork",
+   "cls": "weathermage",
+   "name": "Forked Lightning",
+   "on": "enemy",
+   "range": 28,
+   "dmg": 1.6,
+   "cd": 8,
+   "cost": 6,
+   "consumes": [
+    "Cracked",
+    "Marked"
+   ],
+   "payDmg": 3.1,
+   "text": "Instant. On a Cracked or Marked target, nearly triples its damage.",
+   "level": 4
+  },
+  {
+   "id": "tailwind",
+   "cls": "weathermage",
+   "name": "Tailwind",
+   "on": "self",
+   "cd": 20,
+   "offGcd": true,
+   "partyBuff": true,
+   "buff": {
+    "name": "Tailwind",
+    "dur": 5,
+    "speed": 1.45
+   },
+   "text": "The whole party moves 45% faster for 5 seconds, even in water.",
+   "level": 5
+  },
+  {
+   "id": "hail",
+   "cls": "weathermage",
+   "name": "Hailstorm",
+   "on": "enemy",
+   "range": 28,
+   "cast": 2.5,
+   "dmg": 1.5,
+   "cd": 9,
+   "cost": 14,
+   "radius": 6,
+   "text": "Hail batters everything around the target. Good on three or more.",
+   "level": 6
+  },
+  {
+   "id": "scrap",
+   "cls": "duo",
+   "name": "Scrap",
+   "text": "The fighter swings without being asked, and the healer mends whoever is most hurt each time. Winds them up a little.",
+   "on": "enemy",
+   "level": 1,
+   "by": "rage",
+   "tilt": 4,
+   "range": 4,
+   "swing": 2,
+   "dmg": 0.88,
+   "mobile": true,
+   "lowHeal": 0.012
+  },
+  {
+   "id": "breathe",
+   "cls": "duo",
+   "name": "Breathe",
+   "text": "The healer heals your chosen ally. Calms them both down.",
+   "on": "ally",
+   "level": 2,
+   "by": "rest",
+   "tilt": -20,
+   "range": 32,
+   "cd": 4,
+   "heal": 0.13
+  },
+  {
+   "id": "notnow",
+   "cls": "duo",
+   "name": "Not Now",
+   "text": "The healer interrupts a cast. Usable any time. Calms them a little.",
+   "on": "enemy",
+   "level": 3,
+   "by": "rest",
+   "tilt": -8,
+   "range": 28,
+   "cd": 14,
+   "offGcd": true,
+   "interrupt": 3
+  },
+  {
+   "id": "seered",
+   "cls": "duo",
+   "name": "See Red",
+   "text": "The fighter hits hard and leaves the target Marked. Winds them up.",
+   "on": "enemy",
+   "level": 4,
+   "by": "rage",
+   "tilt": 15,
+   "range": 4,
+   "cd": 6,
+   "dmg": 1.25,
+   "sets": "Marked"
+  },
+  {
+   "id": "letrip",
+   "cls": "duo",
+   "name": "Let Rip",
+   "text": "On a Soaked, Rooted or Cracked target, more than doubles the damage. Winds them up a lot.",
+   "on": "enemy",
+   "level": 5,
+   "by": "rage",
+   "tilt": 22,
+   "range": 4,
+   "cd": 8,
+   "dmg": 1.7,
+   "consumes": [
+    "Soaked",
+    "Rooted",
+    "Cracked"
+   ],
+   "payDmg": 2.75
+  },
+  {
+   "id": "makeup",
+   "cls": "duo",
+   "name": "Make Up",
+   "text": "The healer heals the whole party, and the meter goes straight back to the middle.",
+   "on": "self",
+   "level": 6,
+   "by": "rest",
+   "tilt": 0,
+   "cd": 20,
+   "healParty": 0.1,
+   "center": true
+  },
+  {
+   "id": "fan",
+   "cls": "ranger",
+   "sub": "skirm",
+   "name": "Fan of Arrows",
+   "text": "A quick spread of arrows. Hits everything within 7m of the target, and you can fire it on the run.",
+   "on": "enemy",
+   "level": 4,
+   "range": 28,
+   "dmg": 1,
+   "cd": 9,
+   "cost": 14,
+   "radius": 7,
+   "mobile": true
+  },
+  {
+   "id": "downhill",
+   "cls": "ranger",
+   "sub": "skirm",
+   "name": "Downhill Run",
+   "text": "For 6 seconds, run 40% faster and hit 25% harder.",
+   "on": "self",
+   "level": 7,
+   "cd": 26,
+   "offGcd": true,
+   "buff": {
+    "name": "Downhill Run",
+    "dur": 6,
+    "speed": 1.4,
+    "dmg": 1.25
+   }
+  },
+  {
+   "id": "longshot",
+   "cls": "ranger",
+   "sub": "sharps",
+   "name": "Long Shot",
+   "text": "One slow, careful arrow from very far away.",
+   "on": "enemy",
+   "level": 4,
+   "range": 36,
+   "cast": 2.5,
+   "dmg": 2.8,
+   "cd": 12,
+   "cost": 18
+  },
+  {
+   "id": "lastword",
+   "cls": "ranger",
+   "sub": "sharps",
+   "name": "Last Word",
+   "text": "Hits three times as hard if the target is below 35% health.",
+   "on": "enemy",
+   "level": 7,
+   "range": 30,
+   "dmg": 1.5,
+   "execute": 3,
+   "cd": 16,
+   "cost": 18
+  },
+  {
+   "id": "snaptrap",
+   "cls": "ranger",
+   "sub": "trapper",
+   "name": "Snap Trap",
+   "text": "Stuns the target for 3 seconds and leaves it Rooted. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 4,
+   "range": 24,
+   "dmg": 0.8,
+   "stun": 3,
+   "sets": "Rooted",
+   "cd": 14,
+   "cost": 12
+  },
+  {
+   "id": "pitfall",
+   "cls": "ranger",
+   "sub": "trapper",
+   "name": "Pitfall",
+   "text": "The ground gives way. Drags everything within 9m to the target and hits it all.",
+   "on": "enemy",
+   "level": 7,
+   "range": 26,
+   "dmg": 1.5,
+   "radius": 9,
+   "pull": "target",
+   "cd": 22,
+   "cost": 20
+  },
+  {
+   "id": "seedburst",
+   "cls": "druid",
+   "sub": "garden",
+   "name": "Seedburst",
+   "text": "Instant. A large heal for your chosen ally.",
+   "on": "ally",
+   "level": 4,
+   "range": 32,
+   "heal": 0.24,
+   "cd": 12,
+   "cost": 11
+  },
+  {
+   "id": "harvest",
+   "cls": "druid",
+   "sub": "garden",
+   "name": "High Summer",
+   "text": "Heals the whole party, and keeps healing them for 10 seconds.",
+   "on": "self",
+   "level": 8,
+   "healParty": 0.1,
+   "partyBuff": true,
+   "buff": {
+    "name": "High Summer",
+    "dur": 10,
+    "hot": 0.014
+   },
+   "cd": 32,
+   "cost": 18
+  },
+  {
+   "id": "volley",
+   "cls": "druid",
+   "sub": "wildh",
+   "name": "Thorn Volley",
+   "text": "Hits everything within 5m of the target with a burst of thorns.",
+   "on": "enemy",
+   "level": 4,
+   "range": 26,
+   "dmg": 1.6,
+   "radius": 5,
+   "cd": 9,
+   "cost": 7
+  },
+  {
+   "id": "antlers",
+   "cls": "druid",
+   "sub": "wildh",
+   "name": "Antlers Down",
+   "text": "For 8 seconds, hit 50% harder and take 20% less damage.",
+   "on": "self",
+   "level": 8,
+   "cd": 30,
+   "offGcd": true,
+   "buff": {
+    "name": "Antlers Down",
+    "dur": 8,
+    "dmg": 1.5,
+    "taken": 0.8
+   }
+  },
+  {
+   "id": "barkskin",
+   "cls": "druid",
+   "sub": "warden",
+   "name": "Barkskin",
+   "text": "Your chosen ally takes 35% less damage for 8 seconds, and thorns hurt whatever hits them.",
+   "on": "ally",
+   "level": 4,
+   "range": 32,
+   "cd": 14,
+   "cost": 8,
+   "buff": {
+    "name": "Barkskin",
+    "dur": 8,
+    "taken": 0.65,
+    "thorns": 0.25
+   }
+  },
+  {
+   "id": "grove",
+   "cls": "druid",
+   "sub": "warden",
+   "name": "Standing Grove",
+   "text": "The whole party takes 30% less damage for 6 seconds.",
+   "on": "self",
+   "level": 8,
+   "cd": 36,
+   "cost": 12,
+   "offGcd": true,
+   "partyBuff": true,
+   "buff": {
+    "name": "Standing Grove",
+    "dur": 6,
+    "taken": 0.7
+   }
+  },
+  {
+   "id": "redharvest",
+   "cls": "barbarian",
+   "sub": "reaver",
+   "name": "Red Harvest",
+   "text": "Hits everything within 5m of the target and heals you.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 1.1,
+   "radius": 5,
+   "selfHeal": 0.05,
+   "cd": 9,
+   "cost": 20
+  },
+  {
+   "id": "thresher",
+   "cls": "barbarian",
+   "sub": "reaver",
+   "name": "Threshing",
+   "text": "One enormous swing. Hits everything within 8m of the target.",
+   "on": "enemy",
+   "level": 7,
+   "range": 4,
+   "dmg": 2.3,
+   "radius": 8,
+   "cd": 22,
+   "cost": 35
+  },
+  {
+   "id": "trophy",
+   "cls": "barbarian",
+   "sub": "headh",
+   "name": "Take a Trophy",
+   "text": "Hits three times as hard if the target is below 35% health.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 1.2,
+   "execute": 3,
+   "cd": 12,
+   "cost": 20
+  },
+  {
+   "id": "fromabove",
+   "cls": "barbarian",
+   "sub": "headh",
+   "name": "From Above",
+   "text": "Leap up to 28m and land hard enough to stun for 2 seconds. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 7,
+   "range": 28,
+   "dmg": 2,
+   "leap": true,
+   "stun": 2,
+   "cd": 24
+  },
+  {
+   "id": "warsong",
+   "cls": "barbarian",
+   "sub": "howler",
+   "name": "Loud Song",
+   "text": "The whole party hits 12% harder for 8 seconds. Builds 20 Rage.",
+   "on": "self",
+   "level": 4,
+   "cd": 24,
+   "gain": 20,
+   "offGcd": true,
+   "partyBuff": true,
+   "buff": {
+    "name": "Loud Song",
+    "dur": 8,
+    "dmg": 1.12
+   }
+  },
+  {
+   "id": "earsplit",
+   "cls": "barbarian",
+   "sub": "howler",
+   "name": "Earsplitter",
+   "text": "A shout that hits everything within 9m of the target and stuns it for 2.5 seconds. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 7,
+   "range": 9,
+   "dmg": 1.4,
+   "radius": 9,
+   "stun": 2.5,
+   "cd": 26,
+   "cost": 25
+  },
+  {
+   "id": "palm",
+   "cls": "paladin",
+   "sub": "almon",
+   "name": "Laid Hands",
+   "text": "Heals your chosen ally.",
+   "on": "ally",
+   "level": 4,
+   "range": 32,
+   "heal": 0.2,
+   "cd": 12,
+   "cost": 20
+  },
+  {
+   "id": "feastday",
+   "cls": "paladin",
+   "sub": "almon",
+   "name": "Feast Day",
+   "text": "Heals the whole party for a lot.",
+   "on": "self",
+   "level": 7,
+   "healParty": 0.2,
+   "cd": 34,
+   "cost": 35
+  },
+  {
+   "id": "burnword",
+   "cls": "paladin",
+   "sub": "zealot",
+   "name": "Burning Word",
+   "text": "Hits the target and sets it alight for 8 seconds.",
+   "on": "enemy",
+   "level": 4,
+   "range": 16,
+   "dmg": 1.1,
+   "dot": {
+    "name": "Burning Word",
+    "dur": 8,
+    "dps": 0.22
+   },
+   "threat": 3,
+   "cd": 10,
+   "cost": 15
+  },
+  {
+   "id": "reckon",
+   "cls": "paladin",
+   "sub": "zealot",
+   "name": "Day of Reckoning",
+   "text": "Hits everything within 8m of the target, very hard.",
+   "on": "enemy",
+   "level": 7,
+   "range": 5,
+   "dmg": 2.8,
+   "radius": 8,
+   "threat": 3,
+   "cd": 24,
+   "cost": 35
+  },
+  {
+   "id": "behindme",
+   "cls": "paladin",
+   "sub": "sentinel",
+   "name": "Stand Behind Me",
+   "text": "Your chosen ally takes half damage for 5 seconds.",
+   "on": "ally",
+   "level": 4,
+   "range": 32,
+   "cd": 14,
+   "cost": 12,
+   "offGcd": true,
+   "buff": {
+    "name": "Stand Behind Me",
+    "dur": 5,
+    "taken": 0.5
+   }
+  },
+  {
+   "id": "unbroken",
+   "cls": "paladin",
+   "sub": "sentinel",
+   "name": "Unbroken",
+   "text": "For 5 seconds, take 70% less damage, and hurt whatever hits you.",
+   "on": "self",
+   "level": 7,
+   "cd": 36,
+   "offGcd": true,
+   "buff": {
+    "name": "Unbroken",
+    "dur": 5,
+    "taken": 0.3,
+    "thorns": 1
+   }
+  },
+  {
+   "id": "lockshields",
+   "cls": "warrior",
+   "sub": "rampart",
+   "name": "Lock Shields",
+   "text": "The whole party takes 25% less damage for 5 seconds.",
+   "on": "self",
+   "level": 4,
+   "cd": 26,
+   "cost": 18,
+   "offGcd": true,
+   "partyBuff": true,
+   "buff": {
+    "name": "Lock Shields",
+    "dur": 5,
+    "taken": 0.75
+   }
+  },
+  {
+   "id": "bristle",
+   "cls": "warrior",
+   "sub": "rampart",
+   "name": "Bristle",
+   "text": "For 8 seconds, take 25% less damage, and hurt whatever hits you.",
+   "on": "self",
+   "level": 7,
+   "cd": 28,
+   "offGcd": true,
+   "buff": {
+    "name": "Bristle",
+    "dur": 8,
+    "taken": 0.75,
+    "thorns": 0.8
+   }
+  },
+  {
+   "id": "headbutt",
+   "cls": "warrior",
+   "sub": "brawler",
+   "name": "Headbutt",
+   "text": "Hits hard and stuns for 2 seconds. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 1.6,
+   "stun": 2,
+   "threat": 3,
+   "cd": 12,
+   "cost": 18
+  },
+  {
+   "id": "lastround",
+   "cls": "warrior",
+   "sub": "brawler",
+   "name": "Last Round",
+   "text": "Hits three times as hard if the target is below 35% health.",
+   "on": "enemy",
+   "level": 7,
+   "range": 4,
+   "dmg": 1.8,
+   "execute": 3,
+   "threat": 3,
+   "cd": 18,
+   "cost": 25
+  },
+  {
+   "id": "rally",
+   "cls": "warrior",
+   "sub": "captain",
+   "name": "Rally",
+   "text": "The whole party hits 10% harder and moves 15% faster for 8 seconds.",
+   "on": "self",
+   "level": 4,
+   "cd": 26,
+   "cost": 12,
+   "offGcd": true,
+   "partyBuff": true,
+   "buff": {
+    "name": "Rally",
+    "dur": 8,
+    "dmg": 1.1,
+    "speed": 1.15
+   }
+  },
+  {
+   "id": "formup",
+   "cls": "warrior",
+   "sub": "captain",
+   "name": "Form Up",
+   "text": "Drags everything within 12m to you, hits it, and makes it attack you for 3 seconds.",
+   "on": "enemy",
+   "level": 7,
+   "range": 12,
+   "dmg": 1,
+   "radius": 12,
+   "pull": "me",
+   "taunt": 3,
+   "tauntRadius": 12,
+   "threat": 3,
+   "cd": 26
+  },
+  {
+   "id": "pocket",
+   "cls": "rogue",
+   "sub": "purse",
+   "name": "Light Fingers",
+   "text": "Hits the target and steals 35 Energy.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 0.7,
+   "gain": 35,
+   "cd": 14,
+   "offGcd": true
+  },
+  {
+   "id": "bigscore",
+   "cls": "rogue",
+   "sub": "purse",
+   "name": "The Big Score",
+   "text": "On a Cracked, Soaked or Rooted target, nearly quadruples its damage.",
+   "on": "enemy",
+   "level": 7,
+   "range": 4,
+   "dmg": 1.5,
+   "cd": 22,
+   "cost": 30,
+   "consumes": [
+    "Cracked",
+    "Soaked",
+    "Rooted"
+   ],
+   "payDmg": 4
+  },
+  {
+   "id": "redline",
+   "cls": "rogue",
+   "sub": "throat",
+   "name": "Red Line",
+   "text": "Hits the target and opens a second bleed for 8 seconds.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 0.8,
+   "dot": {
+    "name": "Red Line",
+    "dur": 8,
+    "dps": 0.25
+   },
+   "cd": 12,
+   "cost": 20
+  },
+  {
+   "id": "bleedout",
+   "cls": "rogue",
+   "sub": "throat",
+   "name": "Bleed Out",
+   "text": "Hits three times as hard if the target is below 35% health.",
+   "on": "enemy",
+   "level": 7,
+   "range": 4,
+   "dmg": 1.4,
+   "execute": 3,
+   "cd": 16,
+   "cost": 25
+  },
+  {
+   "id": "firepot",
+   "cls": "rogue",
+   "sub": "saboteur",
+   "name": "Fire Pot",
+   "text": "Throw it from up to 20m. Hits everything within 6m of the target and leaves it burning.",
+   "on": "enemy",
+   "level": 4,
+   "range": 20,
+   "dmg": 0.8,
+   "radius": 6,
+   "spread": true,
+   "dot": {
+    "name": "Fire Pot",
+    "dur": 6,
+    "dps": 0.12
+   },
+   "cd": 10,
+   "cost": 20
+  },
+  {
+   "id": "keg",
+   "cls": "rogue",
+   "sub": "saboteur",
+   "name": "Powder Keg",
+   "text": "Blows up everything within 8m of the target and stuns it for 1.5 seconds. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 7,
+   "range": 20,
+   "dmg": 2.4,
+   "radius": 8,
+   "stun": 1.5,
+   "cd": 24,
+   "cost": 30
+  },
+  {
+   "id": "balllight",
+   "cls": "weathermage",
+   "sub": "walker",
+   "name": "Ball Lightning",
+   "text": "Follows the target around for 8 seconds, shocking it. You can cast it on the run.",
+   "on": "enemy",
+   "level": 4,
+   "range": 28,
+   "dmg": 0.6,
+   "dot": {
+    "name": "Ball Lightning",
+    "dur": 8,
+    "dps": 0.25
+   },
+   "cd": 11,
+   "cost": 8,
+   "mobile": true
+  },
+  {
+   "id": "frontride",
+   "cls": "weathermage",
+   "sub": "walker",
+   "name": "Ride the Front",
+   "text": "For 6 seconds, move 40% faster and hit 25% harder.",
+   "on": "self",
+   "level": 7,
+   "cd": 26,
+   "offGcd": true,
+   "buff": {
+    "name": "Ride the Front",
+    "dur": 6,
+    "speed": 1.4,
+    "dmg": 1.25
+   }
+  },
+  {
+   "id": "skyhammer",
+   "cls": "weathermage",
+   "sub": "heavy",
+   "name": "Sky Hammer",
+   "text": "A bolt from straight above. Hits everything within 5m of the target.",
+   "on": "enemy",
+   "level": 4,
+   "range": 28,
+   "cast": 2,
+   "dmg": 2,
+   "radius": 5,
+   "cd": 12,
+   "cost": 10
+  },
+  {
+   "id": "supercell",
+   "cls": "weathermage",
+   "sub": "heavy",
+   "name": "Supercell",
+   "text": "The whole sky at once. Hits everything within 9m of the target.",
+   "on": "enemy",
+   "level": 7,
+   "range": 28,
+   "cast": 3,
+   "dmg": 3.8,
+   "radius": 9,
+   "cd": 28,
+   "cost": 22
+  },
+  {
+   "id": "coldsnap",
+   "cls": "weathermage",
+   "sub": "frost",
+   "name": "Cold Snap",
+   "text": "Freezes everything within 5m of the target for 2.5 seconds. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 4,
+   "range": 28,
+   "dmg": 0.8,
+   "radius": 5,
+   "stun": 2.5,
+   "cd": 14,
+   "cost": 10
+  },
+  {
+   "id": "whiteout",
+   "cls": "weathermage",
+   "sub": "frost",
+   "name": "Whiteout",
+   "text": "Hits everything within 9m of the target and leaves it all Rooted.",
+   "on": "enemy",
+   "level": 7,
+   "range": 28,
+   "dmg": 2,
+   "radius": 9,
+   "sets": "Rooted",
+   "spread": true,
+   "cd": 26,
+   "cost": 18
+  },
+  {
+   "id": "tantrum",
+   "cls": "duo",
+   "sub": "fuse",
+   "name": "Tantrum",
+   "text": "The fighter hits everything within 5m of the target. Winds them up.",
+   "on": "enemy",
+   "level": 4,
+   "by": "rage",
+   "tilt": 14,
+   "range": 4,
+   "dmg": 1.4,
+   "radius": 5,
+   "cd": 10
+  },
+  {
+   "id": "offleash",
+   "cls": "duo",
+   "sub": "fuse",
+   "name": "Off the Leash",
+   "text": "For 8 seconds, both of them do 30% more damage. Winds them up a little.",
+   "on": "self",
+   "level": 7,
+   "by": "rage",
+   "tilt": 8,
+   "cd": 28,
+   "offGcd": true,
+   "buff": {
+    "name": "Off the Leash",
+    "dur": 8,
+    "dmg": 1.3
+   }
+  },
+  {
+   "id": "picnic",
+   "cls": "duo",
+   "sub": "soft",
+   "name": "Picnic",
+   "text": "The healer keeps the whole party healing for 8 seconds. Calms them both down.",
+   "on": "self",
+   "level": 4,
+   "by": "rest",
+   "tilt": -12,
+   "cd": 18,
+   "partyBuff": true,
+   "buff": {
+    "name": "Picnic",
+    "dur": 8,
+    "hot": 0.018
+   }
+  },
+  {
+   "id": "holdhands",
+   "cls": "duo",
+   "sub": "soft",
+   "name": "Hold Hands",
+   "text": "Heals your chosen ally, who then takes 40% less damage for 6 seconds. Calms them a little.",
+   "on": "ally",
+   "level": 7,
+   "by": "rest",
+   "tilt": -8,
+   "range": 32,
+   "heal": 0.15,
+   "cd": 22,
+   "buff": {
+    "name": "Hold Hands",
+    "dur": 6,
+    "taken": 0.6
+   }
+  },
+  {
+   "id": "tagteam",
+   "cls": "duo",
+   "sub": "tightrope",
+   "name": "Tag Team",
+   "text": "One hits the target while the other heals whoever is most hurt. Doesn't move the meter.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 1.2,
+   "lowHeal": 0.07,
+   "cd": 8
+  },
+  {
+   "id": "timing",
+   "cls": "duo",
+   "sub": "tightrope",
+   "name": "Perfect Timing",
+   "text": "The meter goes straight to the middle, and the whole party hits 12% harder and takes 12% less damage for 6 seconds.",
+   "on": "self",
+   "level": 7,
+   "center": true,
+   "offGcd": true,
+   "cd": 32,
+   "partyBuff": true,
+   "buff": {
+    "name": "Perfect Timing",
+    "dur": 6,
+    "dmg": 1.12,
+    "taken": 0.88
+   }
+  },
+  {
+   "id": "nail",
+   "cls": "binder",
+   "name": "Drive the Nail",
+   "text": "Stabs by itself.",
+   "on": "enemy",
+   "level": 1,
+   "range": 4,
+   "dmg": 1.3,
+   "swing": 2.2,
+   "mobile": true
+  },
+  {
+   "id": "chalk",
+   "cls": "binder",
+   "name": "Chalk Seal",
+   "text": "Draws a seal under the target and holds it there. Leaves it Rooted.",
+   "on": "enemy",
+   "level": 2,
+   "range": 12,
+   "dmg": 1.1,
+   "cd": 6,
+   "cost": 8,
+   "sets": "Rooted"
+  },
+  {
+   "id": "truename",
+   "cls": "binder",
+   "name": "True Name",
+   "text": "Says it out loud. Interrupts a cast. Usable any time.",
+   "on": "enemy",
+   "level": 3,
+   "range": 12,
+   "dmg": 0.2,
+   "cd": 14,
+   "offGcd": true,
+   "interrupt": 3
+  },
+  {
+   "id": "debt",
+   "cls": "binder",
+   "name": "Call the Debt",
+   "text": "On a Cracked, Marked or Soaked target, more than doubles its damage.",
+   "on": "enemy",
+   "level": 4,
+   "range": 4,
+   "dmg": 1.7,
+   "cd": 8,
+   "cost": 14,
+   "consumes": [
+    "Cracked",
+    "Marked",
+    "Soaked"
+   ],
+   "payDmg": 2.8
+  },
+  {
+   "id": "ward",
+   "cls": "binder",
+   "name": "Soul Ward",
+   "text": "For 4 seconds, take 55% less damage.",
+   "on": "self",
+   "level": 5,
+   "cd": 22,
+   "offGcd": true,
+   "buff": {
+    "name": "Soul Ward",
+    "dur": 4,
+    "taken": 0.45
+   }
+  },
+  {
+   "id": "circle",
+   "cls": "binder",
+   "name": "Open Circle",
+   "text": "Something reaches up through the floor. Hits everything within 6m of the target.",
+   "on": "enemy",
+   "level": 6,
+   "range": 12,
+   "dmg": 1.4,
+   "cd": 8,
+   "cost": 22,
+   "radius": 6
+  },
+  {
+   "id": "renew",
+   "cls": "binder",
+   "name": "Renew the Vow",
+   "text": "Clears your Unrest. For 8 seconds, hit 20% harder.",
+   "on": "self",
+   "level": 4,
+   "sub": "fairdeal",
+   "cd": 24,
+   "offGcd": true,
+   "settle": true,
+   "buff": {
+    "name": "Vow",
+    "dur": 8,
+    "dmg": 1.2
+   }
+  },
+  {
+   "id": "letter",
+   "cls": "binder",
+   "name": "Letter of the Law",
+   "text": "One exact strike, very hard.",
+   "on": "enemy",
+   "level": 7,
+   "sub": "fairdeal",
+   "range": 4,
+   "dmg": 2.6,
+   "cd": 18,
+   "cost": 22
+  },
+  {
+   "id": "provoke",
+   "cls": "binder",
+   "name": "Provoke",
+   "text": "Hits hard, and gives you 2 Unrest.",
+   "on": "enemy",
+   "level": 4,
+   "sub": "badfaith",
+   "range": 4,
+   "dmg": 1.5,
+   "cd": 10,
+   "cost": 12,
+   "stir": 2
+  },
+  {
+   "id": "letspeak",
+   "cls": "binder",
+   "name": "Let It Speak",
+   "text": "Spends all your Unrest. Every point adds a lot of damage.",
+   "on": "enemy",
+   "level": 7,
+   "sub": "badfaith",
+   "range": 8,
+   "dmg": 1.2,
+   "cd": 16,
+   "cost": 16,
+   "vent": 0.55
+  },
+  {
+   "id": "chorus",
+   "cls": "binder",
+   "name": "Chorus",
+   "text": "They all speak at once. Hits everything within 5m of the target.",
+   "on": "enemy",
+   "level": 4,
+   "sub": "manyv",
+   "range": 8,
+   "dmg": 1.2,
+   "cd": 10,
+   "cost": 14,
+   "radius": 5
+  },
+  {
+   "id": "allatonce",
+   "cls": "binder",
+   "name": "All at Once",
+   "text": "Your pact abilities are ready again. For 6 seconds, hit 15% harder.",
+   "on": "self",
+   "level": 7,
+   "sub": "manyv",
+   "cd": 36,
+   "offGcd": true,
+   "recall": true,
+   "buff": {
+    "name": "All at Once",
+    "dur": 6,
+    "dmg": 1.15
+   }
+  },
+  {
+   "id": "girder",
+   "cls": "binder",
+   "name": "Swing the Girder",
+   "text": "A beam swung flat. Hits everything within 5m of the target.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "gantry",
+   "range": 5,
+   "dmg": 1.8,
+   "radius": 5,
+   "cd": 12,
+   "cost": 14
+  },
+  {
+   "id": "loosewheel",
+   "cls": "binder",
+   "name": "Send the Wheel",
+   "text": "Rolls a cartwheel into a target up to 20m away.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "wheelwright",
+   "range": 20,
+   "dmg": 1.7,
+   "cd": 10,
+   "cost": 10
+  },
+  {
+   "id": "dragunder",
+   "cls": "binder",
+   "name": "Drag Under",
+   "text": "Pulls it down for a moment and heals you for 8% of your health.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "reedmother",
+   "range": 8,
+   "dmg": 1.5,
+   "cd": 12,
+   "cost": 12,
+   "selfHeal": 0.08
+  },
+  {
+   "id": "shallowgrave",
+   "cls": "binder",
+   "name": "Shallow Grave",
+   "text": "Hits more than twice as hard on a target below 35% health.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "sexton",
+   "range": 4,
+   "dmg": 1.3,
+   "cd": 11,
+   "cost": 12,
+   "execute": 2.3
+  },
+  {
+   "id": "tollout",
+   "cls": "binder",
+   "name": "Toll",
+   "text": "One stroke. Hits everything within 8m of the target and stuns it for 1.5 seconds. Bosses only lose their cast.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "bellringer",
+   "range": 8,
+   "dmg": 1.2,
+   "radius": 8,
+   "stun": 1.5,
+   "cd": 16,
+   "cost": 14
+  },
+  {
+   "id": "antlerrush",
+   "cls": "binder",
+   "name": "Antler Rush",
+   "text": "Charge a target up to 18m away, head down.",
+   "on": "enemy",
+   "level": 2,
+   "pact": "stag",
+   "range": 18,
+   "dmg": 1.7,
+   "cd": 12,
+   "cost": 10,
+   "leap": true
+  }
+ ],
+ "enemies": {
+  "drudge": {
+   "name": "Mill Drudge",
+   "hp": 1,
+   "dps": 1,
+   "size": 1,
+   "abilities": []
+  },
+  "caller": {
+   "name": "Silt Caller",
+   "hp": 0.85,
+   "dps": 0.8,
+   "size": 1,
+   "abilities": [
+    {
+     "name": "Silt Bolt",
+     "kind": "bolt",
+     "cast": 2.5,
+     "cd": 5,
+     "first": 0.5,
+     "dmg": 0.14,
+     "interruptible": true,
+     "range": 22
+    }
+   ]
+  },
+  "gantry": {
+   "name": "Gantry Jack",
+   "hp": 20.0,
+   "dps": 3,
+   "size": 1.8,
+   "rank": "boss",
+   "addsAt": [
+    0.5
+   ],
+   "adds": "hound",
+   "abilities": [
+    {
+     "name": "Overhead",
+     "kind": "cone",
+     "cast": 2.4,
+     "cd": 11,
+     "first": 6,
+     "dmg": 0.7,
+     "range": 11,
+     "interruptible": false
+    },
+    {
+     "name": "Girder Toss",
+     "kind": "circle",
+     "cast": 2.4,
+     "cd": 10,
+     "first": 10,
+     "dmg": 0.55,
+     "radius": 4,
+     "range": 60,
+     "interruptible": false
+    },
+    {
+     "name": "Work Song",
+     "kind": "party",
+     "cast": 3,
+     "cd": 18,
+     "first": 15,
+     "dmg": 0.3,
+     "range": 60,
+     "interruptible": true
+    }
+   ],
+   "loot": [
+    "shoulders",
+    "weapon",
+    "offhand"
+   ]
+  },
+  "clerk": {
+   "name": "Drowned Clerk",
+   "hp": 0.7,
+   "dps": 0.8,
+   "size": 0.9,
+   "abilities": []
+  },
+  "assayer": {
+   "name": "The Assayer",
+   "hp": 23,
+   "dps": 4,
+   "size": 2.3,
+   "rank": "boss",
+   "addsAt": [
+    0.66,
+    0.33
+   ],
+   "adds": "clerk",
+   "abilities": [
+    {
+     "name": "Molten Verdict",
+     "kind": "party",
+     "cast": 3,
+     "cd": 19,
+     "first": 9,
+     "dmg": 0.38,
+     "interruptible": true,
+     "range": 60
+    },
+    {
+     "name": "Coin Press",
+     "kind": "circle",
+     "cast": 2.4,
+     "cd": 12,
+     "first": 5,
+     "dmg": 0.65,
+     "radius": 4.5,
+     "range": 60,
+     "interruptible": false
+    },
+    {
+     "name": "Sweeping Tally",
+     "kind": "cone",
+     "cast": 2.4,
+     "cd": 21,
+     "first": 16,
+     "dmg": 0.9,
+     "range": 12,
+     "interruptible": false
+    }
+   ],
+   "loot": [
+    "weapon",
+    "ring",
+    "offhand",
+    "chest",
+    "trinket"
+   ]
+  },
+  "foreman": {
+   "name": "Mill Foreman",
+   "hp": 2.6,
+   "dps": 1.8,
+   "size": 1.3,
+   "rank": "elite",
+   "abilities": [
+    {
+     "name": "Overhead",
+     "kind": "cone",
+     "cast": 2.2,
+     "cd": 9,
+     "first": 3,
+     "dmg": 0.55,
+     "range": 8,
+     "interruptible": false
+    }
+   ]
+  },
+  "siltling": {
+   "name": "Fenling",
+   "hp": 0.4,
+   "dps": 0.45,
+   "size": 0.62,
+   "abilities": []
+  },
+  "riverhand": {
+   "name": "Riverhand",
+   "hp": 0.75,
+   "dps": 0.5,
+   "size": 1.15,
+   "abilities": [
+    {
+     "name": "Drag Under",
+     "kind": "grab",
+     "cast": 1.8,
+     "cd": 14,
+     "first": 2.5,
+     "dmg": 0.05,
+     "range": 16,
+     "interruptible": true
+    }
+   ]
+  },
+  "wick": {
+   "name": "Candle Wight",
+   "hp": 0.75,
+   "dps": 0.6,
+   "size": 1,
+   "abilities": [
+    {
+     "name": "Relight",
+     "kind": "heal",
+     "cast": 2.4,
+     "cd": 9,
+     "first": 4,
+     "dmg": 0.3,
+     "range": 24,
+     "interruptible": true
+    }
+   ]
+  },
+  "bramble": {
+   "name": "Bramble Kin",
+   "hp": 1.15,
+   "dps": 0.85,
+   "size": 1.15,
+   "abilities": [
+    {
+     "name": "Thorn Patch",
+     "kind": "circle",
+     "cast": 2.2,
+     "cd": 12,
+     "first": 4,
+     "dmg": 0.32,
+     "range": 20,
+     "interruptible": false,
+     "radius": 2.6
+    }
+   ]
+  },
+  "hound": {
+   "name": "Slag Hound",
+   "hp": 0.55,
+   "dps": 0.85,
+   "size": 0.85,
+   "abilities": []
+  },
+  "warden": {
+   "name": "Bell Warden",
+   "hp": 2.6,
+   "dps": 1.6,
+   "size": 1.3,
+   "rank": "elite",
+   "abilities": [
+    {
+     "name": "Toll",
+     "kind": "party",
+     "cast": 2.8,
+     "cd": 13,
+     "first": 4,
+     "dmg": 0.2,
+     "range": 40,
+     "interruptible": true
+    },
+    {
+     "name": "Swinging Rope",
+     "kind": "cone",
+     "cast": 2.2,
+     "cd": 11,
+     "first": 8,
+     "dmg": 0.5,
+     "range": 8,
+     "interruptible": false
+    }
+   ]
+  },
+  "matriarch": {
+   "name": "Thicket Mother",
+   "hp": 2.8,
+   "dps": 1.6,
+   "size": 1.4,
+   "rank": "elite",
+   "abilities": [
+    {
+     "name": "Knot of Thorns",
+     "kind": "circle",
+     "cast": 2.2,
+     "cd": 8,
+     "first": 3,
+     "dmg": 0.5,
+     "range": 24,
+     "interruptible": false,
+     "radius": 3.5
+    }
+   ]
+  },
+  "nan": {
+   "name": "Nan Twelvetoes",
+   "hp": 4,
+   "dps": 1.9,
+   "size": 1.25,
+   "rank": "rare",
+   "abilities": [
+    {
+     "name": "Eel Pie",
+     "kind": "circle",
+     "cast": 2.2,
+     "cd": 8,
+     "first": 3,
+     "dmg": 0.5,
+     "range": 26,
+     "interruptible": false,
+     "radius": 3.5
+    },
+    {
+     "name": "Lullaby",
+     "kind": "party",
+     "cast": 2.8,
+     "cd": 15,
+     "first": 8,
+     "dmg": 0.24,
+     "range": 40,
+     "interruptible": true
+    }
+   ]
+  },
+  "tollman": {
+   "name": "The Tollman",
+   "hp": 4.4,
+   "dps": 2,
+   "size": 1.4,
+   "rank": "rare",
+   "abilities": [
+    {
+     "name": "Exact Change",
+     "kind": "cone",
+     "cast": 2.2,
+     "cd": 8,
+     "first": 3,
+     "dmg": 0.6,
+     "range": 9,
+     "interruptible": false
+    }
+   ]
+  },
+  "buck": {
+   "name": "The Pale Buck",
+   "hp": 4,
+   "dps": 2,
+   "size": 1.4,
+   "rank": "rare",
+   "abilities": [
+    {
+     "name": "Lowered Head",
+     "kind": "cone",
+     "cast": 2,
+     "cd": 8,
+     "first": 3,
+     "dmg": 0.6,
+     "range": 12,
+     "interruptible": false
+    }
+   ]
+  },
+  "wheelwright": {
+   "name": "The Wheelwright",
+   "hp": 12.5,
+   "dps": 2.6,
+   "size": 1.7,
+   "rank": "boss",
+   "loot": [
+    "legs",
+    "weapon",
+    "hands"
+   ],
+   "abilities": [
+    {
+     "name": "Spokeshave",
+     "kind": "cone",
+     "cast": 2.4,
+     "cd": 11,
+     "first": 5,
+     "dmg": 0.6,
+     "range": 10,
+     "interruptible": false
+    },
+    {
+     "name": "Loose Wheel",
+     "kind": "circle",
+     "cast": 2.4,
+     "cd": 9,
+     "first": 9,
+     "dmg": 0.5,
+     "range": 60,
+     "interruptible": false,
+     "radius": 4
+    }
+   ],
+   "addsAt": [
+    0.5
+   ],
+   "adds": "drudge"
+  },
+  "reedmother": {
+   "name": "The Reedmother",
+   "hp": 12.5,
+   "dps": 2.4,
+   "size": 1.7,
+   "rank": "boss",
+   "loot": [
+    "cloak",
+    "ring",
+    "offhand"
+   ],
+   "abilities": [
+    {
+     "name": "Drag Down",
+     "kind": "grab",
+     "cast": 2,
+     "cd": 20,
+     "first": 8,
+     "dmg": 0.05,
+     "range": 26,
+     "interruptible": true
+    },
+    {
+     "name": "Fen Breath",
+     "kind": "party",
+     "cast": 3,
+     "cd": 17,
+     "first": 13,
+     "dmg": 0.26,
+     "range": 60,
+     "interruptible": true
+    },
+    {
+     "name": "Sinkhole",
+     "kind": "circle",
+     "cast": 2.4,
+     "cd": 10,
+     "first": 5,
+     "dmg": 0.5,
+     "range": 60,
+     "interruptible": false,
+     "radius": 4
+    }
+   ],
+   "addsAt": [
+    0.6,
+    0.3
+   ],
+   "adds": "siltling"
+  },
+  "sexton": {
+   "name": "Sexton Marl",
+   "hp": 13.1,
+   "dps": 2.5,
+   "size": 1.6,
+   "rank": "boss",
+   "loot": [
+    "head",
+    "trinket",
+    "chest"
+   ],
+   "abilities": [
+    {
+     "name": "Fresh Grave",
+     "kind": "circle",
+     "cast": 2.2,
+     "cd": 8,
+     "first": 4,
+     "dmg": 0.55,
+     "range": 60,
+     "interruptible": false,
+     "radius": 4
+    },
+    {
+     "name": "Last Rites",
+     "kind": "party",
+     "cast": 3,
+     "cd": 18,
+     "first": 10,
+     "dmg": 0.3,
+     "range": 60,
+     "interruptible": true
+    }
+   ],
+   "addsAt": [
+    0.5
+   ],
+   "adds": "wick"
+  },
+  "bellringer": {
+   "name": "The Bellringer",
+   "hp": 16.2,
+   "dps": 2.9,
+   "size": 1.8,
+   "rank": "boss",
+   "loot": [
+    "hands",
+    "shoulders",
+    "chest"
+   ],
+   "abilities": [
+    {
+     "name": "Great Toll",
+     "kind": "party",
+     "cast": 3,
+     "cd": 15,
+     "first": 6,
+     "dmg": 0.32,
+     "range": 60,
+     "interruptible": true
+    },
+    {
+     "name": "Clapper",
+     "kind": "cone",
+     "cast": 2.4,
+     "cd": 11,
+     "first": 10,
+     "dmg": 0.75,
+     "range": 11,
+     "interruptible": false
+    }
+   ],
+   "addsAt": [
+    0.5
+   ],
+   "adds": "drudge"
+  },
+  "stag": {
+   "name": "The Hollow Stag",
+   "hp": 16.2,
+   "dps": 3,
+   "size": 1.9,
+   "rank": "boss",
+   "loot": [
+    "feet",
+    "trinket",
+    "legs"
+   ],
+   "abilities": [
+    {
+     "name": "Antler Sweep",
+     "kind": "cone",
+     "cast": 2.2,
+     "cd": 9,
+     "first": 5,
+     "dmg": 0.7,
+     "range": 13,
+     "interruptible": false
+    },
+    {
+     "name": "Falling Boughs",
+     "kind": "circle",
+     "cast": 2.3,
+     "cd": 8,
+     "first": 8,
+     "dmg": 0.5,
+     "range": 60,
+     "interruptible": false,
+     "radius": 4.5
+    }
+   ],
+   "addsAt": [
+    0.5
+   ],
+   "adds": "bramble"
+  }
+ },
+ "world": {
+  "center": [
+   0,
+   -38
+  ],
+  "radius": 190,
+  "spawn": [
+   3,
+   122
+  ],
+  "places": [
+   {
+    "name": "the inn",
+    "at": [
+     0,
+     126
+    ]
+   },
+   {
+    "name": "the stone bridge",
+    "at": [
+     0,
+     98
+    ]
+   }
+  ],
+  "npc": {
+   "name": "Oda, innkeeper",
+   "at": [
+    -4,
+    119
+   ]
+  },
+  "hills": [
+   [
+    0,
+    126,
+    11,
+    26,
+    4.2
+   ],
+   [
+    4,
+    38,
+    30,
+    48,
+    3
+   ],
+   [
+    -100,
+    48,
+    34,
+    52,
+    2.2
+   ],
+   [
+    104,
+    42,
+    30,
+    46,
+    0.8
+   ],
+   [
+    0,
+    -172,
+    150,
+    176,
+    7
+   ],
+   [
+    96,
+    -64,
+    32,
+    46,
+    9
+   ],
+   [
+    -98,
+    -62,
+    32,
+    46,
+    8.6
+   ],
+   [
+    0,
+    -182,
+    92,
+    114,
+    14
+   ],
+   [
+    0,
+    -182,
+    25,
+    46,
+    21
+   ],
+   [
+    48,
+    8,
+    6,
+    20,
+    3
+   ],
+   [
+    -46,
+    6,
+    7,
+    22,
+    3.5
+   ],
+   [
+    -30,
+    70,
+    5,
+    16,
+    2
+   ],
+   [
+    40,
+    72,
+    6,
+    18,
+    2.4
+   ]
+  ],
+  "water": -0.4,
+  "river": {
+   "z": 98,
+   "bend": 0.0011,
+   "half": 4.5,
+   "depth": 1.2,
+   "bridge": 2.6
+  },
+  "solids": [
+   [
+    -9,
+    130,
+    5
+   ],
+   [
+    11,
+    131,
+    3
+   ],
+   [
+    -122,
+    40,
+    4
+   ],
+   [
+    120,
+    -86,
+    4
+   ],
+   [
+    -119,
+    -84,
+    1.4
+   ],
+   [
+    24,
+    112,
+    1
+   ],
+   [
+    -22,
+    108,
+    1
+   ],
+   [
+    36,
+    86,
+    1.2
+   ],
+   [
+    -50,
+    64,
+    1.5
+   ],
+   [
+    60,
+    60,
+    1.5
+   ],
+   [
+    -46,
+    20,
+    1.1
+   ],
+   [
+    52,
+    14,
+    1.4
+   ],
+   [
+    -30,
+    -30,
+    1.3
+   ],
+   [
+    48,
+    -46,
+    1.1
+   ],
+   [
+    -62,
+    -28,
+    1.5
+   ],
+   [
+    60,
+    -30,
+    1.2
+   ],
+   [
+    -20,
+    -66,
+    1.4
+   ],
+   [
+    24,
+    -78,
+    1.2
+   ],
+   [
+    -34,
+    -94,
+    1.6
+   ],
+   [
+    70,
+    -94,
+    1.3
+   ],
+   [
+    76,
+    -120,
+    1.5
+   ],
+   [
+    30,
+    -140,
+    1.4
+   ],
+   [
+    -84,
+    -112,
+    1.5
+   ],
+   [
+    -20,
+    -128,
+    1.1
+   ],
+   [
+    -76,
+    -158,
+    1.8
+   ],
+   [
+    -40,
+    -160,
+    1.3
+   ],
+   [
+    132,
+    38,
+    1.1
+   ],
+   [
+    88,
+    60,
+    1.2
+   ],
+   [
+    -78,
+    70,
+    1.3
+   ],
+   [
+    -128,
+    66,
+    1.2
+   ]
+  ],
+  "arena": {
+   "at": [
+    0,
+    -182
+   ],
+   "radius": 22,
+   "pillars": 14
+  },
+  "areas": [
+   {
+    "id": "fen",
+    "name": "the Reed Fen",
+    "text": "Low, wet and full of hands. The first place to go under.",
+    "at": [
+     104,
+     42
+    ],
+    "radius": 36,
+    "camps": [
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       78,
+       56
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       82,
+       36
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       98,
+       60
+      ]
+     },
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       100,
+       40
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "caller"
+      ],
+      "at": [
+       116,
+       54
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       104,
+       20
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "riverhand"
+      ],
+      "at": [
+       126,
+       44
+      ]
+     },
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "siltling",
+       "caller"
+      ],
+      "at": [
+       116,
+       80
+      ]
+     },
+     {
+      "mobs": [
+       "riverhand",
+       "siltling"
+      ],
+      "at": [
+       79,
+       11
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller",
+       "siltling"
+      ],
+      "at": [
+       134,
+       68
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "caller"
+      ],
+      "at": [
+       94,
+       80
+      ]
+     },
+     {
+      "mobs": [
+       "siltling",
+       "siltling",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       143,
+       34
+      ]
+     }
+    ],
+    "boss": "reedmother",
+    "bossAt": [
+     118,
+     26
+    ]
+   },
+   {
+    "id": "mill",
+    "name": "the Broken Mill",
+    "text": "Drudges still turning up for work. Straightforward, and good practice.",
+    "at": [
+     -100,
+     48
+    ],
+    "radius": 36,
+    "camps": [
+     {
+      "mobs": [
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -74,
+       60
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       -80,
+       42
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -94,
+       64
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -98,
+       44
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "drudge"
+      ],
+      "at": [
+       -110,
+       58
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "caller",
+       "caller"
+      ],
+      "at": [
+       -94,
+       24
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "caller"
+      ],
+      "at": [
+       -120,
+       48
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       -110,
+       86
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -72,
+       20
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller"
+      ],
+      "at": [
+       -88,
+       86
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -140,
+       49
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "caller",
+       "drudge"
+      ],
+      "at": [
+       -61,
+       40
+      ]
+     }
+    ],
+    "boss": "wheelwright",
+    "bossAt": [
+     -114,
+     32
+    ]
+   },
+   {
+    "id": "graves",
+    "name": "the Long Graves",
+    "text": "The wights mend each other. Stop that first.",
+    "at": [
+     4,
+     38
+    ],
+    "radius": 28,
+    "camps": [
+     {
+      "mobs": [
+       "clerk",
+       "clerk"
+      ],
+      "at": [
+       -12,
+       48
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "wick"
+      ],
+      "at": [
+       18,
+       48
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "wick"
+      ],
+      "at": [
+       -10,
+       32
+      ]
+     },
+     {
+      "mobs": [
+       "wick",
+       "wick",
+       "clerk"
+      ],
+      "at": [
+       19,
+       30
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "clerk"
+      ],
+      "at": [
+       4,
+       38
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "wick"
+      ],
+      "at": [
+       2,
+       70
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "clerk"
+      ],
+      "at": [
+       36,
+       42
+      ]
+     },
+     {
+      "mobs": [
+       "wick",
+       "caller"
+      ],
+      "at": [
+       -28,
+       39
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "wick"
+      ],
+      "at": [
+       -19,
+       17
+      ]
+     }
+    ],
+    "boss": "sexton",
+    "bossAt": [
+     4,
+     20
+    ]
+   },
+   {
+    "id": "tower",
+    "name": "the Leaning Tower",
+    "text": "The bell hits everyone in earshot. Bring someone who can interrupt.",
+    "at": [
+     96,
+     -64
+    ],
+    "radius": 34,
+    "camps": [
+     {
+      "mobs": [
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       72,
+       -50
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller",
+       "drudge"
+      ],
+      "at": [
+       76,
+       -72
+      ]
+     },
+     {
+      "mobs": [
+       "warden",
+       "drudge"
+      ],
+      "at": [
+       92,
+       -50
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       92,
+       -70
+      ]
+     },
+     {
+      "mobs": [
+       "warden",
+       "caller"
+      ],
+      "at": [
+       112,
+       -54
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "wick",
+       "drudge"
+      ],
+      "at": [
+       98,
+       -88
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "wick"
+      ],
+      "at": [
+       107,
+       -28
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller"
+      ],
+      "at": [
+       133,
+       -64
+      ]
+     },
+     {
+      "mobs": [
+       "warden",
+       "caller",
+       "drudge"
+      ],
+      "at": [
+       79,
+       -97
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       86,
+       -28
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "wick",
+       "caller"
+      ],
+      "at": [
+       125,
+       -39
+      ]
+     }
+    ],
+    "boss": "bellringer",
+    "bossAt": [
+     106,
+     -78
+    ]
+   },
+   {
+    "id": "oak",
+    "name": "the Dead Oak",
+    "text": "Things growing where nothing should. Keep moving.",
+    "at": [
+     -98,
+     -62
+    ],
+    "radius": 34,
+    "camps": [
+     {
+      "mobs": [
+       "bramble",
+       "bramble"
+      ],
+      "at": [
+       -74,
+       -48
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       -78,
+       -70
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "bramble",
+       "caller"
+      ],
+      "at": [
+       -94,
+       -48
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "bramble"
+      ],
+      "at": [
+       -98,
+       -68
+      ]
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       -114,
+       -52
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       -94,
+       -88
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "hound"
+      ],
+      "at": [
+       -108,
+       -26
+      ]
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "bramble"
+      ],
+      "at": [
+       -136,
+       -61
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "bramble",
+       "caller"
+      ],
+      "at": [
+       -83,
+       -29
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "hound"
+      ],
+      "at": [
+       -71,
+       -88
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "bramble",
+       "bramble"
+      ],
+      "at": [
+       -61,
+       -62
+      ]
+     }
+    ],
+    "boss": "stag",
+    "bossAt": [
+     -108,
+     -76
+    ]
+   },
+   {
+    "id": "quarry",
+    "name": "the High Quarry",
+    "text": "Optional, and the hardest hitting of the six.",
+    "at": [
+     -52,
+     -138
+    ],
+    "radius": 30,
+    "camps": [
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       -34,
+       -128
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "foreman"
+      ],
+      "at": [
+       -38,
+       -146
+      ]
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "foreman"
+      ],
+      "at": [
+       -54,
+       -126
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "caller",
+       "caller"
+      ],
+      "at": [
+       -52,
+       -144
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "foreman"
+      ],
+      "at": [
+       -70,
+       -132
+      ]
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "caller"
+      ],
+      "at": [
+       -54,
+       -104
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "hound"
+      ],
+      "at": [
+       -19,
+       -145
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       -53,
+       -170
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "foreman",
+       "hound"
+      ],
+      "at": [
+       -38,
+       -111
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       -69,
+       -112
+      ]
+     }
+    ],
+    "boss": "gantry",
+    "bossAt": [
+     -64,
+     -148
+    ]
+   },
+   {
+    "id": "mint",
+    "name": "the Mint",
+    "text": "The Assayer has been counting how many of you there are.",
+    "at": [
+     0,
+     -182
+    ],
+    "radius": 26,
+    "camps": [],
+    "boss": "assayer",
+    "bossAt": [
+     0,
+     -186
+    ],
+    "needs": 3
+   },
+   {
+    "id": "road",
+    "name": "the river road",
+    "text": "",
+    "at": [
+     -4,
+     74
+    ],
+    "radius": 30,
+    "camps": [
+     {
+      "mobs": [
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -26,
+       78
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "caller"
+      ],
+      "at": [
+       16,
+       76
+      ]
+     },
+     {
+      "mobs": [
+       "drudge"
+      ],
+      "at": [
+       -2,
+       82
+      ]
+     },
+     {
+      "mobs": [
+       "nan",
+       "siltling",
+       "siltling"
+      ],
+      "at": [
+       -38,
+       70
+      ],
+      "rare": true
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       -8,
+       41
+      ]
+     }
+    ]
+   },
+   {
+    "id": "slope",
+    "name": "the long slope",
+    "text": "",
+    "at": [
+     0,
+     -22
+    ],
+    "radius": 34,
+    "camps": [
+     {
+      "mobs": [
+       "drudge",
+       "caller",
+       "drudge"
+      ],
+      "at": [
+       -22,
+       -14
+      ]
+     },
+     {
+      "mobs": [
+       "clerk",
+       "clerk",
+       "caller"
+      ],
+      "at": [
+       22,
+       -16
+      ]
+     },
+     {
+      "mobs": [
+       "foreman",
+       "drudge"
+      ],
+      "at": [
+       0,
+       -32
+      ]
+     },
+     {
+      "mobs": [
+       "tollman"
+      ],
+      "at": [
+       36,
+       -34
+      ],
+      "rare": true
+     },
+     {
+      "mobs": [
+       "drudge",
+       "clerk",
+       "clerk"
+      ],
+      "at": [
+       3,
+       15
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "drudge",
+       "drudge"
+      ],
+      "at": [
+       11,
+       -57
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ridge",
+    "name": "the ridge",
+    "text": "",
+    "at": [
+     30,
+     -112
+    ],
+    "radius": 40,
+    "camps": [
+     {
+      "mobs": [
+       "hound",
+       "hound",
+       "caller"
+      ],
+      "at": [
+       6,
+       -94
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "caller",
+       "warden"
+      ],
+      "at": [
+       40,
+       -108
+      ]
+     },
+     {
+      "mobs": [
+       "bramble",
+       "bramble",
+       "hound"
+      ],
+      "at": [
+       60,
+       -98
+      ]
+     },
+     {
+      "mobs": [
+       "matriarch",
+       "bramble"
+      ],
+      "at": [
+       24,
+       -130
+      ]
+     },
+     {
+      "mobs": [
+       "buck",
+       "hound",
+       "hound"
+      ],
+      "at": [
+       64,
+       -130
+      ],
+      "rare": true
+     },
+     {
+      "mobs": [
+       "hound",
+       "hound"
+      ],
+      "at": [
+       2,
+       -146
+      ]
+     },
+     {
+      "mobs": [
+       "caller",
+       "bramble"
+      ],
+      "at": [
+       48,
+       -74
+      ]
+     },
+     {
+      "mobs": [
+       "drudge",
+       "drudge",
+       "warden"
+      ],
+      "at": [
+       49,
+       -151
+      ]
+     }
+    ]
+   }
+  ],
+  "fires": [
+   {
+    "name": "the inn",
+    "at": [
+     3,
+     122
+    ]
+   },
+   {
+    "name": "the plateau fire",
+    "at": [
+     6,
+     -40
+    ]
+   },
+   {
+    "name": "the upper fire",
+    "at": [
+     8,
+     -104
+    ]
+   }
+  ]
+ },
+ "bots": {
+  "react": 0.45,
+  "miss": 0.12
+ },
+ "match": {
+  "alone": {
+   "hp": 0.32,
+   "dps": 0.12,
+   "boss": 0.78
+  },
+  "crowd": {
+   "from": 4,
+   "max": 8,
+   "hp": 1.3
+  },
+  "drown": [
+   210,
+   60
+  ],
+  "drownLevel": 26,
+  "grow": {
+   "hp": 0.05,
+   "dmg": 0.05
+  },
+  "wake": 62,
+  "rare": 0.35,
+  "tides": [
+   {
+    "after": 1,
+    "warn": 120,
+    "rise": 180,
+    "water": 5.2
+   },
+   {
+    "after": 3,
+    "warn": 120,
+    "rise": 180,
+    "water": 11.8
+   }
+  ],
+  "worn": {
+   "each": 0.07,
+   "least": 0.55
+  }
+ },
+ "relics": [
+  {
+   "id": "edge",
+   "name": "Whetted Coin",
+   "text": "The whole party deals 12% more damage",
+   "mods": {
+    "dmg": 0.12
+   },
+   "strong": true
+  },
+  {
+   "id": "heart",
+   "name": "Miller's Loaf",
+   "text": "The whole party has 15% more health",
+   "mods": {
+    "hp": 0.15
+   },
+   "strong": true
+  },
+  {
+   "id": "quick",
+   "name": "Running Water",
+   "text": "The whole party acts 8% faster",
+   "mods": {
+    "haste": 0.08
+   }
+  },
+  {
+   "id": "hide",
+   "name": "Wet Leather",
+   "text": "The whole party takes 10% less damage",
+   "mods": {
+    "taken": -0.1
+   },
+   "strong": true
+  },
+  {
+   "id": "wick",
+   "name": "Borrowed Candle",
+   "text": "The whole party regains its resource 20% faster",
+   "mods": {
+    "regen": 0.2
+   }
+  },
+  {
+   "id": "boots",
+   "name": "Dry Boots",
+   "text": "Shallow water doesn't slow the party, and deep water hurts it half as much",
+   "mods": {
+    "wader": 1
+   }
+  },
+  {
+   "id": "knot",
+   "name": "Good Knot",
+   "text": "The whole party's combos hit 20% harder",
+   "mods": {
+    "combo": 0.2
+   }
+  },
+  {
+   "id": "sluice",
+   "name": "Sluice Key",
+   "text": "The next flood's warning is 1 minute longer",
+   "mods": {
+    "sluice": 60
+   }
+  },
+  {
+   "id": "magpie",
+   "name": "Magpie's Eye",
+   "text": "Storied pieces are 5 points more likely",
+   "mods": {
+    "magpie": 0.05
+   }
+  }
+ ],
+ "trees": {
+  "ranger": {
+   "branches": [
+    {
+     "root": "skirm",
+     "mid": [
+      "rollmore",
+      "runq"
+     ],
+     "keystones": [
+      "k_still",
+      "k_wolf"
+     ]
+    },
+    {
+     "root": "sharps",
+     "mid": [
+      "sharp",
+      "overdraw"
+     ],
+     "keystones": [
+      "k_woods",
+      "k_glass"
+     ]
+    },
+    {
+     "root": "trapper",
+     "mid": [
+      "t_teeth",
+      "t_spare"
+     ],
+     "keystones": [
+      "k_bait",
+      "k_patient"
+     ]
+    }
+   ],
+   "six": [
+    "snapfall",
+    "linger"
+   ],
+   "eight": [
+    "loud",
+    "tough"
+   ]
+  },
+  "druid": {
+   "branches": [
+    {
+     "root": "garden",
+     "mid": [
+      "walkmend",
+      "snap"
+     ],
+     "keystones": [
+      "k_growth",
+      "k_bark"
+     ]
+    },
+    {
+     "root": "wildh",
+     "mid": [
+      "spill",
+      "strangle"
+     ],
+     "keystones": [
+      "k_seed",
+      "k_season"
+     ]
+    },
+    {
+     "root": "warden",
+     "mid": [
+      "w_thick",
+      "w_thorn"
+     ],
+     "keystones": [
+      "k_heart",
+      "k_shallow"
+     ]
+    }
+   ],
+   "six": [
+    "verdict",
+    "linger"
+   ],
+   "eight": [
+    "tough",
+    "fast"
+   ]
+  },
+  "barbarian": {
+   "branches": [
+    {
+     "root": "reaver",
+     "mid": [
+      "cheap",
+      "round"
+     ],
+     "keystones": [
+      "k_angry",
+      "k_blood"
+     ]
+    },
+    {
+     "root": "headh",
+     "mid": [
+      "feast",
+      "follow"
+     ],
+     "keystones": [
+      "k_corner",
+      "k_reckless"
+     ]
+    },
+    {
+     "root": "howler",
+     "mid": [
+      "h_encore",
+      "h_march"
+     ],
+     "keystones": [
+      "k_loudest",
+      "k_pack"
+     ]
+    }
+   ],
+   "six": [
+    "lung",
+    "fast"
+   ],
+   "eight": [
+    "tough",
+    "strong"
+   ]
+  },
+  "paladin": {
+   "branches": [
+    {
+     "root": "almon",
+     "mid": [
+      "grace",
+      "vigil"
+     ],
+     "keystones": [
+      "k_hand",
+      "k_stone"
+     ]
+    },
+    {
+     "root": "zealot",
+     "mid": [
+      "fire",
+      "throw"
+     ],
+     "keystones": [
+      "k_crusade",
+      "k_judge"
+     ]
+    },
+    {
+     "root": "sentinel",
+     "mid": [
+      "s_both",
+      "s_quick"
+     ],
+     "keystones": [
+      "k_living",
+      "k_answer"
+     ]
+    }
+   ],
+   "six": [
+    "choir",
+    "sharpw"
+   ],
+   "eight": [
+    "tough",
+    "well"
+   ]
+  },
+  "warrior": {
+   "branches": [
+    {
+     "root": "rampart",
+     "mid": [
+      "crowd",
+      "feed"
+     ],
+     "keystones": [
+      "k_wall",
+      "k_chain"
+     ]
+    },
+    {
+     "root": "brawler",
+     "mid": [
+      "wide",
+      "after"
+     ],
+     "keystones": [
+      "k_down",
+      "k_good"
+     ]
+    },
+    {
+     "root": "captain",
+     "mid": [
+      "c_louder",
+      "c_dig"
+     ],
+     "keystones": [
+      "k_front",
+      "k_nobody"
+     ]
+    }
+   ],
+   "six": [
+    "bell",
+    "linger"
+   ],
+   "eight": [
+    "tough",
+    "fast"
+   ]
+  },
+  "rogue": {
+   "branches": [
+    {
+     "root": "purse",
+     "mid": [
+      "leech",
+      "dip"
+     ],
+     "keystones": [
+      "k_opp",
+      "k_once"
+     ]
+    },
+    {
+     "root": "throat",
+     "mid": [
+      "spread",
+      "hands"
+     ],
+     "keystones": [
+      "k_thin",
+      "k_personal"
+     ]
+    },
+    {
+     "root": "saboteur",
+     "mid": [
+      "b_wick",
+      "b_tar"
+     ],
+     "keystones": [
+      "k_bang",
+      "k_smoke"
+     ]
+    }
+   ],
+   "six": [
+    "whirl",
+    "ghost"
+   ],
+   "eight": [
+    "jabs",
+    "fast"
+   ]
+  },
+  "weathermage": {
+   "branches": [
+    {
+     "root": "walker",
+     "mid": [
+      "ember",
+      "gust"
+     ],
+     "keystones": [
+      "k_eye",
+      "k_candle"
+     ]
+    },
+    {
+     "root": "heavy",
+     "mid": [
+      "storm",
+      "flash"
+     ],
+     "keystones": [
+      "k_over",
+      "k_wallc"
+     ]
+    },
+    {
+     "root": "frost",
+     "mid": [
+      "f_ice",
+      "f_hard"
+     ],
+     "keystones": [
+      "k_glacier",
+      "k_brittle"
+     ]
+    }
+   ],
+   "six": [
+    "again",
+    "linger"
+   ],
+   "eight": [
+    "tough",
+    "strong"
+   ]
+  },
+  "duo": {
+   "branches": [
+    {
+     "root": "fuse",
+     "mid": [
+      "redder",
+      "rip"
+     ],
+     "keystones": [
+      "k_filter",
+      "k_teeth"
+     ]
+    },
+    {
+     "root": "soft",
+     "mid": [
+      "walkoff",
+      "kind"
+     ],
+     "keystones": [
+      "k_keel",
+      "k_hen"
+     ]
+    },
+    {
+     "root": "tightrope",
+     "mid": [
+      "d_quick",
+      "d_both"
+     ],
+     "keystones": [
+      "k_two",
+      "k_net"
+     ]
+    }
+   ],
+   "six": [
+    "bad",
+    "truce"
+   ],
+   "eight": [
+    "nope",
+    "fast"
+   ]
+  },
+  "binder": {
+   "branches": [
+    {
+     "root": "fairdeal",
+     "mid": [
+      "fd_quick",
+      "fd_two"
+     ],
+     "keystones": [
+      "k_saint",
+      "k_notary"
+     ]
+    },
+    {
+     "root": "badfaith",
+     "mid": [
+      "bf_worse",
+      "bf_feed"
+     ],
+     "keystones": [
+      "k_possessed",
+      "k_collateral"
+     ]
+    },
+    {
+     "root": "manyv",
+     "mid": [
+      "mv_loud",
+      "mv_soon"
+     ],
+     "keystones": [
+      "k_crowded",
+      "k_quorum"
+     ]
+    }
+   ],
+   "six": [
+    "wideseal",
+    "linger"
+   ],
+   "eight": [
+    "tough",
+    "strong"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "skirm",
+   "name": "Skirmisher",
+   "text": "Move 12% faster, and Loose hits everything within 4m of the target. Loose hits 10% softer.",
+   "ability": "loose",
+   "set": {
+    "radius": 4,
+    "dmg": 1.13
+   },
+   "mods": {
+    "speed": 0.12
+   }
+  },
+  {
+   "id": "rollmore",
+   "name": "Keep Rolling",
+   "text": "Tumble is ready every 5 seconds.",
+   "ability": "tumble",
+   "set": {
+    "cd": 5
+   }
+  },
+  {
+   "id": "runq",
+   "name": "Running Quarry",
+   "text": "Quarry marks everything within 6m of the target.",
+   "ability": "quarry",
+   "set": {
+    "radius": 6,
+    "spread": true
+   }
+  },
+  {
+   "id": "k_still",
+   "name": "Never Stand Still",
+   "text": "Move 20% faster and act 18% faster. Deal 8% less damage.",
+   "mods": {
+    "speed": 0.2,
+    "haste": 0.18,
+    "dmg": -0.08
+   }
+  },
+  {
+   "id": "k_wolf",
+   "name": "Lone Wolf",
+   "text": "Heal for 6% of the damage you deal. Healing on you is 40% weaker.",
+   "mods": {
+    "leech": 0.06,
+    "healed": -0.4
+   }
+  },
+  {
+   "id": "sharps",
+   "name": "Sharpshooter",
+   "text": "Loose fires every 3.6 seconds and only while you stand still. Each shot hits more than twice as hard.",
+   "ability": "loose",
+   "set": {
+    "swing": 3.6,
+    "mobile": null,
+    "dmg": 2.95
+   }
+  },
+  {
+   "id": "sharp",
+   "name": "Clean Again",
+   "text": "Clean Shot's combo makes it ready again at once.",
+   "ability": "cleanshot",
+   "set": {
+    "payReset": true
+   }
+  },
+  {
+   "id": "overdraw",
+   "name": "Overdraw",
+   "text": "Clean Shot takes 2 seconds to line up, and its combo hits far harder.",
+   "ability": "cleanshot",
+   "set": {
+    "cast": 2,
+    "payDmg": 7.5
+   }
+  },
+  {
+   "id": "k_woods",
+   "name": "Alone in the Woods",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard.",
+   "mods": {
+    "own": 1,
+    "combo": -0.3
+   }
+  },
+  {
+   "id": "k_glass",
+   "name": "Glass Arrow",
+   "text": "Deal 45% more damage. Lose 35% of your health.",
+   "mods": {
+    "dmg": 0.45,
+    "hp": -0.35
+   }
+  },
+  {
+   "id": "snapfall",
+   "name": "Quick Draw",
+   "text": "Arrowfall is instant.",
+   "ability": "arrowfall",
+   "set": {
+    "cast": null
+   }
+  },
+  {
+   "id": "linger",
+   "name": "Long Mark",
+   "text": "Setups you place last 4 seconds longer.",
+   "mods": {
+    "setup": 4
+   }
+  },
+  {
+   "id": "loud",
+   "name": "Loud Arrow",
+   "text": "Hush Arrow is ready every 8 seconds.",
+   "ability": "hush",
+   "set": {
+    "cd": 8
+   }
+  },
+  {
+   "id": "tough",
+   "name": "Thick Skin",
+   "text": "Gain 20% more health.",
+   "mods": {
+    "hp": 0.2
+   }
+  },
+  {
+   "id": "garden",
+   "name": "Gardener",
+   "text": "Moss grows on the whole party at once. It costs more than twice as much.",
+   "ability": "moss",
+   "set": {
+    "partyBuff": true,
+    "cost": 14
+   }
+  },
+  {
+   "id": "walkmend",
+   "name": "Walking Roots",
+   "text": "Cast Sap while moving.",
+   "ability": "sap",
+   "set": {
+    "mobile": true
+   }
+  },
+  {
+   "id": "snap",
+   "name": "Early Spring",
+   "text": "Bloom is instant.",
+   "ability": "bloom",
+   "set": {
+    "cast": null
+   }
+  },
+  {
+   "id": "k_growth",
+   "name": "Old Growth",
+   "text": "Heal for 45% more. Deal half damage.",
+   "mods": {
+    "heal": 0.45,
+    "dmg": -0.5
+   }
+  },
+  {
+   "id": "k_bark",
+   "name": "Walking Tree",
+   "text": "40% more health and 15% less damage taken. Move 15% slower.",
+   "mods": {
+    "hp": 0.4,
+    "taken": -0.15,
+    "speed": -0.15
+   }
+  },
+  {
+   "id": "wildh",
+   "name": "Wildheart",
+   "text": "Fight as much as you heal. Deal 150% more damage. Heal for 25% less.",
+   "mods": {
+    "dmg": 1.5,
+    "heal": -0.25
+   }
+  },
+  {
+   "id": "spill",
+   "name": "Sweet Thorns",
+   "text": "Thornlash also heals your most hurt ally.",
+   "ability": "thornlash",
+   "set": {
+    "lowHeal": 0.05
+   }
+  },
+  {
+   "id": "strangle",
+   "name": "Strangler",
+   "text": "Snareroot also chokes the target for 10 seconds.",
+   "ability": "snare",
+   "set": {
+    "dot": {
+     "name": "Choking",
+     "dur": 10,
+     "dps": 0.35
+    }
+   }
+  },
+  {
+   "id": "k_seed",
+   "name": "Self-Seeding",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Reap's combo also deals heavy damage.",
+   "ability": "reap",
+   "set": {
+    "payDmg": 4
+   },
+   "mods": {
+    "own": 1
+   }
+  },
+  {
+   "id": "k_season",
+   "name": "Bad Season",
+   "text": "Heal for 8% of the damage you deal. Take 15% more damage.",
+   "mods": {
+    "leech": 0.08,
+    "taken": 0.15
+   }
+  },
+  {
+   "id": "verdict",
+   "name": "Good Harvest",
+   "text": "Reap's combo heals twice as much and is ready again at once.",
+   "ability": "reap",
+   "set": {
+    "payHeal": 0.44,
+    "payReset": true
+   }
+  },
+  {
+   "id": "fast",
+   "name": "Light Feet",
+   "text": "Move 12% faster and act 6% faster.",
+   "mods": {
+    "speed": 0.12,
+    "haste": 0.06
+   }
+  },
+  {
+   "id": "reaver",
+   "name": "Reaver",
+   "text": "Hack hits everything within 4m of the target. Hack hits 15% softer.",
+   "ability": "hack",
+   "set": {
+    "radius": 4,
+    "dmg": 0.88
+   }
+  },
+  {
+   "id": "cheap",
+   "name": "Light on Your Feet",
+   "text": "Windmill costs half as much Rage.",
+   "ability": "windmill",
+   "set": {
+    "cost": 20
+   }
+  },
+  {
+   "id": "round",
+   "name": "Roundabout",
+   "text": "Windmill heals you for 6% of your health.",
+   "ability": "windmill",
+   "set": {
+    "selfHeal": 0.06
+   }
+  },
+  {
+   "id": "k_angry",
+   "name": "Too Angry to Die",
+   "text": "Heal for 9% of the damage you deal. Take 15% more damage.",
+   "mods": {
+    "leech": 0.09,
+    "taken": 0.15
+   }
+  },
+  {
+   "id": "k_blood",
+   "name": "Blood Price",
+   "text": "Abilities cost health instead of Rage. Deal 25% more damage.",
+   "mods": {
+    "blood": 1,
+    "dmg": 0.25
+   }
+  },
+  {
+   "id": "headh",
+   "name": "Headhunter",
+   "text": "Pounce is ready every 6 seconds and leaves the target Cracked.",
+   "ability": "pounce",
+   "set": {
+    "cd": 6,
+    "sets": "Cracked"
+   }
+  },
+  {
+   "id": "feast",
+   "name": "Big Appetite",
+   "text": "Big Finish's combo heals you for 25% of your health.",
+   "ability": "finish",
+   "set": {
+    "paySelf": 0.25
+   }
+  },
+  {
+   "id": "follow",
+   "name": "Follow Through",
+   "text": "Big Finish's combo makes it ready again at once.",
+   "ability": "finish",
+   "set": {
+    "payReset": true
+   }
+  },
+  {
+   "id": "k_corner",
+   "name": "Cornered",
+   "text": "Deal more damage the lower your health, up to 80%. Healing on you is 25% weaker.",
+   "mods": {
+    "desperate": 0.8,
+    "healed": -0.25
+   }
+  },
+  {
+   "id": "k_reckless",
+   "name": "Nothing to Lose",
+   "text": "Deal 55% more damage. Lose 35% of your health.",
+   "mods": {
+    "dmg": 0.55,
+    "hp": -0.35
+   }
+  },
+  {
+   "id": "lung",
+   "name": "Good Lungs",
+   "text": "Bellow is ready every 7 seconds.",
+   "ability": "bellow",
+   "set": {
+    "cd": 7
+   }
+  },
+  {
+   "id": "strong",
+   "name": "Heavy Hand",
+   "text": "Deal 15% more damage.",
+   "mods": {
+    "dmg": 0.15
+   }
+  },
+  {
+   "id": "almon",
+   "name": "Almoner",
+   "text": "Oathstrike heals your most hurt ally for 4% of their health.",
+   "ability": "oath",
+   "set": {
+    "lowHeal": 0.04
+   }
+  },
+  {
+   "id": "grace",
+   "name": "Shared Grace",
+   "text": "Holy Ground's combo heals the party twice as much.",
+   "ability": "ground",
+   "set": {
+    "payParty": 0.16
+   }
+  },
+  {
+   "id": "vigil",
+   "name": "Long Vigil",
+   "text": "Shelter lasts 10 seconds.",
+   "ability": "shelter",
+   "set": {
+    "buff": {
+     "name": "Shelter",
+     "dur": 10,
+     "taken": 0.65
+    }
+   }
+  },
+  {
+   "id": "k_hand",
+   "name": "Open Hand",
+   "text": "Your healing doubles. Deal 30% less damage.",
+   "mods": {
+    "heal": 1,
+    "dmg": -0.3
+   }
+  },
+  {
+   "id": "k_stone",
+   "name": "Stone Saint",
+   "text": "Take 25% less damage. Move 15% slower.",
+   "mods": {
+    "taken": -0.25,
+    "speed": -0.15
+   }
+  },
+  {
+   "id": "zealot",
+   "name": "Zealot",
+   "text": "Deal 60% more damage. Take 18% more.",
+   "mods": {
+    "dmg": 0.6,
+    "taken": 0.18
+   }
+  },
+  {
+   "id": "fire",
+   "name": "Restless Ground",
+   "text": "Holy Ground is ready every 4 seconds and costs half as much.",
+   "ability": "ground",
+   "set": {
+    "cd": 4,
+    "cost": 12
+   }
+  },
+  {
+   "id": "throw",
+   "name": "Long Throw",
+   "text": "Bear Witness hits and Cracks everything within 6m of the target.",
+   "ability": "witness",
+   "set": {
+    "radius": 6,
+    "spread": true
+   }
+  },
+  {
+   "id": "k_crusade",
+   "name": "No Patience Left",
+   "text": "Deal 60% more damage. Take 20% more.",
+   "mods": {
+    "dmg": 0.6,
+    "taken": 0.2
+   }
+  },
+  {
+   "id": "k_judge",
+   "name": "Judge and Jury",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit twice as hard.",
+   "mods": {
+    "own": 1,
+    "combo": 1
+   }
+  },
+  {
+   "id": "choir",
+   "name": "All of You",
+   "text": "Face Me taunts everything within 12m.",
+   "ability": "faceme",
+   "set": {
+    "tauntRadius": 12
+   }
+  },
+  {
+   "id": "sharpw",
+   "name": "Sharp Word",
+   "text": "Hold Your Tongue is ready every 6 seconds.",
+   "ability": "tongue",
+   "set": {
+    "cd": 6
+   }
+  },
+  {
+   "id": "well",
+   "name": "Deep Well",
+   "text": "Regain your resource 40% faster.",
+   "mods": {
+    "regen": 0.4
+   }
+  },
+  {
+   "id": "rampart",
+   "name": "Rampart",
+   "text": "Brace is ready every 14 seconds.",
+   "ability": "brace",
+   "set": {
+    "cd": 14
+   }
+  },
+  {
+   "id": "crowd",
+   "name": "Come On, Then",
+   "text": "Challenge taunts everything within 12m.",
+   "ability": "challenge",
+   "set": {
+    "tauntRadius": 12
+   }
+  },
+  {
+   "id": "feed",
+   "name": "Second Wind",
+   "text": "Shield Cut heals you for 3% of your health.",
+   "ability": "shieldcut",
+   "set": {
+    "selfHeal": 0.03
+   }
+  },
+  {
+   "id": "k_wall",
+   "name": "Not One Step",
+   "text": "Take 28% less damage. Move 20% slower.",
+   "mods": {
+    "taken": -0.28,
+    "speed": -0.2
+   }
+  },
+  {
+   "id": "k_chain",
+   "name": "Do It Myself",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Setups you place fade 2 seconds sooner.",
+   "mods": {
+    "own": 1,
+    "setup": -2
+   }
+  },
+  {
+   "id": "brawler",
+   "name": "Brawler",
+   "text": "Shield Cut hits 70% harder and builds more Grit. Take 15% more damage.",
+   "ability": "shieldcut",
+   "set": {
+    "dmg": 2.28,
+    "gain": 17
+   },
+   "mods": {
+    "taken": 0.15
+   }
+  },
+  {
+   "id": "wide",
+   "name": "Splitting Blow",
+   "text": "Sunder hits and Cracks everything within 6m.",
+   "ability": "sunder",
+   "set": {
+    "radius": 6,
+    "spread": true
+   }
+  },
+  {
+   "id": "after",
+   "name": "Aftershock",
+   "text": "Quake is ready every 4 seconds.",
+   "ability": "quake",
+   "set": {
+    "cd": 4
+   }
+  },
+  {
+   "id": "k_down",
+   "name": "Drop the Shield",
+   "text": "Deal 100% more damage. Take 35% more.",
+   "mods": {
+    "dmg": 1,
+    "taken": 0.35
+   }
+  },
+  {
+   "id": "k_good",
+   "name": "Good Fight",
+   "text": "Heal for 8% of the damage you deal. Healing on you is 30% weaker.",
+   "mods": {
+    "leech": 0.08,
+    "healed": -0.3
+   }
+  },
+  {
+   "id": "bell",
+   "name": "Ringing Bash",
+   "text": "Bash is ready every 6 seconds.",
+   "ability": "bash",
+   "set": {
+    "cd": 6
+   }
+  },
+  {
+   "id": "purse",
+   "name": "Cutpurse",
+   "text": "Exploit's combo fills your Energy completely.",
+   "ability": "exploit",
+   "set": {
+    "payRefund": 100
+   }
+  },
+  {
+   "id": "leech",
+   "name": "Take It Back",
+   "text": "Exploit heals you for 12% of your health.",
+   "ability": "exploit",
+   "set": {
+    "selfHeal": 0.12
+   }
+  },
+  {
+   "id": "dip",
+   "name": "Double Dip",
+   "text": "Exploit's combo makes it ready again at once.",
+   "ability": "exploit",
+   "set": {
+    "payReset": true
+   }
+  },
+  {
+   "id": "k_opp",
+   "name": "Opportunist",
+   "text": "Your combos hit 60% harder. All other damage is 12% lower.",
+   "mods": {
+    "combo": 0.85,
+    "dmg": -0.12
+   }
+  },
+  {
+   "id": "k_once",
+   "name": "Everything at Once",
+   "text": "Act 25% faster. Regain Energy 25% slower.",
+   "mods": {
+    "haste": 0.25,
+    "regen": -0.25
+   }
+  },
+  {
+   "id": "throat",
+   "name": "Cutthroat",
+   "text": "Open Vein bleeds twice as hard.",
+   "ability": "vein",
+   "set": {
+    "dot": {
+     "name": "Bleed",
+     "dur": 10,
+     "dps": 0.4
+    }
+   }
+  },
+  {
+   "id": "spread",
+   "name": "Spread the Red",
+   "text": "Open Vein hits everything within 5m of the target.",
+   "ability": "vein",
+   "set": {
+    "radius": 5,
+    "spread": true
+   }
+  },
+  {
+   "id": "hands",
+   "name": "Quick Hands",
+   "text": "Open Vein costs 8 Energy.",
+   "ability": "vein",
+   "set": {
+    "cost": 8
+   }
+  },
+  {
+   "id": "k_thin",
+   "name": "Thin Blood",
+   "text": "Heal for 8% of the damage you deal. Lose 25% of your health.",
+   "mods": {
+    "leech": 0.08,
+    "hp": -0.25
+   }
+  },
+  {
+   "id": "k_personal",
+   "name": "Nothing Personal",
+   "text": "Deal 45% more damage. Take 30% more.",
+   "mods": {
+    "dmg": 0.45,
+    "taken": 0.3
+   }
+  },
+  {
+   "id": "whirl",
+   "name": "Wide Cut",
+   "text": "Cut hits everything within 4m of the target.",
+   "ability": "cut",
+   "set": {
+    "radius": 4
+   }
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost Step",
+   "text": "Slip lasts 5 seconds and is ready every 12.",
+   "ability": "slip",
+   "set": {
+    "cd": 12,
+    "buff": {
+     "name": "Slip",
+     "dur": 5,
+     "taken": 0.3,
+     "speed": 1.6
+    }
+   }
+  },
+  {
+   "id": "jabs",
+   "name": "Free Elbow",
+   "text": "Throat Jab is ready every 7 seconds.",
+   "ability": "jab",
+   "set": {
+    "cd": 7
+   }
+  },
+  {
+   "id": "walker",
+   "name": "Stormwalker",
+   "text": "Spark keeps firing while you move. It hits 10% softer.",
+   "ability": "spark",
+   "set": {
+    "mobile": true,
+    "dmg": 1.4
+   }
+  },
+  {
+   "id": "ember",
+   "name": "Acid Rain",
+   "text": "Downpour also burns for 8 seconds.",
+   "ability": "downpour",
+   "set": {
+    "dot": {
+     "name": "Acid",
+     "dur": 8,
+     "dps": 0.22
+    }
+   }
+  },
+  {
+   "id": "gust",
+   "name": "Tail Gust",
+   "text": "Tailwind is ready every 9 seconds.",
+   "ability": "tailwind",
+   "set": {
+    "cd": 9
+   }
+  },
+  {
+   "id": "k_eye",
+   "name": "Eye of the Storm",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard.",
+   "mods": {
+    "own": 1,
+    "combo": -0.3
+   }
+  },
+  {
+   "id": "k_candle",
+   "name": "Lightning Rod",
+   "text": "Spells cost health instead of Mana. Deal 35% more damage.",
+   "mods": {
+    "blood": 1,
+    "dmg": 0.35
+   }
+  },
+  {
+   "id": "heavy",
+   "name": "Thunderhead",
+   "text": "Spark strikes every 4 seconds, hits 75% harder and catches everything within 4m of the target.",
+   "ability": "spark",
+   "set": {
+    "swing": 4,
+    "dmg": 2.72,
+    "radius": 4
+   }
+  },
+  {
+   "id": "storm",
+   "name": "Freak Weather",
+   "text": "Hailstorm is instant.",
+   "ability": "hail",
+   "set": {
+    "cast": null
+   }
+  },
+  {
+   "id": "flash",
+   "name": "Flash Flood",
+   "text": "Downpour soaks everything within 6m of the target.",
+   "ability": "downpour",
+   "set": {
+    "radius": 6,
+    "spread": true
+   }
+  },
+  {
+   "id": "k_over",
+   "name": "Overcast",
+   "text": "Deal 45% more damage. Act 15% slower.",
+   "mods": {
+    "dmg": 0.45,
+    "haste": -0.15
+   }
+  },
+  {
+   "id": "k_wallc",
+   "name": "Eye Wall",
+   "text": "Take 30% less damage. Move 20% slower.",
+   "mods": {
+    "taken": -0.3,
+    "speed": -0.2
+   }
+  },
+  {
+   "id": "again",
+   "name": "Strikes Twice",
+   "text": "Forked Lightning's combo makes it ready again at once.",
+   "ability": "fork",
+   "set": {
+    "payReset": true
+   }
+  },
+  {
+   "id": "fuse",
+   "name": "Hothead",
+   "text": "Scrap hits 35% harder, and winds them up twice as fast.",
+   "ability": "scrap",
+   "set": {
+    "dmg": 1.19,
+    "tilt": 8
+   }
+  },
+  {
+   "id": "redder",
+   "name": "Seeing Redder",
+   "text": "See Red hits and Marks everything within 5m of the target.",
+   "ability": "seered",
+   "set": {
+    "radius": 5,
+    "spread": true
+   }
+  },
+  {
+   "id": "rip",
+   "name": "No Brakes",
+   "text": "Let Rip is ready every 5 seconds.",
+   "ability": "letrip",
+   "set": {
+    "cd": 5
+   }
+  },
+  {
+   "id": "k_filter",
+   "name": "No Filter",
+   "text": "The fighter never walks off, however high the rage. The healer heals for half as much.",
+   "mods": {
+    "stay": 1,
+    "heal": -0.5
+   }
+  },
+  {
+   "id": "k_teeth",
+   "name": "All Teeth",
+   "text": "Deal 40% more damage. Take 25% more.",
+   "mods": {
+    "dmg": 0.4,
+    "taken": 0.25
+   }
+  },
+  {
+   "id": "soft",
+   "name": "Peacemaker",
+   "text": "Breathe heals the whole party for less, instead of one person for more.",
+   "ability": "breathe",
+   "set": {
+    "heal": null,
+    "healParty": 0.075
+   }
+  },
+  {
+   "id": "walkoff",
+   "name": "Walk It Off",
+   "text": "Make Up is ready every 11 seconds.",
+   "ability": "makeup",
+   "set": {
+    "cd": 11
+   }
+  },
+  {
+   "id": "kind",
+   "name": "Kind Words",
+   "text": "The mending from Scrap is two and a half times stronger.",
+   "ability": "scrap",
+   "set": {
+    "lowHeal": 0.03
+   }
+  },
+  {
+   "id": "k_keel",
+   "name": "Even Keel",
+   "text": "The middle of the meter is twice as wide. Leaning either way gives no bonus.",
+   "mods": {
+    "keel": 1
+   }
+  },
+  {
+   "id": "k_hen",
+   "name": "Mother Hen",
+   "text": "Heal for 45% more. Deal 20% less damage.",
+   "mods": {
+    "heal": 0.45,
+    "dmg": -0.2
+   }
+  },
+  {
+   "id": "bad",
+   "name": "Bad Influence",
+   "text": "Let Rip's combo makes it ready again at once.",
+   "ability": "letrip",
+   "set": {
+    "payReset": true
+   }
+  },
+  {
+   "id": "truce",
+   "name": "Long Truce",
+   "text": "Make Up also cuts the party's damage taken by 25% for 6 seconds.",
+   "ability": "makeup",
+   "set": {
+    "partyBuff": true,
+    "buff": {
+     "name": "Truce",
+     "dur": 6,
+     "taken": 0.75
+    }
+   }
+  },
+  {
+   "id": "nope",
+   "name": "Absolutely Not",
+   "text": "Not Now is ready every 7 seconds.",
+   "ability": "notnow",
+   "set": {
+    "cd": 7
+   }
+  },
+  {
+   "id": "trapper",
+   "name": "Trapper",
+   "text": "Win the fight before it starts. Deal 10% more damage, move 5% faster, and setups you place last 2 seconds longer.",
+   "mods": {
+    "speed": 0.05,
+    "setup": 2,
+    "dmg": 0.1
+   }
+  },
+  {
+   "id": "t_teeth",
+   "name": "Bigger Teeth",
+   "text": "Snap Trap hits everything within 5m of the target.",
+   "ability": "snaptrap",
+   "set": {
+    "radius": 5,
+    "spread": true
+   }
+  },
+  {
+   "id": "t_spare",
+   "name": "Spare Traps",
+   "text": "Snap Trap is ready every 9 seconds.",
+   "ability": "snaptrap",
+   "set": {
+    "cd": 9
+   }
+  },
+  {
+   "id": "k_bait",
+   "name": "Bait",
+   "text": "Your combos hit 40% harder. All other damage is 5% lower.",
+   "mods": {
+    "combo": 0.55,
+    "dmg": -0.05
+   }
+  },
+  {
+   "id": "k_patient",
+   "name": "Patient Hunter",
+   "text": "Gain 25% more health and take 10% less damage. Move 10% slower.",
+   "mods": {
+    "hp": 0.25,
+    "taken": -0.1,
+    "speed": -0.1
+   }
+  },
+  {
+   "id": "warden",
+   "name": "Rootwarden",
+   "text": "Stop the damage instead of healing it. Take 10% less damage. Heal for 8% less.",
+   "mods": {
+    "taken": -0.1,
+    "heal": -0.08
+   }
+  },
+  {
+   "id": "w_thick",
+   "name": "Second Skin",
+   "text": "Barkskin is ready every 9 seconds.",
+   "ability": "barkskin",
+   "set": {
+    "cd": 9
+   }
+  },
+  {
+   "id": "w_thorn",
+   "name": "Longer Thorns",
+   "text": "Barkskin's thorns hurt attackers three times as much.",
+   "ability": "barkskin",
+   "set": {
+    "buff": {
+     "name": "Barkskin",
+     "dur": 8,
+     "taken": 0.65,
+     "thorns": 0.75
+    }
+   }
+  },
+  {
+   "id": "k_heart",
+   "name": "Heartwood",
+   "text": "Gain 30% more health, and healing on you is 25% stronger. Move 10% slower.",
+   "mods": {
+    "hp": 0.3,
+    "healed": 0.25,
+    "speed": -0.1
+   }
+  },
+  {
+   "id": "k_shallow",
+   "name": "Shallow Roots",
+   "text": "Act 20% faster. Lose 20% of your health.",
+   "mods": {
+    "haste": 0.2,
+    "hp": -0.2
+   }
+  },
+  {
+   "id": "howler",
+   "name": "Howler",
+   "text": "Fight for the noise of it. Gain 10% more health, and regain Rage 20% faster.",
+   "mods": {
+    "hp": 0.1,
+    "regen": 0.2
+   }
+  },
+  {
+   "id": "h_encore",
+   "name": "Encore",
+   "text": "Loud Song is ready every 16 seconds.",
+   "ability": "warsong",
+   "set": {
+    "cd": 16
+   }
+  },
+  {
+   "id": "h_march",
+   "name": "Marching Tune",
+   "text": "Loud Song also makes the party move 20% faster and take 8% less damage.",
+   "ability": "warsong",
+   "set": {
+    "buff": {
+     "name": "Loud Song",
+     "dur": 8,
+     "dmg": 1.12,
+     "speed": 1.2,
+     "taken": 0.92
+    }
+   }
+  },
+  {
+   "id": "k_loudest",
+   "name": "Loudest in the Room",
+   "text": "Deal 45% more damage. Take 25% more.",
+   "mods": {
+    "dmg": 0.45,
+    "taken": 0.25
+   }
+  },
+  {
+   "id": "k_pack",
+   "name": "Pack Leader",
+   "text": "Gain 30% more health, and healing on you is 25% stronger. Deal 8% less damage.",
+   "mods": {
+    "hp": 0.3,
+    "healed": 0.25,
+    "dmg": -0.08
+   }
+  },
+  {
+   "id": "sentinel",
+   "name": "Sentinel",
+   "text": "Stand between them and it. Take 8% less damage.",
+   "mods": {
+    "taken": -0.08
+   }
+  },
+  {
+   "id": "s_both",
+   "name": "Both of Us",
+   "text": "Stand Behind Me covers the whole party, but only stops a quarter of the damage.",
+   "ability": "behindme",
+   "set": {
+    "partyBuff": true,
+    "buff": {
+     "name": "Stand Behind Me",
+     "dur": 5,
+     "taken": 0.75
+    }
+   }
+  },
+  {
+   "id": "s_quick",
+   "name": "Already Moving",
+   "text": "Stand Behind Me is ready every 8 seconds and costs nothing.",
+   "ability": "behindme",
+   "set": {
+    "cd": 8,
+    "cost": null
+   }
+  },
+  {
+   "id": "k_living",
+   "name": "Living Wall",
+   "text": "Gain 40% more health. Deal 20% less damage.",
+   "mods": {
+    "hp": 0.4,
+    "dmg": -0.2
+   }
+  },
+  {
+   "id": "k_answer",
+   "name": "Answered in Kind",
+   "text": "Deal more damage the lower your health, up to 100%. Healing on you is 15% weaker.",
+   "mods": {
+    "desperate": 1,
+    "healed": -0.15
+   }
+  },
+  {
+   "id": "captain",
+   "name": "Captain",
+   "text": "Make everyone else better. Regain Grit 30% faster and deal 15% more damage.",
+   "mods": {
+    "regen": 0.3,
+    "dmg": 0.15
+   }
+  },
+  {
+   "id": "c_louder",
+   "name": "Say It Again",
+   "text": "Rally is ready every 17 seconds.",
+   "ability": "rally",
+   "set": {
+    "cd": 17
+   }
+  },
+  {
+   "id": "c_dig",
+   "name": "Dig In",
+   "text": "Rally also makes the party take 12% less damage.",
+   "ability": "rally",
+   "set": {
+    "buff": {
+     "name": "Rally",
+     "dur": 8,
+     "dmg": 1.1,
+     "speed": 1.15,
+     "taken": 0.88
+    }
+   }
+  },
+  {
+   "id": "k_front",
+   "name": "Lead from the Front",
+   "text": "Deal 70% more damage. Take 20% more.",
+   "mods": {
+    "dmg": 0.7,
+    "taken": 0.2
+   }
+  },
+  {
+   "id": "k_nobody",
+   "name": "Nobody Left Behind",
+   "text": "Gain 25% more health and take 8% less damage. Deal 15% less damage.",
+   "mods": {
+    "hp": 0.25,
+    "taken": -0.08,
+    "dmg": -0.15
+   }
+  },
+  {
+   "id": "saboteur",
+   "name": "Saboteur",
+   "text": "Why use a knife? Move 6% faster, and abilities do 6% more.",
+   "mods": {
+    "speed": 0.06,
+    "abil": 0.06
+   }
+  },
+  {
+   "id": "b_wick",
+   "name": "Short Wick",
+   "text": "Fire Pot is ready every 6 seconds.",
+   "ability": "firepot",
+   "set": {
+    "cd": 6
+   }
+  },
+  {
+   "id": "b_tar",
+   "name": "Tar",
+   "text": "Fire Pot leaves everything it hits Rooted.",
+   "ability": "firepot",
+   "set": {
+    "sets": "Rooted"
+   }
+  },
+  {
+   "id": "k_bang",
+   "name": "Bigger Bang",
+   "text": "Abilities do 45% more. Basic attacks do 15% less.",
+   "mods": {
+    "abil": 0.45,
+    "auto": -0.15
+   }
+  },
+  {
+   "id": "k_smoke",
+   "name": "Smoke and Distance",
+   "text": "Move 15% faster and take 20% less damage.",
+   "mods": {
+    "speed": 0.15,
+    "taken": -0.2
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Frostcaller",
+   "text": "Stop them where they stand. Downpour freezes, and leaves the target Rooted instead of Soaked.",
+   "ability": "downpour",
+   "set": {
+    "sets": "Rooted"
+   }
+  },
+  {
+   "id": "f_ice",
+   "name": "Black Ice",
+   "text": "Cold Snap is ready every 9 seconds.",
+   "ability": "coldsnap",
+   "set": {
+    "cd": 9
+   }
+  },
+  {
+   "id": "f_hard",
+   "name": "Hard Frost",
+   "text": "Cold Snap hits two and a half times as hard.",
+   "ability": "coldsnap",
+   "set": {
+    "dmg": 2
+   }
+  },
+  {
+   "id": "k_glacier",
+   "name": "Glacier",
+   "text": "Take 25% less damage and deal 10% more. Move 18% slower.",
+   "mods": {
+    "taken": -0.25,
+    "dmg": 0.1,
+    "speed": -0.18
+   }
+  },
+  {
+   "id": "k_brittle",
+   "name": "Brittle",
+   "text": "Your combos hit 60% harder. All other damage is 10% lower.",
+   "mods": {
+    "combo": 0.8,
+    "dmg": -0.1
+   }
+  },
+  {
+   "id": "tightrope",
+   "name": "Tightrope",
+   "text": "Never lean too far. The meter settles back to the middle 60% faster.",
+   "mods": {
+    "regen": 0.6
+   }
+  },
+  {
+   "id": "d_quick",
+   "name": "Quick Change",
+   "text": "Tag Team is ready every 5 seconds.",
+   "ability": "tagteam",
+   "set": {
+    "cd": 5
+   }
+  },
+  {
+   "id": "d_both",
+   "name": "Both at Once",
+   "text": "Tag Team hits 60% harder and heals twice as much, but takes 12 seconds to be ready.",
+   "ability": "tagteam",
+   "set": {
+    "dmg": 1.92,
+    "lowHeal": 0.14,
+    "cd": 12
+   }
+  },
+  {
+   "id": "k_two",
+   "name": "Two of a Kind",
+   "text": "Deal 15% more damage and heal for 15% more. Lose 12% of your health.",
+   "mods": {
+    "dmg": 0.15,
+    "heal": 0.15,
+    "hp": -0.12
+   }
+  },
+  {
+   "id": "k_net",
+   "name": "Safety Net",
+   "text": "Gain 20% more health and take 12% less damage. Move 8% slower.",
+   "mods": {
+    "hp": 0.2,
+    "taken": -0.12,
+    "speed": -0.08
+   }
+  },
+  {
+   "id": "fairdeal",
+   "name": "Fair Dealer",
+   "text": "Keep your word, and read the small print. Unrest harms you half as much. Take 5% less damage.",
+   "mods": {
+    "calm": 0.5,
+    "taken": -0.05
+   }
+  },
+  {
+   "id": "fd_quick",
+   "name": "Good Standing",
+   "text": "Renew the Vow is ready every 15 seconds.",
+   "ability": "renew",
+   "set": {
+    "cd": 15
+   }
+  },
+  {
+   "id": "fd_two",
+   "name": "Witnessed",
+   "text": "Soul Ward covers the whole party, but stops only 25% of damage.",
+   "ability": "ward",
+   "set": {
+    "partyBuff": true,
+    "buff": {
+     "name": "Soul Ward",
+     "dur": 4,
+     "taken": 0.75
+    }
+   }
+  },
+  {
+   "id": "k_saint",
+   "name": "Never Once Late",
+   "text": "Unrest does you no harm at all. Deal 8% less damage.",
+   "mods": {
+    "calm": 0.5,
+    "dmg": -0.08
+   }
+  },
+  {
+   "id": "k_notary",
+   "name": "Notary",
+   "text": "Your payoff can use any setup you placed yourself, even one it doesn't normally take. Your combos hit 30% less hard.",
+   "mods": {
+    "own": 1,
+    "combo": -0.3
+   }
+  },
+  {
+   "id": "badfaith",
+   "name": "Bad Faith",
+   "text": "Break your word and let it burn. Each point of Unrest makes you hit 5% harder instead of softer. You still take more damage.",
+   "mods": {
+    "unrest": 0.05
+   }
+  },
+  {
+   "id": "bf_worse",
+   "name": "Worse Company",
+   "text": "Provoke gives 3 Unrest and is ready every 7 seconds.",
+   "ability": "provoke",
+   "set": {
+    "stir": 3,
+    "cd": 7
+   }
+  },
+  {
+   "id": "bf_feed",
+   "name": "Feed It",
+   "text": "Call the Debt heals you for 6% of your health.",
+   "ability": "debt",
+   "set": {
+    "selfHeal": 0.06
+   }
+  },
+  {
+   "id": "k_possessed",
+   "name": "Possessed",
+   "text": "Each point of Unrest is worth twice the damage. Healing on you is 30% weaker.",
+   "mods": {
+    "unrest": 0.05,
+    "healed": -0.3
+   }
+  },
+  {
+   "id": "k_collateral",
+   "name": "Collateral",
+   "text": "Abilities cost health instead of Will. Deal 30% more damage.",
+   "mods": {
+    "blood": 1,
+    "dmg": 0.3
+   }
+  },
+  {
+   "id": "manyv",
+   "name": "Many Voices",
+   "text": "Hold one more pact than anyone should. Healing on you is 10% weaker.",
+   "mods": {
+    "seats": 1,
+    "healed": -0.1
+   }
+  },
+  {
+   "id": "mv_loud",
+   "name": "Full Choir",
+   "text": "Chorus covers 9m and hits a third harder.",
+   "ability": "chorus",
+   "set": {
+    "radius": 9,
+    "dmg": 1.6
+   }
+  },
+  {
+   "id": "mv_soon",
+   "name": "Room for One More",
+   "text": "Open Circle is ready every 5 seconds.",
+   "ability": "circle",
+   "set": {
+    "cd": 5
+   }
+  },
+  {
+   "id": "k_crowded",
+   "name": "Crowded House",
+   "text": "Act 20% faster. Take 15% more damage.",
+   "mods": {
+    "haste": 0.2,
+    "taken": 0.15
+   }
+  },
+  {
+   "id": "k_quorum",
+   "name": "Quorum",
+   "text": "Gain 25% more health and deal 15% more damage. Move 10% slower.",
+   "mods": {
+    "hp": 0.25,
+    "dmg": 0.15,
+    "speed": -0.1
+   }
+  },
+  {
+   "id": "wideseal",
+   "name": "Wide Seal",
+   "text": "Chalk Seal roots everything within 6m of the target.",
+   "ability": "chalk",
+   "set": {
+    "radius": 6,
+    "spread": true
+   }
+  }
+ ],
+ "lines": {
+  "ranger": {
+   "held": [
+    "It's got my leg! Bit of help?"
+   ],
+   "flood": [
+    "Rivers don't usually climb hills.",
+    "High ground. My favourite kind."
+   ],
+   "boss": [
+    "Big target. I like a big target."
+   ],
+   "down": [
+    "{who}'s down. I'll cover."
+   ],
+   "win": [
+    "Every arrow accounted for. Mostly."
+   ]
+  },
+  "druid": {
+   "held": [
+    "Roots can't help me here. You can!"
+   ],
+   "flood": [
+    "The land did warn us.",
+    "This is what a century of ignoring me looks like."
+   ],
+   "boss": [
+    "That thing has no roots at all."
+   ],
+   "down": [
+    "{who}, stay with me. I mean it."
+   ],
+   "win": [
+    "Now, who wants to plant a tree?"
+   ]
+  },
+  "barbarian": {
+   "held": [
+    "Let go! I was BUSY!"
+   ],
+   "flood": [
+    "Can I hit the water?",
+    "I hate swimming."
+   ],
+   "boss": [
+    "Mine."
+   ],
+   "down": [
+    "Who dropped {who}? Who was it?"
+   ],
+   "win": [
+    "Again. Let's go again."
+   ]
+  },
+  "paladin": {
+   "held": [
+    "A moment of assistance would be most welcome!"
+   ],
+   "flood": [
+    "Upward, friends. In every sense.",
+    "I swore an oath, not a swimming certificate."
+   ],
+   "boss": [
+    "I'll ask it once to stand aside."
+   ],
+   "down": [
+    "{who} has fallen. Not for long."
+   ],
+   "win": [
+    "Well fought. Nobody mention the swimming."
+   ]
+  },
+  "warrior": {
+   "held": [
+    "Oi! Somebody get this off me!"
+   ],
+   "flood": [
+    "Move. Uphill. Now.",
+    "Wet boots. Great."
+   ],
+   "boss": [
+    "Look at me. Not them. Me."
+   ],
+   "down": [
+    "Get {who} up, I'll hold it."
+   ],
+   "win": [
+    "Told you. Stand still, hit back."
+   ]
+  },
+  "rogue": {
+   "held": [
+    "Wrong rogue! Wrong rogue!"
+   ],
+   "flood": [
+    "Everything I buried is down there.",
+    "Well, there goes the low road."
+   ],
+   "boss": [
+    "That's a lot of gold to be wearing."
+   ],
+   "down": [
+    "{who}'s down, and I'm not carrying."
+   ],
+   "win": [
+    "Split it four ways? Three and a half?"
+   ]
+  },
+  "weathermage": {
+   "held": [
+    "This was NOT in the forecast!"
+   ],
+   "flood": [
+    "Before anyone asks, this isn't me.",
+    "I did publish several warnings."
+   ],
+   "boss": [
+    "Severe weather warning. For you."
+   ],
+   "down": [
+    "{who}'s down. Conditions worsening."
+   ],
+   "win": [
+    "Clearing up nicely."
+   ]
+  },
+  "duo": {
+   "held": [
+    "Hey! That's my other half you've got!"
+   ],
+   "flood": [
+    "Up the hill, please. I'm going, I'm going."
+   ],
+   "boss": [
+    "Big. Good. Breathe first."
+   ],
+   "down": [
+    "{who}'s down. One of us is on it."
+   ],
+   "win": [
+    "Again? Lunch, then again."
+   ]
+  },
+  "binder": {
+   "held": [
+    "This one isn't mine! Get it off!"
+   ],
+   "flood": [
+    "They all say they told me so.",
+    "None of them can swim. I asked."
+   ],
+   "boss": [
+    "Let's see what you're worth dead."
+   ],
+   "down": [
+    "{who}'s down. Nobody sign anything."
+   ],
+   "win": [
+    "Quiet in here, for once."
+   ]
+  }
+ },
+ "progress": {
+  "maxLevel": 10,
+  "xp": [
+   40,
+   170,
+   400,
+   750,
+   1200,
+   1800,
+   2500,
+   3300,
+   4200
+  ],
+  "forks": [
+   4,
+   6,
+   8,
+   9,
+   10
+  ],
+  "kill": {
+   "normal": 7,
+   "elite": 35,
+   "boss": 180,
+   "rare": 70
+  },
+  "win": 250,
+  "stages": [
+   {
+    "name": "Drizzle",
+    "text": "Learn the valley.",
+    "hp": 1,
+    "dmg": 1,
+    "xp": 1,
+    "chest": 0
+   },
+   {
+    "name": "Downpour",
+    "text": "Wear something.",
+    "hp": 1.35,
+    "dmg": 1.45,
+    "xp": 1.3,
+    "chest": 3
+   },
+   {
+    "name": "Storm",
+    "text": "A finished build and a plan.",
+    "hp": 1.75,
+    "dmg": 1.85,
+    "xp": 1.6,
+    "chest": 6
+   },
+   {
+    "name": "Deluge",
+    "text": "We don't expect you back.",
+    "hp": 2.15,
+    "dmg": 2.05,
+    "xp": 2,
+    "chest": 9
+   }
+  ],
+  "ease": [
+   0.5,
+   0.58,
+   0.68,
+   0.74,
+   0.82,
+   0.9,
+   1,
+   1,
+   1,
+   1
+  ],
+  "companion": {
+   "behind": 1,
+   "ahead": 3
+  },
+  "catchUp": 0.25,
+  "carry": 0.25,
+  "marks": 6
+ },
+ "gear": {
+  "budget": 10,
+  "stats": {
+   "Stamina": {
+    "mod": "hp",
+    "per": 0.0045,
+    "text": "health"
+   },
+   "Power": {
+    "mod": "dmg",
+    "per": 0.00375,
+    "text": "damage"
+   },
+   "Haste": {
+    "mod": "haste",
+    "per": 0.0025,
+    "text": "speed"
+   },
+   "Resolve": {
+    "mod": "regen",
+    "per": 0.0125,
+    "text": "resource"
+   }
+  },
+  "qualities": [
+   {
+    "name": "Plain",
+    "stats": 1,
+    "scrap": 1
+   },
+   {
+    "name": "Sound",
+    "stats": 2,
+    "scrap": 2
+   },
+   {
+    "name": "Fine",
+    "stats": 2,
+    "scrap": 4
+   },
+   {
+    "name": "Storied",
+    "stats": 2,
+    "scrap": 8
+   }
+  ],
+  "reforge": 3,
+  "rework": 6,
+  "names": {
+   "weapon": {
+    "ranger": [
+     "Yew Bow",
+     "Fowling Bow",
+     "Horn Bow"
+    ],
+    "druid": [
+     "Ash Staff",
+     "Hawthorn Crook",
+     "Rootwood Staff"
+    ],
+    "barbarian": [
+     "Felling Axe",
+     "Bearded Axe",
+     "Splitting Maul"
+    ],
+    "paladin": [
+     "Bell Hammer",
+     "Pilgrim's Mace",
+     "Chapel Maul"
+    ],
+    "warrior": [
+     "Arming Sword",
+     "Falchion",
+     "Gate Sword"
+    ],
+    "rogue": [
+     "Paired Knives",
+     "Fish Knives",
+     "Boat Cleavers"
+    ],
+    "weathermage": [
+     "Vane Staff",
+     "Copper Rod",
+     "Kite Staff"
+    ],
+    "duo": [
+     "Matched Gloves",
+     "Boxing Wraps",
+     "Iron Knuckles"
+    ],
+    "binder": [
+     "Long Nail",
+     "Grave Key",
+     "Salt Blade"
+    ]
+   },
+   "chest": {
+    "ranger": [
+     "Leaf Cloak",
+     "Stalking Jerkin",
+     "Fowler's Coat",
+     "Reed Coat"
+    ],
+    "druid": [
+     "Moss Mantle",
+     "Bark Vest",
+     "Hempen Robe",
+     "Fern Shawl"
+    ],
+    "barbarian": [
+     "Bear Pelt",
+     "Scar Harness",
+     "Hide Straps",
+     "Elk Mantle"
+    ],
+    "paladin": [
+     "Chapel Plate",
+     "Vigil Tabard",
+     "Pilgrim's Mail",
+     "Bell Cuirass"
+    ],
+    "warrior": [
+     "Gate Plate",
+     "Mail Shirt",
+     "Rampart Coat",
+     "Bridge Guard"
+    ],
+    "rogue": [
+     "Alley Coat",
+     "Soft Leathers",
+     "Dyer's Coat",
+     "Night Vest"
+    ],
+    "weathermage": [
+     "Oilskin",
+     "Kite Robe",
+     "Fog Mantle",
+     "Rain Cape"
+    ],
+    "duo": [
+     "Matching Vests",
+     "Quilted Coats",
+     "Sunday Best",
+     "Ring Robes"
+    ],
+    "binder": [
+     "Chalkline Coat",
+     "Saltbound Coat",
+     "Candlemark Coat"
+    ]
+   },
+   "trinket": {
+    "ranger": [
+     "Goose Feather",
+     "Fletcher's Ring",
+     "Hawk Bell",
+     "Bone Whistle"
+    ],
+    "druid": [
+     "Acorn Cup",
+     "River Stone",
+     "Bee in Amber",
+     "Seed Pouch"
+    ],
+    "barbarian": [
+     "Lucky Tooth",
+     "Broken Chain",
+     "Boar Tusk",
+     "Iron Knot"
+    ],
+    "paladin": [
+     "Votive Candle",
+     "Prayer Beads",
+     "Brass Bell",
+     "Folded Letter"
+    ],
+    "warrior": [
+     "Gate Key",
+     "Lead Token",
+     "Hinge Pin",
+     "Old Medal"
+    ],
+    "rogue": [
+     "Loaded Die",
+     "Bent Coin",
+     "Glass Eye",
+     "Lockpick"
+    ],
+    "weathermage": [
+     "Storm Glass",
+     "Copper Vane",
+     "Rain Gauge",
+     "Tide Coin"
+    ],
+    "duo": [
+     "Friendship Band",
+     "Shared Locket",
+     "Two Halves",
+     "Ticket Stubs"
+    ],
+    "binder": [
+     "Stub of Chalk",
+     "Salt Cellar",
+     "Wax Seal",
+     "Tied Knot"
+    ]
+   },
+   "head": {
+    "ranger": [
+     "Fowler's Hood",
+     "Thicket Hood",
+     "Longmile Hood"
+    ],
+    "druid": [
+     "Mossback Antlers",
+     "Hedgerow Antlers",
+     "Fallow Antlers"
+    ],
+    "barbarian": [
+     "Bramblehide Skullcap",
+     "Oxblood Skullcap",
+     "Grudge Skullcap"
+    ],
+    "paladin": [
+     "Bellringer's Helm",
+     "Chapelwright's Helm",
+     "Candlelit Helm"
+    ],
+    "warrior": [
+     "Gatewarden's Helm",
+     "Riveted Helm",
+     "Millstone Helm"
+    ],
+    "rogue": [
+     "Backstreet Mask",
+     "Moonless Mask",
+     "Tallowsmoke Mask"
+    ],
+    "weathermage": [
+     "Barometric Hat",
+     "Squall Hat",
+     "Lowcloud Hat"
+    ],
+    "duo": [
+     "Matching Headbands",
+     "Quarrelsome Headbands",
+     "Sunday Headbands"
+    ],
+    "binder": [
+     "Chalkline Hood",
+     "Saltbound Hood",
+     "Candlemark Hood"
+    ]
+   },
+   "shoulders": {
+    "ranger": [
+     "Fowler's Mantle",
+     "Thicket Mantle",
+     "Longmile Mantle"
+    ],
+    "druid": [
+     "Mossback Mantle",
+     "Hedgerow Mantle",
+     "Fallow Mantle"
+    ],
+    "barbarian": [
+     "Bramblehide Pelt",
+     "Oxblood Pelt",
+     "Grudge Pelt"
+    ],
+    "paladin": [
+     "Bellringer's Pauldrons",
+     "Chapelwright's Pauldrons",
+     "Candlelit Pauldrons"
+    ],
+    "warrior": [
+     "Gatewarden's Shoulderguards",
+     "Riveted Shoulderguards",
+     "Millstone Shoulderguards"
+    ],
+    "rogue": [
+     "Backstreet Spaulders",
+     "Moonless Spaulders",
+     "Tallowsmoke Spaulders"
+    ],
+    "weathermage": [
+     "Barometric Epaulets",
+     "Squall Epaulets",
+     "Lowcloud Epaulets"
+    ],
+    "duo": [
+     "Matching Shoulder Wraps",
+     "Quarrelsome Shoulder Wraps",
+     "Sunday Shoulder Wraps"
+    ],
+    "binder": [
+     "Chalkline Stole",
+     "Saltbound Stole",
+     "Candlemark Stole"
+    ]
+   },
+   "hands": {
+    "ranger": [
+     "Fowler's Bracers",
+     "Thicket Bracers",
+     "Longmile Bracers"
+    ],
+    "druid": [
+     "Mossback Wraps",
+     "Hedgerow Wraps",
+     "Fallow Wraps"
+    ],
+    "barbarian": [
+     "Bramblehide Fists",
+     "Oxblood Fists",
+     "Grudge Fists"
+    ],
+    "paladin": [
+     "Bellringer's Gauntlets",
+     "Chapelwright's Gauntlets",
+     "Candlelit Gauntlets"
+    ],
+    "warrior": [
+     "Gatewarden's Gauntlets",
+     "Riveted Gauntlets",
+     "Millstone Gauntlets"
+    ],
+    "rogue": [
+     "Backstreet Gloves",
+     "Moonless Gloves",
+     "Tallowsmoke Gloves"
+    ],
+    "weathermage": [
+     "Barometric Mitts",
+     "Squall Mitts",
+     "Lowcloud Mitts"
+    ],
+    "duo": [
+     "Matching Mitts",
+     "Quarrelsome Mitts",
+     "Sunday Mitts"
+    ],
+    "binder": [
+     "Chalkline Cuffs",
+     "Saltbound Cuffs",
+     "Candlemark Cuffs"
+    ]
+   },
+   "legs": {
+    "ranger": [
+     "Fowler's Leggings",
+     "Thicket Leggings",
+     "Longmile Leggings"
+    ],
+    "druid": [
+     "Mossback Kilt",
+     "Hedgerow Kilt",
+     "Fallow Kilt"
+    ],
+    "barbarian": [
+     "Bramblehide Breeches",
+     "Oxblood Breeches",
+     "Grudge Breeches"
+    ],
+    "paladin": [
+     "Bellringer's Greaves",
+     "Chapelwright's Greaves",
+     "Candlelit Greaves"
+    ],
+    "warrior": [
+     "Gatewarden's Legplates",
+     "Riveted Legplates",
+     "Millstone Legplates"
+    ],
+    "rogue": [
+     "Backstreet Trousers",
+     "Moonless Trousers",
+     "Tallowsmoke Trousers"
+    ],
+    "weathermage": [
+     "Barometric Skirts",
+     "Squall Skirts",
+     "Lowcloud Skirts"
+    ],
+    "duo": [
+     "Matching Trousers",
+     "Quarrelsome Trousers",
+     "Sunday Trousers"
+    ],
+    "binder": [
+     "Chalkline Breeches",
+     "Saltbound Breeches",
+     "Candlemark Breeches"
+    ]
+   },
+   "feet": {
+    "ranger": [
+     "Fowler's Boots",
+     "Thicket Boots",
+     "Longmile Boots"
+    ],
+    "druid": [
+     "Mossback Sandals",
+     "Hedgerow Sandals",
+     "Fallow Sandals"
+    ],
+    "barbarian": [
+     "Bramblehide Stompers",
+     "Oxblood Stompers",
+     "Grudge Stompers"
+    ],
+    "paladin": [
+     "Bellringer's Sabatons",
+     "Chapelwright's Sabatons",
+     "Candlelit Sabatons"
+    ],
+    "warrior": [
+     "Gatewarden's Sabatons",
+     "Riveted Sabatons",
+     "Millstone Sabatons"
+    ],
+    "rogue": [
+     "Backstreet Slippers",
+     "Moonless Slippers",
+     "Tallowsmoke Slippers"
+    ],
+    "weathermage": [
+     "Barometric Galoshes",
+     "Squall Galoshes",
+     "Lowcloud Galoshes"
+    ],
+    "duo": [
+     "Matching Boots",
+     "Quarrelsome Boots",
+     "Sunday Boots"
+    ],
+    "binder": [
+     "Chalkline Boots",
+     "Saltbound Boots",
+     "Candlemark Boots"
+    ]
+   },
+   "cloak": {
+    "ranger": [
+     "Fowler's Cloak",
+     "Thicket Cloak",
+     "Longmile Cloak"
+    ],
+    "druid": [
+     "Mossback Shawl",
+     "Hedgerow Shawl",
+     "Fallow Shawl"
+    ],
+    "barbarian": [
+     "Bramblehide Hide",
+     "Oxblood Hide",
+     "Grudge Hide"
+    ],
+    "paladin": [
+     "Bellringer's Drape",
+     "Chapelwright's Drape",
+     "Candlelit Drape"
+    ],
+    "warrior": [
+     "Gatewarden's Warcloak",
+     "Riveted Warcloak",
+     "Millstone Warcloak"
+    ],
+    "rogue": [
+     "Backstreet Cape",
+     "Moonless Cape",
+     "Tallowsmoke Cape"
+    ],
+    "weathermage": [
+     "Barometric Raincape",
+     "Squall Raincape",
+     "Lowcloud Raincape"
+    ],
+    "duo": [
+     "Matching Scarves",
+     "Quarrelsome Scarves",
+     "Sunday Scarves"
+    ],
+    "binder": [
+     "Chalkline Pall",
+     "Saltbound Pall",
+     "Candlemark Pall"
+    ]
+   },
+   "ring": {
+    "ranger": [
+     "Fowler's Band",
+     "Thicket Band",
+     "Longmile Band"
+    ],
+    "druid": [
+     "Mossback Loop",
+     "Hedgerow Loop",
+     "Fallow Loop"
+    ],
+    "barbarian": [
+     "Bramblehide Knuckle",
+     "Oxblood Knuckle",
+     "Grudge Knuckle"
+    ],
+    "paladin": [
+     "Bellringer's Signet",
+     "Chapelwright's Signet",
+     "Candlelit Signet"
+    ],
+    "warrior": [
+     "Gatewarden's Seal",
+     "Riveted Seal",
+     "Millstone Seal"
+    ],
+    "rogue": [
+     "Backstreet Ring",
+     "Moonless Ring",
+     "Tallowsmoke Ring"
+    ],
+    "weathermage": [
+     "Barometric Coil",
+     "Squall Coil",
+     "Lowcloud Coil"
+    ],
+    "duo": [
+     "Matching Rings",
+     "Quarrelsome Rings",
+     "Sunday Rings"
+    ],
+    "binder": [
+     "Chalkline Signet",
+     "Saltbound Signet",
+     "Candlemark Signet"
+    ]
+   },
+   "offhand": {
+    "ranger": [
+     "Skinning Knife",
+     "Hatchet",
+     "Short Sword"
+    ],
+    "druid": [
+     "Reaping Sickle",
+     "Bill Hook",
+     "Bramble Knife"
+    ],
+    "weathermage": [
+     "Lightning Rod",
+     "Copper Dirk",
+     "Weathercock Blade"
+    ],
+    "barbarian": [
+     "Boot Axe",
+     "Bone Club",
+     "Ripsaw"
+    ],
+    "paladin": [
+     "Chapel Shield",
+     "Bell Shield",
+     "Pilgrim's Shield"
+    ],
+    "warrior": [
+     "Gate Shield",
+     "Door Shield",
+     "Iron Round"
+    ],
+    "rogue": [
+     "Off Knife",
+     "Gutting Hook",
+     "Broken Bottle"
+    ],
+    "duo": [
+     "Walking Stick",
+     "Tin Lantern",
+     "Picnic Basket"
+    ],
+    "binder": [
+     "Slate Tablet",
+     "Book of Names",
+     "Witness Skull"
+    ]
+   }
+  },
+  "effects": [
+   {
+    "id": "undertow",
+    "name": "of the Undertow",
+    "text": "Your combos hit 25% harder",
+    "slot": "weapon",
+    "mods": {
+     "combo": 0.25
+    }
+   },
+   {
+    "id": "thirst",
+    "name": "of Thirst",
+    "text": "Heal for 3% of the damage you deal",
+    "slot": "weapon",
+    "mods": {
+     "leech": 0.03
+    }
+   },
+   {
+    "id": "memory",
+    "name": "of Long Memory",
+    "text": "Setups you place last 3 seconds longer",
+    "slot": "weapon",
+    "mods": {
+     "setup": 3
+    }
+   },
+   {
+    "id": "spite",
+    "name": "of Spite",
+    "text": "Deal more damage the lower your health, up to 30%",
+    "slot": "weapon",
+    "mods": {
+     "desperate": 0.3
+    }
+   },
+   {
+    "id": "echo",
+    "name": "of Echoes",
+    "text": "One basic attack in four strikes twice",
+    "slot": "weapon",
+    "mods": {
+     "echo": 0.25
+    }
+   },
+   {
+    "id": "opening",
+    "name": "of Openings",
+    "text": "Each basic attack takes 0.3 seconds off your cooldowns",
+    "slot": "weapon",
+    "mods": {
+     "opening": 0.3
+    }
+   },
+   {
+    "id": "dry",
+    "name": "of Dry Feet",
+    "text": "Water doesn't slow you, and deep water hurts half as much",
+    "slot": "chest",
+    "mods": {
+     "dry": 1
+    }
+   },
+   {
+    "id": "stubborn",
+    "name": "of Stubbornness",
+    "text": "Take 8% less damage",
+    "slot": "chest",
+    "mods": {
+     "taken": -0.08
+    }
+   },
+   {
+    "id": "rise",
+    "name": "of Rising",
+    "text": "You get back up twice as fast",
+    "slot": "chest",
+    "mods": {
+     "rise": 1
+    }
+   },
+   {
+    "id": "welcome",
+    "name": "of Good Company",
+    "text": "Healing on you is 20% stronger",
+    "slot": "chest",
+    "mods": {
+     "healed": 0.2
+    }
+   },
+   {
+    "id": "road",
+    "name": "of the Road",
+    "text": "Move 8% faster",
+    "slot": "trinket",
+    "mods": {
+     "speed": 0.08
+    }
+   },
+   {
+    "id": "kind",
+    "name": "of Kindness",
+    "text": "Heal for 15% more",
+    "slot": "trinket",
+    "mods": {
+     "heal": 0.15
+    }
+   },
+   {
+    "id": "clock",
+    "name": "of the Tide Clock",
+    "text": "Act 5% faster",
+    "slot": "trinket",
+    "mods": {
+     "haste": 0.05
+    }
+   },
+   {
+    "id": "cistern",
+    "name": "of the Cistern",
+    "text": "Regain your resource 20% faster",
+    "slot": "trinket",
+    "mods": {
+     "regen": 0.2
+    }
+   },
+   {
+    "id": "ranger_0",
+    "name": "of Second Arrows",
+    "text": "One basic attack in four strikes twice",
+    "slot": "weapon",
+    "cls": "ranger",
+    "mods": {
+     "echo": 0.25
+    }
+   },
+   {
+    "id": "ranger_1",
+    "name": "of Wide Rain",
+    "text": "Arrowfall covers 9m instead of 6m",
+    "slot": "weapon",
+    "cls": "ranger",
+    "ability": "arrowfall",
+    "set": {
+     "radius": 9
+    }
+   },
+   {
+    "id": "ranger_2",
+    "name": "of Soft Steps",
+    "text": "Move 8% faster",
+    "slot": "chest",
+    "cls": "ranger",
+    "mods": {
+     "speed": 0.08
+    }
+   },
+   {
+    "id": "ranger_3",
+    "name": "of the Long Roll",
+    "text": "Tumble carries you almost twice as far",
+    "slot": "chest",
+    "cls": "ranger",
+    "ability": "tumble",
+    "set": {
+     "blink": 14
+    }
+   },
+   {
+    "id": "ranger_4",
+    "name": "of Patience",
+    "text": "Setups you place last 3 seconds longer",
+    "slot": "trinket",
+    "cls": "ranger",
+    "mods": {
+     "setup": 3
+    }
+   },
+   {
+    "id": "ranger_5",
+    "name": "of Easy Quarry",
+    "text": "Quarry costs nothing",
+    "slot": "trinket",
+    "cls": "ranger",
+    "ability": "quarry",
+    "set": {
+     "cost": null
+    }
+   },
+   {
+    "id": "druid_0",
+    "name": "of Green Hands",
+    "text": "Heal for 12% more",
+    "slot": "weapon",
+    "cls": "druid",
+    "mods": {
+     "heal": 0.12
+    }
+   },
+   {
+    "id": "druid_1",
+    "name": "of Thick Sap",
+    "text": "Sap costs 4 Mana instead of 7",
+    "slot": "weapon",
+    "cls": "druid",
+    "ability": "sap",
+    "set": {
+     "cost": 4
+    }
+   },
+   {
+    "id": "druid_2",
+    "name": "of Bark",
+    "text": "Take 8% less damage",
+    "slot": "chest",
+    "cls": "druid",
+    "mods": {
+     "taken": -0.08
+    }
+   },
+   {
+    "id": "druid_3",
+    "name": "of Creeping Moss",
+    "text": "Moss lasts 13 seconds",
+    "slot": "chest",
+    "cls": "druid",
+    "ability": "moss",
+    "set": {
+     "buff": {
+      "name": "Moss",
+      "dur": 13,
+      "hot": 0.018
+     }
+    }
+   },
+   {
+    "id": "druid_4",
+    "name": "of Morning Dew",
+    "text": "Regain Mana 20% faster",
+    "slot": "trinket",
+    "cls": "druid",
+    "mods": {
+     "regen": 0.2
+    }
+   },
+   {
+    "id": "druid_5",
+    "name": "of Tangled Roots",
+    "text": "Snareroot is ready every 4 seconds",
+    "slot": "trinket",
+    "cls": "druid",
+    "ability": "snare",
+    "set": {
+     "cd": 4
+    }
+   },
+   {
+    "id": "barbarian_0",
+    "name": "of Bad Moods",
+    "text": "Deal more damage the lower your health, up to 30%",
+    "slot": "weapon",
+    "cls": "barbarian",
+    "mods": {
+     "desperate": 0.3
+    }
+   },
+   {
+    "id": "barbarian_1",
+    "name": "of Loose Rivets",
+    "text": "Shieldsplitter builds 20 Rage",
+    "slot": "weapon",
+    "cls": "barbarian",
+    "ability": "splitter",
+    "set": {
+     "gain": 20
+    }
+   },
+   {
+    "id": "barbarian_2",
+    "name": "of Old Scars",
+    "text": "Gain 9% more health",
+    "slot": "chest",
+    "cls": "barbarian",
+    "mods": {
+     "hp": 0.09
+    }
+   },
+   {
+    "id": "barbarian_3",
+    "name": "of Wide Berths",
+    "text": "Windmill reaches 9m",
+    "slot": "chest",
+    "cls": "barbarian",
+    "ability": "windmill",
+    "set": {
+     "radius": 9
+    }
+   },
+   {
+    "id": "barbarian_4",
+    "name": "of Hot Blood",
+    "text": "Heal for 3% of the damage you deal",
+    "slot": "trinket",
+    "cls": "barbarian",
+    "mods": {
+     "leech": 0.03
+    }
+   },
+   {
+    "id": "barbarian_5",
+    "name": "of Long Legs",
+    "text": "Pounce from 30m away",
+    "slot": "trinket",
+    "cls": "barbarian",
+    "ability": "pounce",
+    "set": {
+     "range": 30
+    }
+   },
+   {
+    "id": "paladin_0",
+    "name": "of Plain Speech",
+    "text": "Basic attacks hit 15% harder",
+    "slot": "weapon",
+    "cls": "paladin",
+    "mods": {
+     "auto": 0.15
+    }
+   },
+   {
+    "id": "paladin_1",
+    "name": "of Far Witness",
+    "text": "Throw Bear Witness from 26m",
+    "slot": "weapon",
+    "cls": "paladin",
+    "ability": "witness",
+    "set": {
+     "range": 26
+    }
+   },
+   {
+    "id": "paladin_2",
+    "name": "of Open Doors",
+    "text": "Healing on you is 20% stronger",
+    "slot": "chest",
+    "cls": "paladin",
+    "mods": {
+     "healed": 0.2
+    }
+   },
+   {
+    "id": "paladin_3",
+    "name": "of Short Tempers",
+    "text": "Face Me is ready every 5 seconds",
+    "slot": "chest",
+    "cls": "paladin",
+    "ability": "faceme",
+    "set": {
+     "cd": 5
+    }
+   },
+   {
+    "id": "paladin_4",
+    "name": "of Small Mercies",
+    "text": "Take 7% less damage",
+    "slot": "trinket",
+    "cls": "paladin",
+    "mods": {
+     "taken": -0.07
+    }
+   },
+   {
+    "id": "paladin_5",
+    "name": "of Common Ground",
+    "text": "Holy Ground reaches 10m",
+    "slot": "trinket",
+    "cls": "paladin",
+    "ability": "ground",
+    "set": {
+     "radius": 10
+    }
+   },
+   {
+    "id": "warrior_0",
+    "name": "of Good Habits",
+    "text": "Each basic attack takes 0.3 seconds off your cooldowns",
+    "slot": "weapon",
+    "cls": "warrior",
+    "mods": {
+     "opening": 0.3
+    }
+   },
+   {
+    "id": "warrior_1",
+    "name": "of Loose Ground",
+    "text": "Quake costs 12 Grit",
+    "slot": "weapon",
+    "cls": "warrior",
+    "ability": "quake",
+    "set": {
+     "cost": 12
+    }
+   },
+   {
+    "id": "warrior_2",
+    "name": "of Deep Footing",
+    "text": "Gain 10% more health",
+    "slot": "chest",
+    "cls": "warrior",
+    "mods": {
+     "hp": 0.1
+    }
+   },
+   {
+    "id": "warrior_3",
+    "name": "of Long Walls",
+    "text": "Brace lasts 9 seconds",
+    "slot": "chest",
+    "cls": "warrior",
+    "ability": "brace",
+    "set": {
+     "buff": {
+      "name": "Brace",
+      "dur": 9,
+      "taken": 0.5
+     }
+    }
+   },
+   {
+    "id": "warrior_4",
+    "name": "of the Last Word",
+    "text": "Regain Grit 40% faster",
+    "slot": "trinket",
+    "cls": "warrior",
+    "mods": {
+     "regen": 0.4
+    }
+   },
+   {
+    "id": "warrior_5",
+    "name": "of Cracked Plate",
+    "text": "Sunder is ready every 4 seconds",
+    "slot": "trinket",
+    "cls": "warrior",
+    "ability": "sunder",
+    "set": {
+     "cd": 4
+    }
+   },
+   {
+    "id": "rogue_0",
+    "name": "of Old Grudges",
+    "text": "Your combos hit 20% harder",
+    "slot": "weapon",
+    "cls": "rogue",
+    "mods": {
+     "combo": 0.2
+    }
+   },
+   {
+    "id": "rogue_1",
+    "name": "of Light Fingers",
+    "text": "Exploit costs 14 Energy",
+    "slot": "weapon",
+    "cls": "rogue",
+    "ability": "exploit",
+    "set": {
+     "cost": 14
+    }
+   },
+   {
+    "id": "rogue_2",
+    "name": "of Wet Alleys",
+    "text": "Water doesn't slow you, and deep water hurts half as much",
+    "slot": "chest",
+    "cls": "rogue",
+    "mods": {
+     "dry": 1
+    }
+   },
+   {
+    "id": "rogue_3",
+    "name": "of Thrown Knives",
+    "text": "Mark from 14m away",
+    "slot": "chest",
+    "cls": "rogue",
+    "ability": "mark",
+    "set": {
+     "range": 14
+    }
+   },
+   {
+    "id": "rogue_4",
+    "name": "of a Quick Pulse",
+    "text": "Act 5% faster",
+    "slot": "trinket",
+    "cls": "rogue",
+    "mods": {
+     "haste": 0.05
+    }
+   },
+   {
+    "id": "rogue_5",
+    "name": "of Sharp Elbows",
+    "text": "Throat Jab also hits hard",
+    "slot": "trinket",
+    "cls": "rogue",
+    "ability": "jab",
+    "set": {
+     "dmg": 1
+    }
+   },
+   {
+    "id": "weathermage_0",
+    "name": "of Thin Air",
+    "text": "Act 5% faster",
+    "slot": "weapon",
+    "cls": "weathermage",
+    "mods": {
+     "haste": 0.05
+    }
+   },
+   {
+    "id": "weathermage_1",
+    "name": "of Big Skies",
+    "text": "Hailstorm covers 9m",
+    "slot": "weapon",
+    "cls": "weathermage",
+    "ability": "hail",
+    "set": {
+     "radius": 9
+    }
+   },
+   {
+    "id": "weathermage_2",
+    "name": "of Oilcloth",
+    "text": "Take 8% less damage",
+    "slot": "chest",
+    "cls": "weathermage",
+    "mods": {
+     "taken": -0.08
+    }
+   },
+   {
+    "id": "weathermage_3",
+    "name": "of Following Winds",
+    "text": "Tailwind lasts 8 seconds",
+    "slot": "chest",
+    "cls": "weathermage",
+    "ability": "tailwind",
+    "set": {
+     "buff": {
+      "name": "Tailwind",
+      "dur": 8,
+      "speed": 1.45
+     }
+    }
+   },
+   {
+    "id": "weathermage_4",
+    "name": "of Low Pressure",
+    "text": "Regain Mana 20% faster",
+    "slot": "trinket",
+    "cls": "weathermage",
+    "mods": {
+     "regen": 0.2
+    }
+   },
+   {
+    "id": "weathermage_5",
+    "name": "of Short Showers",
+    "text": "Downpour is ready every 4 seconds",
+    "slot": "trinket",
+    "cls": "weathermage",
+    "ability": "downpour",
+    "set": {
+     "cd": 4
+    }
+   },
+   {
+    "id": "duo_0",
+    "name": "of Quick Fists",
+    "text": "One basic attack in four strikes twice",
+    "slot": "weapon",
+    "cls": "duo",
+    "mods": {
+     "echo": 0.25
+    }
+   },
+   {
+    "id": "duo_1",
+    "name": "of Cool Heads",
+    "text": "Let Rip winds them up half as much",
+    "slot": "weapon",
+    "cls": "duo",
+    "ability": "letrip",
+    "set": {
+     "tilt": 11
+    }
+   },
+   {
+    "id": "duo_2",
+    "name": "of Being Looked After",
+    "text": "Healing on you is 15% stronger",
+    "slot": "chest",
+    "cls": "duo",
+    "mods": {
+     "healed": 0.15
+    }
+   },
+   {
+    "id": "duo_3",
+    "name": "of Deep Breaths",
+    "text": "Breathe is ready every 2.5 seconds",
+    "slot": "chest",
+    "cls": "duo",
+    "ability": "breathe",
+    "set": {
+     "cd": 2.5
+    }
+   },
+   {
+    "id": "duo_4",
+    "name": "of Shared Lunch",
+    "text": "Heal for 15% more",
+    "slot": "trinket",
+    "cls": "duo",
+    "mods": {
+     "heal": 0.15
+    }
+   },
+   {
+    "id": "duo_5",
+    "name": "of Bright Red",
+    "text": "See Red is ready every 4 seconds",
+    "slot": "trinket",
+    "cls": "duo",
+    "ability": "seered",
+    "set": {
+     "cd": 4
+    }
+   },
+   {
+    "id": "s_head1",
+    "name": "of Clear Eyes",
+    "text": "Act 2% faster",
+    "slot": "head",
+    "any": true,
+    "mods": {
+     "haste": 0.02
+    }
+   },
+   {
+    "id": "s_head2",
+    "name": "of a Cool Head",
+    "text": "Regain your resource 8% faster",
+    "slot": "head",
+    "any": true,
+    "mods": {
+     "regen": 0.08
+    }
+   },
+   {
+    "id": "s_sh1",
+    "name": "of Broad Loads",
+    "text": "Gain 3% more health",
+    "slot": "shoulders",
+    "any": true,
+    "mods": {
+     "hp": 0.03
+    }
+   },
+   {
+    "id": "s_sh2",
+    "name": "of Old Weight",
+    "text": "Take 2% less damage",
+    "slot": "shoulders",
+    "any": true,
+    "mods": {
+     "taken": -0.02
+    }
+   },
+   {
+    "id": "s_ha1",
+    "name": "of Firm Grips",
+    "text": "Basic attacks hit 5% harder",
+    "slot": "hands",
+    "any": true,
+    "mods": {
+     "auto": 0.05
+    }
+   },
+   {
+    "id": "s_ha2",
+    "name": "of Deft Work",
+    "text": "Abilities do 4% more",
+    "slot": "hands",
+    "any": true,
+    "mods": {
+     "abil": 0.04
+    }
+   },
+   {
+    "id": "s_le1",
+    "name": "of Long Strides",
+    "text": "Move 3% faster",
+    "slot": "legs",
+    "any": true,
+    "mods": {
+     "speed": 0.03
+    }
+   },
+   {
+    "id": "s_le2",
+    "name": "of Standing Still",
+    "text": "Gain 3% more health",
+    "slot": "legs",
+    "any": true,
+    "mods": {
+     "hp": 0.03
+    }
+   },
+   {
+    "id": "s_fe1",
+    "name": "of Quick Steps",
+    "text": "Move 3% faster",
+    "slot": "feet",
+    "any": true,
+    "mods": {
+     "speed": 0.03
+    }
+   },
+   {
+    "id": "s_fe2",
+    "name": "of Solid Ground",
+    "text": "Take 2% less damage",
+    "slot": "feet",
+    "any": true,
+    "mods": {
+     "taken": -0.02
+    }
+   },
+   {
+    "id": "s_cl1",
+    "name": "of Warm Nights",
+    "text": "Healing on you is 6% stronger",
+    "slot": "cloak",
+    "any": true,
+    "mods": {
+     "healed": 0.06
+    }
+   },
+   {
+    "id": "s_cl2",
+    "name": "of Thin Shadows",
+    "text": "Take 2% less damage",
+    "slot": "cloak",
+    "any": true,
+    "mods": {
+     "taken": -0.02
+    }
+   },
+   {
+    "id": "s_ri1",
+    "name": "of Old Promises",
+    "text": "Your combos hit 6% harder",
+    "slot": "ring",
+    "any": true,
+    "mods": {
+     "combo": 0.06
+    }
+   },
+   {
+    "id": "s_ri2",
+    "name": "of Small Change",
+    "text": "Deal 2% more damage",
+    "slot": "ring",
+    "any": true,
+    "mods": {
+     "dmg": 0.02
+    }
+   },
+   {
+    "id": "s_of1",
+    "name": "of the Spare",
+    "text": "One basic attack in twelve strikes twice",
+    "slot": "offhand",
+    "any": true,
+    "mods": {
+     "echo": 0.08
+    }
+   },
+   {
+    "id": "s_of2",
+    "name": "of Second Chances",
+    "text": "Gain 3% more health",
+    "slot": "offhand",
+    "any": true,
+    "mods": {
+     "hp": 0.03
+    }
+   },
+   {
+    "id": "ranger_close",
+    "name": "of Close Quarters",
+    "text": "Your melee weapon hits 35% harder",
+    "slot": "offhand",
+    "cls": "ranger",
+    "mods": {
+     "close": 0.35
+    }
+   },
+   {
+    "id": "druid_close",
+    "name": "of Close Quarters",
+    "text": "Your melee weapon hits 35% harder",
+    "slot": "offhand",
+    "cls": "druid",
+    "mods": {
+     "close": 0.35
+    }
+   },
+   {
+    "id": "weathermage_close",
+    "name": "of Close Quarters",
+    "text": "Your melee weapon hits 35% harder",
+    "slot": "offhand",
+    "cls": "weathermage",
+    "mods": {
+     "close": 0.35
+    }
+   },
+   {
+    "id": "binder_0",
+    "name": "of Sharp Terms",
+    "text": "Your combos hit 20% harder",
+    "slot": "weapon",
+    "cls": "binder",
+    "mods": {
+     "combo": 0.2
+    }
+   },
+   {
+    "id": "binder_1",
+    "name": "of Wide Circles",
+    "text": "Open Circle covers 9m",
+    "slot": "weapon",
+    "cls": "binder",
+    "ability": "circle",
+    "set": {
+     "radius": 9
+    }
+   },
+   {
+    "id": "binder_2",
+    "name": "of Salted Thread",
+    "text": "Take 8% less damage",
+    "slot": "chest",
+    "cls": "binder",
+    "mods": {
+     "taken": -0.08
+    }
+   },
+   {
+    "id": "binder_3",
+    "name": "of Second Skin",
+    "text": "Soul Ward lasts 6 seconds",
+    "slot": "chest",
+    "cls": "binder",
+    "ability": "ward",
+    "set": {
+     "buff": {
+      "name": "Soul Ward",
+      "dur": 6,
+      "taken": 0.45
+     }
+    }
+   },
+   {
+    "id": "binder_4",
+    "name": "of Fine Print",
+    "text": "Unrest harms you a quarter less",
+    "slot": "trinket",
+    "cls": "binder",
+    "mods": {
+     "calm": 0.25
+    }
+   },
+   {
+    "id": "binder_5",
+    "name": "of Quick Chalk",
+    "text": "Chalk Seal is ready every 4 seconds",
+    "slot": "trinket",
+    "cls": "binder",
+    "ability": "chalk",
+    "set": {
+     "cd": 4
+    }
+   }
+  ],
+  "storied": [
+   {
+    "id": "u_ranger",
+    "name": "Seven Geese",
+    "text": "Clean Shot hits everything within 5m. It takes 11 seconds to be ready.",
+    "slot": "weapon",
+    "cls": "ranger",
+    "ability": "cleanshot",
+    "set": {
+     "radius": 5,
+     "cd": 11
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_druid",
+    "name": "Grandmother's Crook",
+    "text": "Snareroot roots everything within 6m. You heal for 10% less.",
+    "slot": "weapon",
+    "cls": "druid",
+    "ability": "snare",
+    "set": {
+     "radius": 6,
+     "spread": true
+    },
+    "mods": {
+     "heal": -0.1
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_barbarian",
+    "name": "Door Opener",
+    "text": "Shieldsplitter deals double damage and Cracks everything within 5m. You move 6% slower.",
+    "slot": "weapon",
+    "cls": "barbarian",
+    "ability": "splitter",
+    "set": {
+     "dmg": 1.8,
+     "radius": 5,
+     "spread": true
+    },
+    "mods": {
+     "speed": -0.06
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_paladin",
+    "name": "The Open Gate",
+    "text": "Shelter is ready every 16 seconds, but blocks only half as much.",
+    "slot": "weapon",
+    "cls": "paladin",
+    "ability": "shelter",
+    "set": {
+     "cd": 16,
+     "buff": {
+      "name": "Shelter",
+      "dur": 6,
+      "taken": 0.82
+     }
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_warrior",
+    "name": "Half a Bridge",
+    "text": "Shield Cut hits everything within 4m. You act 6% slower.",
+    "slot": "weapon",
+    "cls": "warrior",
+    "ability": "shieldcut",
+    "set": {
+     "radius": 4
+    },
+    "mods": {
+     "haste": -0.06
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_rogue",
+    "name": "The Assayer's Thumb",
+    "text": "Mark costs nothing and is ready every 3 seconds. It deals almost no damage.",
+    "slot": "weapon",
+    "cls": "rogue",
+    "ability": "mark",
+    "set": {
+     "cost": null,
+     "cd": 3,
+     "dmg": 0.1
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_weathermage",
+    "name": "Cracked Barometer",
+    "text": "Forked Lightning also hits everything within 6m. It costs three times as much.",
+    "slot": "weapon",
+    "cls": "weathermage",
+    "ability": "fork",
+    "set": {
+     "radius": 6,
+     "cost": 18
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_duo",
+    "name": "One Each",
+    "text": "See Red calms them down instead of winding them up. It hits 25% softer.",
+    "slot": "weapon",
+    "cls": "duo",
+    "ability": "seered",
+    "set": {
+     "tilt": -14,
+     "dmg": 0.94
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_ranger_w",
+    "name": "The Quiet Argument",
+    "text": "Hush Arrow also hits hard, but costs 15 Focus.",
+    "slot": "weapon",
+    "cls": "ranger",
+    "ability": "hush",
+    "set": {
+     "dmg": 1.4,
+     "cost": 15
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_ranger_a",
+    "name": "Coat of Elsewhere",
+    "text": "Tumble stops 85% of damage instead of half. It costs 20 Focus.",
+    "slot": "chest",
+    "cls": "ranger",
+    "ability": "tumble",
+    "set": {
+     "buff": {
+      "name": "Tumble",
+      "dur": 2,
+      "taken": 0.15
+     },
+     "cost": 20
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_ranger_c",
+    "name": "Somebody's Compass",
+    "text": "Arrowfall Marks everything it hits, and hits 20% softer.",
+    "slot": "trinket",
+    "cls": "ranger",
+    "ability": "arrowfall",
+    "set": {
+     "sets": "Marked",
+     "spread": true,
+     "dmg": 1.12
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_druid_w",
+    "name": "The Pruning Hook",
+    "text": "Reap cuts everything within 5m, and hits 20% softer.",
+    "slot": "weapon",
+    "cls": "druid",
+    "ability": "reap",
+    "set": {
+     "radius": 5,
+     "dmg": 1.44
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_druid_a",
+    "name": "Widow's Garden",
+    "text": "Moss heals twice as fast for just over half as long.",
+    "slot": "chest",
+    "cls": "druid",
+    "ability": "moss",
+    "set": {
+     "buff": {
+      "name": "Moss",
+      "dur": 5,
+      "hot": 0.036
+     }
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_druid_c",
+    "name": "The Last Acorn",
+    "text": "Bloom heals almost twice as much. It takes 22 seconds to be ready.",
+    "slot": "trinket",
+    "cls": "druid",
+    "ability": "bloom",
+    "set": {
+     "healParty": 0.3,
+     "cd": 22
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_barbarian_w",
+    "name": "Second Opinion",
+    "text": "Big Finish hits everything within 5m, and hits 20% softer.",
+    "slot": "weapon",
+    "cls": "barbarian",
+    "ability": "finish",
+    "set": {
+     "radius": 5,
+     "dmg": 1
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_barbarian_a",
+    "name": "Nothing But Scars",
+    "text": "Hack heals you for far more. All healing on you is 30% weaker.",
+    "slot": "chest",
+    "cls": "barbarian",
+    "ability": "hack",
+    "set": {
+     "selfHeal": 0.045
+    },
+    "mods": {
+     "healed": -0.3
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_barbarian_c",
+    "name": "The Dinner Bell",
+    "text": "Bellow batters everything within 8m. It costs 20 Rage.",
+    "slot": "trinket",
+    "cls": "barbarian",
+    "ability": "bellow",
+    "set": {
+     "radius": 8,
+     "dmg": 0.8,
+     "cost": 20
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_paladin_w",
+    "name": "Nine Bells",
+    "text": "Bear Witness hits 80% harder. It costs 15 Faith.",
+    "slot": "weapon",
+    "cls": "paladin",
+    "ability": "witness",
+    "set": {
+     "dmg": 1.8,
+     "cost": 15
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_paladin_a",
+    "name": "The Borrowed Roof",
+    "text": "After Face Me you take 30% less damage for 4 seconds. It takes 11 seconds to be ready.",
+    "slot": "chest",
+    "cls": "paladin",
+    "ability": "faceme",
+    "set": {
+     "buff": {
+      "name": "Borrowed Roof",
+      "dur": 4,
+      "taken": 0.7
+     },
+     "cd": 11
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_paladin_c",
+    "name": "Everyone's Candle",
+    "text": "Holy Ground always heals the party a little. It costs 35 Faith.",
+    "slot": "trinket",
+    "cls": "paladin",
+    "ability": "ground",
+    "set": {
+     "healParty": 0.05,
+     "cost": 35
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_warrior_w",
+    "name": "The Short Answer",
+    "text": "Bash hits as hard as it sounds. It costs 20 Grit.",
+    "slot": "weapon",
+    "cls": "warrior",
+    "ability": "bash",
+    "set": {
+     "dmg": 1.6,
+     "cost": 20
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_warrior_a",
+    "name": "The Gatehouse",
+    "text": "Brace covers the whole party, but only stops a quarter of the damage.",
+    "slot": "chest",
+    "cls": "warrior",
+    "ability": "brace",
+    "set": {
+     "partyBuff": true,
+     "buff": {
+      "name": "Brace",
+      "dur": 6,
+      "taken": 0.75
+     }
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_warrior_c",
+    "name": "Unpaid Toll",
+    "text": "Challenge also leaves the target Cracked. It takes 11 seconds to be ready.",
+    "slot": "trinket",
+    "cls": "warrior",
+    "ability": "challenge",
+    "set": {
+     "sets": "Cracked",
+     "cd": 11
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_rogue_w",
+    "name": "Twice Shy",
+    "text": "Cut lands every second. Each hit is a third softer.",
+    "slot": "weapon",
+    "cls": "rogue",
+    "ability": "cut",
+    "set": {
+     "swing": 1,
+     "dmg": 0.51
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_rogue_a",
+    "name": "The Empty Coat",
+    "text": "Slip hides the whole party, but stops only 40% of damage. It takes 30 seconds to be ready.",
+    "slot": "chest",
+    "cls": "rogue",
+    "ability": "slip",
+    "set": {
+     "partyBuff": true,
+     "cd": 30,
+     "buff": {
+      "name": "Slip",
+      "dur": 3,
+      "taken": 0.6,
+      "speed": 1.4
+     }
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_rogue_c",
+    "name": "Red Thread",
+    "text": "Open Vein also leaves the target Marked. It costs 34 Energy.",
+    "slot": "trinket",
+    "cls": "rogue",
+    "ability": "vein",
+    "set": {
+     "sets": "Marked",
+     "cost": 34
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_weathermage_w",
+    "name": "The Last Forecast",
+    "text": "Hailstorm Soaks everything it hits. It costs 24 Mana.",
+    "slot": "weapon",
+    "cls": "weathermage",
+    "ability": "hail",
+    "set": {
+     "sets": "Soaked",
+     "spread": true,
+     "cost": 24
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_weathermage_a",
+    "name": "Coat of All Weathers",
+    "text": "Tailwind also stops 20% of damage, but gives half the speed.",
+    "slot": "chest",
+    "cls": "weathermage",
+    "ability": "tailwind",
+    "set": {
+     "buff": {
+      "name": "Tailwind",
+      "dur": 5,
+      "speed": 1.22,
+      "taken": 0.8
+     }
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_weathermage_c",
+    "name": "Bottled Thunder",
+    "text": "Dead Calm strikes like lightning. It costs 20 Mana.",
+    "slot": "trinket",
+    "cls": "weathermage",
+    "ability": "calm",
+    "set": {
+     "dmg": 1.8,
+     "cost": 20
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "u_duo_w",
+    "name": "House Rules",
+    "text": "Let Rip hits everything within 5m, and hits 20% softer.",
+    "slot": "weapon",
+    "cls": "duo",
+    "ability": "letrip",
+    "set": {
+     "radius": 5,
+     "dmg": 1.36
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_duo_a",
+    "name": "The Good Blanket",
+    "text": "Make Up heals twice as much. It takes 32 seconds to be ready.",
+    "slot": "chest",
+    "cls": "duo",
+    "ability": "makeup",
+    "set": {
+     "healParty": 0.2,
+     "cd": 32
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_duo_c",
+    "name": "The Small Lantern",
+    "text": "Not Now also heals whoever is most hurt, and calms them twice as much.",
+    "slot": "trinket",
+    "cls": "duo",
+    "ability": "notnow",
+    "set": {
+     "lowHeal": 0.15,
+     "tilt": -16
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "n_legs",
+    "name": "Wheelwright's Breeches",
+    "text": "Gain 12% more health. Move 4% slower.",
+    "slot": "legs",
+    "any": true,
+    "mods": {
+     "hp": 0.12,
+     "speed": -0.04
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "n_cloak",
+    "name": "Shawl of Wet Reeds",
+    "text": "Heal for 3% of the damage you deal, and water doesn't slow you. Healing on you is 10% weaker.",
+    "slot": "cloak",
+    "any": true,
+    "mods": {
+     "leech": 0.03,
+     "dry": 1,
+     "healed": -0.1
+    },
+    "from": "reedmother"
+   },
+   {
+    "id": "n_head",
+    "name": "The Sexton's Hood",
+    "text": "Deal more damage the lower your health, up to 25%. Take 3% more damage.",
+    "slot": "head",
+    "any": true,
+    "mods": {
+     "desperate": 0.25,
+     "taken": 0.03
+    },
+    "from": "sexton"
+   },
+   {
+    "id": "n_hands",
+    "name": "Bellringer's Gloves",
+    "text": "Basic attacks come 18% faster. Abilities do 5% less.",
+    "slot": "hands",
+    "any": true,
+    "mods": {
+     "swing": -0.18,
+     "abil": -0.05
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "n_feet",
+    "name": "Hooves of the Hollow Stag",
+    "text": "Move 14% faster. Take 4% more damage.",
+    "slot": "feet",
+    "any": true,
+    "mods": {
+     "speed": 0.14,
+     "taken": 0.04
+    },
+    "from": "stag"
+   },
+   {
+    "id": "n_shoulders",
+    "name": "Jack's Yoke",
+    "text": "Take 9% less damage. Move 5% slower.",
+    "slot": "shoulders",
+    "any": true,
+    "mods": {
+     "taken": -0.09,
+     "speed": -0.05
+    },
+    "from": "gantry"
+   },
+   {
+    "id": "n_ring",
+    "name": "The Assayer's Own Ring",
+    "text": "Your combos hit 35% harder. Basic attacks do 6% less.",
+    "slot": "ring",
+    "any": true,
+    "mods": {
+     "combo": 0.35,
+     "auto": -0.06
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "n_offhand",
+    "name": "The Last Argument",
+    "text": "Each basic attack takes 0.25 seconds off your cooldowns. Abilities do 5% less.",
+    "slot": "offhand",
+    "any": true,
+    "mods": {
+     "opening": 0.25,
+     "abil": -0.05
+    },
+    "from": "reedmother"
+   },
+   {
+    "id": "u_binder",
+    "name": "The Unpaid Bill",
+    "text": "Call the Debt also hits everything within 6m. It costs 30 Will.",
+    "slot": "weapon",
+    "cls": "binder",
+    "ability": "debt",
+    "set": {
+     "radius": 6,
+     "cost": 30
+    },
+    "from": "assayer"
+   },
+   {
+    "id": "u_binder_w",
+    "name": "Linchpin",
+    "text": "Drive the Nail comes every 1.4 seconds. Each hit is a third softer.",
+    "slot": "weapon",
+    "cls": "binder",
+    "ability": "nail",
+    "set": {
+     "swing": 1.4,
+     "dmg": 0.87
+    },
+    "from": "wheelwright"
+   },
+   {
+    "id": "u_binder_a",
+    "name": "Coat of Kept Promises",
+    "text": "Soul Ward covers the whole party, but stops only 30% of damage. It takes 30 seconds to be ready.",
+    "slot": "chest",
+    "cls": "binder",
+    "ability": "ward",
+    "set": {
+     "partyBuff": true,
+     "cd": 30,
+     "buff": {
+      "name": "Soul Ward",
+      "dur": 4,
+      "taken": 0.7
+     }
+    },
+    "from": "bellringer"
+   },
+   {
+    "id": "u_binder_c",
+    "name": "The Sexton's Receipt",
+    "text": "True Name hits hard. It costs 20 Will.",
+    "slot": "trinket",
+    "cls": "binder",
+    "ability": "truename",
+    "set": {
+     "dmg": 1.5,
+     "cost": 20
+    },
+    "from": "sexton"
+   }
+  ],
+  "kinds": [
+   {
+    "id": "even",
+    "text": "",
+    "mods": {}
+   },
+   {
+    "id": "quick",
+    "text": "Attacks 30% faster. Basic attacks do 15% more, abilities 10% less",
+    "mods": {
+     "swing": -0.3,
+     "auto": 0.15,
+     "abil": -0.1
+    }
+   },
+   {
+    "id": "heavy",
+    "text": "Attacks 40% slower. Abilities do 12% more, basic attacks 10% less",
+    "mods": {
+     "swing": 0.4,
+     "auto": -0.1,
+     "abil": 0.12
+    }
+   }
+  ],
+  "bag": 40,
+  "flask": {
+   "max": 3,
+   "start": 1,
+   "heal": 0.4,
+   "cd": 45
+  },
+  "drops": {
+   "normal": {
+    "items": 0.1,
+    "scrap": 0.3,
+    "flask": 0.07,
+    "luck": 0
+   },
+   "elite": {
+    "items": 1,
+    "scrap": 1,
+    "flask": 0.3,
+    "luck": 4
+   },
+   "rare": {
+    "items": 2,
+    "scrap": 1,
+    "flask": 1,
+    "luck": 9
+   },
+   "boss": {
+    "items": 2,
+    "scrap": 1,
+    "flask": 1,
+    "luck": 6
+   }
+  },
+  "chase": {
+   "base": 0.1,
+   "luck": 0.015,
+   "stage": 0.03,
+   "max": 0.33
+  }
+ },
+ "pacts": {
+  "gantry": {
+   "name": "Jack's Shoulders",
+   "sign": "An iron beam lies across your shoulders",
+   "gift": "Gain 6% more health",
+   "mods": {
+    "hp": 0.06
+   },
+   "rule": {
+    "kind": "dive",
+    "text": "Jack never jumped out of anything's way. Don't dive in a fight.",
+    "short": "Don't dive"
+   }
+  },
+  "wheelwright": {
+   "name": "The Turning",
+   "sign": "A broken wheel turns behind you",
+   "gift": "Move 6% faster",
+   "mods": {
+    "speed": 0.06
+   },
+   "rule": {
+    "kind": "still",
+    "text": "A wheel that stops falls over. Never stand still for 4 seconds in a fight.",
+    "short": "Keep moving",
+    "secs": 4
+   }
+  },
+  "reedmother": {
+   "name": "The Reedmother's Milk",
+   "sign": "Reeds grow through your hair",
+   "gift": "Heal for 2% of the damage you deal",
+   "mods": {
+    "leech": 0.02
+   },
+   "rule": {
+    "kind": "drink",
+    "text": "She feeds you now. Don't drink a flask in a fight.",
+    "short": "No flasks"
+   }
+  },
+  "sexton": {
+   "name": "Marl's Lantern",
+   "sign": "A cold lantern hangs at your hip",
+   "gift": "Deal up to 10% more damage as your health drops",
+   "mods": {
+    "desperate": 0.1
+   },
+   "rule": {
+    "kind": "switch",
+    "text": "Bury one before you dig the next. Don't strike a second enemy while the last one you struck is still up.",
+    "short": "Finish what you started"
+   }
+  },
+  "bellringer": {
+   "name": "The Unanswered Bell",
+   "sign": "Small bells hang from your belt",
+   "gift": "Act 4% faster",
+   "mods": {
+    "haste": 0.04
+   },
+   "rule": {
+    "kind": "quiet",
+    "text": "It can't bear silence. In a fight, never go 5 seconds without using an ability.",
+    "short": "Don't go quiet",
+    "secs": 5
+   }
+  },
+  "stag": {
+   "name": "The Hollow Crown",
+   "sign": "Antlers grow from your head",
+   "gift": "Take 4% less damage",
+   "mods": {
+    "taken": -0.04
+   },
+   "rule": {
+    "kind": "caught",
+    "text": "It was never once caught. Don't get hit by anything marked on the ground.",
+    "short": "Don't get caught"
+   }
+  }
+ }
+}
